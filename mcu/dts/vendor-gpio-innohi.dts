@@ -1,0 +1,129 @@
+/*
+ * AI733 gpio-innohi 节点 —— 整板电源域 / LED / USB 供电 / 扩展 IO
+ * 来源：vendor/dts/boot-fdt.dts，原样摘录（共 15 个子节点）
+ *
+ * ★ Armbian 的 rk3588-ai-733.dts 中【完全没有此节点】，属首要待补项。
+ *   缺少它意味着：外部 3V3/12V/5V 供电轨、双色 LED、三路 USB 口供电、
+ *   扩展串口供电、USB 网卡供电、VBO 屏复位、GPIO1~4 全部不受控。
+ *
+ * phandle 已按 vendor boot-fdt.dtb 反查为真实 GPIO（RK3588 控制器基址：
+ *   fd8a0000=GPIO0  fec20000=GPIO1  fec30000=GPIO2  fec40000=GPIO3  fec50000=GPIO4）：
+ *
+ *   子节点                  GPIO        label                  上电默认  启动瞬时
+ *   ---------------------------------------------------------------------------
+ *   ext_3V3               GPIO2_C3    ext_3V3                  1
+ *   led_y                 GPIO0_C5    LIGHT_BOARD_YELLOW       0        1
+ *   led_b                 GPIO2_B6    LIGHT_BOARD_BLUE         1        0
+ *   ext_12V               GPIO2_B7    ext_12V                  1
+ *   ext_5V                GPIO2_C0    ext_5V                   1
+ *   vbyone_reset          GPIO4_C1    vbyone_reset             1        (reset-delay 50)
+ *   usb20_host_pwren1     GPIO0_C4    USB_1                    1
+ *   usb20_host_pwren2     GPIO3_B7    USB_2                    1
+ *   usb30_host_pwren      GPIO4_B0    USB_3                    1
+ *   ext_uart_pwr          GPIO4_C3    ext_uart_pwr             1
+ *   GPIO1                 GPIO4_C0    GPIO_1                   1
+ *   GPIO2                 GPIO4_B7    GPIO_2                   1
+ *   GPIO3                 GPIO1_A0    GPIO_3                   1
+ *   GPIO4                 GPIO1_A1    GPIO_4                   1
+ *   usb_net_module_power  GPIO3_A4    usb_net_module_power     1
+ */
+
+	gpio-innohi {
+		compatible = "gpio-innohi";
+		status = "okay";
+		pinctrl-names = "default";
+		pinctrl-0 = <0x1c6>;              /* /pinctrl/own_gpio/own-gpio-pins */
+		phandle = <0x496>;
+		ext_3V3 {
+			gpios = <0x1c7 0x13 0x00>;    /* GPIO2_C3 */
+			default-mode = "out";
+			default-value = "1";
+			label = "ext_3V3";
+		};
+		led_y {
+			gpios = <0x147 0x15 0x00>;    /* GPIO0_C5 */
+			default-mode = "out";
+			default-value = "0";
+			boot-value = "1";
+			label = "LIGHT_BOARD_YELLOW";
+		};
+		led_b {
+			gpios = <0x1c7 0x0e 0x00>;    /* GPIO2_B6 */
+			default-mode = "out";
+			default-value = "1";
+			boot-value = "0";
+			label = "LIGHT_BOARD_BLUE";
+		};
+		ext_12V {
+			gpios = <0x1c7 0x0f 0x00>;    /* GPIO2_B7 */
+			default-mode = "out";
+			default-value = "1";
+			label = "ext_12V";
+		};
+		ext_5V {
+			gpios = <0x1c7 0x10 0x00>;    /* GPIO2_C0 */
+			default-mode = "out";
+			default-value = "1";
+			label = "ext_5V";
+		};
+		vbyone_reset {
+			reset-gpios = <0xfe 0x11 0x00>;   /* GPIO4_C1 */
+			reset-delay = <0x32>;              /* 50 */
+			default-value = "1";
+			label = "vbyone_reset";
+		};
+		usb20_host_pwren1 {
+			gpios = <0x147 0x14 0x00>;    /* GPIO0_C4 */
+			default-mode = "out";
+			default-value = "1";
+			label = "USB_1";
+		};
+		usb20_host_pwren2 {
+			gpios = <0xeb 0x0f 0x00>;     /* GPIO3_B7 */
+			default-mode = "out";
+			default-value = "1";
+			label = "USB_2";
+		};
+		usb30_host_pwren {
+			gpios = <0xfe 0x08 0x00>;     /* GPIO4_B0 */
+			default-mode = "out";
+			default-value = "1";
+			label = "USB_3";
+		};
+		ext_uart_pwr {
+			gpios = <0xfe 0x13 0x00>;     /* GPIO4_C3 */
+			default-mode = "out";
+			default-value = "1";
+			label = "ext_uart_pwr";
+		};
+		GPIO1 {
+			gpios = <0xfe 0x10 0x00>;     /* GPIO4_C0 */
+			default-mode = "out";
+			default-value = "1";
+			label = "GPIO_1";
+		};
+		GPIO2 {
+			gpios = <0xfe 0x0f 0x00>;     /* GPIO4_B7 */
+			default-mode = "out";
+			default-value = "1";
+			label = "GPIO_2";
+		};
+		GPIO3 {
+			gpios = <0xea 0x00 0x00>;     /* GPIO1_A0 */
+			default-mode = "out";
+			default-value = "1";
+			label = "GPIO_3";
+		};
+		GPIO4 {
+			gpios = <0xea 0x01 0x00>;     /* GPIO1_A1 */
+			default-mode = "out";
+			default-value = "1";
+			label = "GPIO_4";
+		};
+		usb_net_module_power {
+			gpios = <0xeb 0x04 0x00>;     /* GPIO3_A4 */
+			default-mode = "out";
+			default-value = "1";
+			label = "usb_net_module_power";
+		};
+	};

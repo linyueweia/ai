@@ -37,6 +37,12 @@ vendor/                      厂商 Debian 11 备份镜像（ai733-debian-backup
 │   └── boot-fit-structure.dts boot 分区内核 FIT 的结构
 └── boot/                      os-release / debian_version / hostname
 
+mcu/                         MCU 子系统（i2c4 @ 0x40，compatible innohi,mcu_s105）
+├── armbian/ai733-mcu-poweroff.sh  Armbian 侧：关机时 i2c 发断电帧 + 硬盘驻停
+├── vendor/mcu.service             原厂 unit
+├── vendor/mcuDaemon.sh            原厂看门狗喂狗（60 秒超时）+ RTC 唤醒
+└── dts/                           i2c4/MCU 节点片段 + gpio-innohi 全 15 子节点
+
 tools/                       纯 Python 提取链（无 dtc、无 root、Windows 可跑）
 ├── extract.py                Armbian 镜像提取（GPT→ext4→dtb；裸区切 idbloader/ITB）
 ├── extract_vendor.py         厂商分区表镜像提取（uboot / boot / rootfs 三处）
@@ -148,6 +154,19 @@ gz 是**多成员串接**，解压总量 >100 GiB（`userdata` 分区单独就 1
 - **12V 风扇两侧同源**：`pwm-fan` 都挂在 `pwm@fd8b0010`（20 kHz，周期 `0xc350`），档位 `0/50/100/150/200/255`；厂商额外带 `rockchip,temp-trips = 50000/55000/60000/65000/70000`（vendor 6.1 私有扩展，主线不认），Armbian 没写。
 - **status 差异 27~30 处**（`meta/dts-compare.md` 有全表），典型如：`pwm@fd8b0030`（Armbian disabled / 厂商 okay）、`can@fea60000`、`i2c@feaa0000`、`serial@feb*`、`hdmi@fdea0000`、`spdif-tx@*`、`usbhost3_0`。
 
+### 4.2 MCU 子系统（详见 [`mcu/README.md`](mcu/README.md)）
+
+本板有一颗独立 MCU 掌管整机电源，挂在 **i2c4（`i2c@feac0000`，引脚 GPIO1_A3/A2）/ 地址 0x40**，`compatible = "innohi,mcu_s105"`。两侧 DTS 用的**不是同一套断电机制**：
+
+| | 厂商 Debian | Armbian |
+|---|---|---|
+| 机制 | 看门狗喂狗：每 6 秒写 `/sys/devices/platform/misc_power_en/mcu` 0→1 | 关机末段 i2c 发帧 `w7@0x40 01 00 00 00 ff 00 00` |
+| 触发点 | 60 秒不喂即断电（被动兜底） | `poweroff`/`halt` 时主动通知，`reboot` 不发 |
+| 附带 | 打开 RTC wakeup，定时开关机 | 先 `hdparm -y` 驻停旋转盘（避免断电磁头回缩的咔哒声） |
+| 板级契约 | `ir_pwr_code0..2`（NEC 红外电源码）、`wdt_timeout=60`、`wdt_auto=1` | **全部缺失** |
+
+**Armbian 侧的脚本目前是孤儿**：`/usr/lib/systemd/system-shutdown/` 与 `/etc/systemd/system-shutdown/` 均不存在，`shutdown.target.wants` 里只有 `fake-hwclock-save.service`，`innohi` 驱动 `.ko` 也不存在 —— 映射里放了脚本却没有任何东西调用它，入手后需自行挂 hook。完整待补清单见 [`mcu/README.md`](mcu/README.md) 第四节、第五节。
+
 ---
 
 ## 5. 复现
@@ -193,3 +212,8 @@ sha256sum -c meta/SHA256SUMS
 - `boot.cmd` / `boot.scr` 是编译前/后的同一份脚本，`.scr` 为 U-Boot 可执行的 FIT 包装。
 - Armbian ext4 里另有 283 个其它板子的 dtb（`/boot/dtb-6.1.172-vendor-rk35xx/rockchip/`），本仓只取了本板的；需要别的可用 `--dtb-glob` 自己捞。
 - 厂商 `U-Boot 2017.09` 与 Armbian `2026.04` 的载荷布局、载入地址都不同，**切勿混用**。
+- **MCU 脚本未接线**：Armbian 映像里 `ai733-mcu-poweroff.sh` 没有 systemd-shutdown hook 挂载点，
+  原厂 `mcu.service` 在 `multi-user.target.wants` 里也无 enable 链接 —— 两者都需要实机
+  `systemctl` 确认后再启用，不要凭文件存在判断已生效。
+- 厂商 `mcuDaemon.sh` 是死循环喂狗脚本，**不要直接搬进 Armbian**：缺 `misc_power_en` 驱动时会一直刷错，
+  行为不符时还可能触发意外断电。

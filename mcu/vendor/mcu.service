@@ -1,0 +1,14 @@
+# Put this file in /home/USERNAME/.config/systemd/user/
+#
+# Enable this service with
+# systemctl --user --now enable dms.service
+[Unit]
+Description=Mcu Service
+After=network.target
+[Service]
+User=root
+ExecStart=/usr/bin/mcuDaemon.sh
+
+[Install]
+WantedBy=default.target
+

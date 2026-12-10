@@ -1,0 +1,34 @@
+/*
+ * AI733 MCU 节点（厂商 Debian 版本）—— 本板板级硬件契约的唯一完整来源
+ * 来源：vendor/dts/boot-fdt.dts（boot 分区 FIT images/fdt），原样摘录
+ * 位置：/i2c@feac0000/mcu_s105@40   （i2c4，地址 0x40）
+ *
+ * 说明：
+ *   ir_pwr_code0..2  红外遥控「电源」键三组码，NEC 格式，0x20df 为常见 NEC 地址
+ *   wdt_timeout      看门狗超时 = 0x3c = 60 秒
+ *   wdt_auto         上电自动启动看门狗
+ *   mcu,system-power-controller  MCU 承担系统断电
+ *
+ * 主机侧配套：mcu/vendor/mcuDaemon.sh 每 6 秒喂一次狗（写 0 → 写 1），
+ *             60 秒不喂 MCU 即判定主机失联并切断电源。
+ */
+
+		mcu_s105@40 {
+			status = "okay";
+			compatible = "innohi,mcu_s105";
+			reg = <0x40>;
+			ir_pwr_code0 = <0x20df 0x0b>;
+			ir_pwr_code1 = <0xcc1d 0x00>;
+			ir_pwr_code2 = <0xff 0x0f>;
+			wdt_timeout = <0x3c>;
+			wdt_auto = <0x01>;
+			mcu,system-power-controller;
+			phandle = <0x2a7>;
+		};
+
+/*
+ * 同一 i2c@feac0000 控制器在本文件中的关键参数（供对照）：
+ *   status = "okay";
+ *   clock-frequency = <0xc350>;   (50 kHz)
+ *   pinctrl-0 = <0x149>;          (phandle，未反查)
+ */
