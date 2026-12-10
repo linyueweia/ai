@@ -1,0 +1,8 @@
+verbosity=1
+bootlogo=false
+console=both
+extraargs=cma=256M
+overlay_prefix=rock-5-itx rk3588 rockchip-rk3588
+fdtfile=../rk3588-ai-733.dtb
+rootdev=UUID=314bc4d6-d17d-4680-86eb-de27e5e0134f
+rootfstype=ext4

@@ -1,0 +1,33 @@
+镜像: D:/Hermes/work/ai733/vendor/head16g.img  17179869184 bytes (16.00 GiB, 可能是前段截断)
+
+== 分区表 ==
+  uboot      off=    0x800000 size=     4.0 MiB
+  misc       off=    0xc00000 size=     4.0 MiB
+  boot       off=   0x1000000 size=    64.0 MiB
+  private    off=   0x5000000 size=     5.0 MiB
+  private1   off=   0x5500000 size=     5.0 MiB
+  recovery   off=   0x5a00000 size=   128.0 MiB
+  backup     off=   0xda00000 size=    32.0 MiB
+  rootfs     off=   0xfa00000 size= 14336.0 MiB
+  oem        off= 0x38fa00000 size=   128.0 MiB
+  userdat1   off= 0x397a00000 size=   128.0 MiB
+  private2   off= 0x39fa00000 size=   104.0 MiB
+  userdata   off= 0x3a6200000 size=104318.0 MiB
+
+== p1 uboot FIT @0x800000（头 2560 字节）==
+  config conf: {'description': b'rk3588-evb\x00', 'rollback-index': b'\x00\x00\x00\x00', 'firmware': b'atf-1\x00'}
+  uboot    pos=   0x1000 size=1561824  U-Boot
+  atf-1    pos= 0x17e600 size=200008   ARM Trusted Firmware
+  atf-2    pos= 0x1af400 size=24576    ARM Trusted Firmware
+  atf-3    pos= 0x1b5400 size=24576    ARM Trusted Firmware
+  optee    pos= 0x1bb400 size=465304   OP-TEE
+  fdt      pos= 0x22ce00 size=8141     U-Boot dtb
+  u-boot.itb 整段 = 2289101 bytes
+
+== p3 boot FIT @0x1000000（头 1536 字节）==
+  fdt      pos=    0x800 size=291494    
+  kernel   pos=  0x47c00 size=39059968  
+  resource pos=0x2587e00 size=1232896   
+
+== rootfs ext4 @0xfa00000 ==
+  dtb/dtb o 文件: /root/current.dtb, /root/ai-733-original.dtb

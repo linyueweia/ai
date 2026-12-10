@@ -1,0 +1,195 @@
+# ai — AI733 (RK3588) 设备树与 U-Boot 提取件
+
+从两台 AI733 固件镜像里，把**设备树（DTS/DTB）**与 **U-Boot（idbloader / u-boot.itb / FIT 各段）**原样取出来，并反编译成可读的 DTS。
+
+| 项目 | 值 |
+|---|---|
+| 板型 | `AI733 RK3588 Board` |
+| DTS compatible | `ai733,rk3588`, `rockchip,rk3588` |
+| SoC | Rockchip RK3588 (ARM64) |
+| 内核 | `6.1.172-vendor-rk35xx`（两份镜像同一内核） |
+| 序列号样例 | `INDUSTRK2025II0005` |
+
+> 本仓只存**提取产物**，不含内核/根文件系统。所有二进制均按镜像里的偏移原样切出，可用 `meta/SHA256SUMS` 校验，并与 FIT 里记录的自校验 SHA-256 逐项对过（见下）。
+
+---
+
+## 1. 目录
+
+```
+armbian/                     Armbian 26.11.3（trixie）镜像
+├── dts/rk3588-ai-733.dts     完整设备树（反编译，11773 行）
+├── dts/rk3588-ai-733.dtb     原件 287,001 B
+├── u-boot/idbloader.img      DDR 初始化 + U-Boot SPL，216 KiB
+├── u-boot/u-boot.itb         FIT：U-Boot proper + BL31 + 控制 DTB
+├── u-boot/fit/               上面 FIT 里切出来的各段（含 fdt-1.dts）
+└── boot/                     armbianEnv.txt / boot.cmd / boot.scr / 内核 config / os-release
+
+vendor/                      厂商 Debian 11 备份镜像（ai733-debian-backup.img.gz）
+├── dts/
+│   ├── boot-fdt.dts/.dtb          boot 分区 FIT 里的板级设备树（291,494 B）
+│   ├── root_ai-733-original.dtb   rootfs 里 /root/ai-733-original.dtb（291,802 B）
+│   ├── root_current.dtb           rootfs 里 /root/current.dtb（运行期 dump，294,912 B）
+│   └── *.dts                      上述三份的反编译文本
+├── u-boot/
+│   ├── u-boot.itb             p1 整段 2,289,101 B
+│   ├── fit/                   uboot / atf-1..3 / **optee** / 控制 DTB + FIT 结构
+│   └── boot-fit-structure.dts boot 分区内核 FIT 的结构
+└── boot/                      os-release / debian_version / hostname
+
+tools/                       纯 Python 提取链（无 dtc、无 root、Windows 可跑）
+├── extract.py                Armbian 镜像提取（GPT→ext4→dtb；裸区切 idbloader/ITB）
+├── extract_vendor.py         厂商分区表镜像提取（uboot / boot / rootfs 三处）
+├── ext4_reader.py            ext4 只读浏览/提取（走 extent 树）
+├── fdt2dts.py                FDT→DTS 反编译器（对齐 dtc 输出风格）
+├── compare_dtb.py             多份 dtb 结构/status/compatible/reg 对比
+└── gpt_ls.py                  分区表速查
+
+meta/                        SHA256SUMS / 提取报告 / 设备树对比报告
+```
+
+---
+
+## 2. 镜像布局
+
+### 2.1 `Armbian_26.11.3_ai-733_trixie_vendor_6.1.172_minimal.img`
+
+整盘 2,034,237,440 B（1.89 GiB）。**只有一个 GPT 分区**，U-Boot 裸放在分区表之前：
+
+| 区域 | 偏移 | 大小 | 内容 |
+|---|---|---|---|
+| idbloader | `0x8000`（扇区 64） | 221,184 B | 头 `RKNS`；内含 DDR 初始化 + U-Boot SPL（末尾 2 KiB 为 `0xFF` 烧写填充） |
+| u-boot.itb | `0x800000`（扇区 16384） | 1,331,352 B | FIT，数据紧跟 2,560 B 的 FIT 头 |
+| p1 `rootfs` | `0x1000000`（16 MiB） | 1,923 MiB | ext4，label `armbi_root`，`rootdev=UUID=314bc4d6-…` |
+
+内核 6.1.172 与 `/boot/dtb-6.1.172-vendor-rk35xx/rockchip/` 下 283 个 dtb 都在这个 ext4 里；`armbianEnv.txt` 指定 `fdtfile=../rk3588-ai-733.dtb`，串口 `ttyS2,1500000`。
+
+### 2.2 `ai733-debian-backup.img.gz`（厂商 Debian 11）
+
+gz 是**多成员串接**，解压总量 >100 GiB（`userdata` 分区单独就 104 GiB），所以本次只解压前 16 GiB 取头部与 rootfs：
+
+| 分区 | 偏移 | 大小 | 说明 |
+|---|---|---|---|
+| `uboot` | 8 MiB | 4 MiB | FIT：U-Boot 2017.09 / BL31 ×3 / OP-TEE / U-Boot dtb |
+| `misc` | 12 MiB | 4 MiB | |
+| `boot` | 16 MiB | 64 MiB | FIT：板级 **fdt** 291,494 B + kernel 39,059,968 B + resource |
+| `private` / `private1` | 80 / 85 MiB | 5 / 5 MiB | |
+| `recovery` | 90 MiB | 128 MiB | |
+| `backup` | 218 MiB | 32 MiB | |
+| `rootfs` | 250 MiB | 14 GiB | ext4（Debian 11 bullseye，hostname `linaro-alip`），`/root/` 下有两份 dtb |
+| `oem` / `userdat1` / `private2` / `userdata` | 14.6 GiB 起 | … / 104 GiB | 未取 |
+
+---
+
+## 3. U-Boot 明细
+
+### 3.1 Armbian：`U-Boot 2026.04_armbian-2026.04-S88dc-Pa59d-Ha1ff-V2ffd-Bd800-R448a`
+
+`u-boot.itb` 是 FIT（`description = "FIT image for U-Boot with bl31 (TF-A)"`），数据基址 `0x800a00`：
+
+| image | 偏移 | 大小 | 载入地址 | 说明 |
+|---|---|---|---|---|
+| `u-boot` | `0x0` | 986,160 | `0x800000` | U-Boot proper（`u-boot/fit/u-boot.bin`） |
+| `atf-1` | `0xf0e00` | 126,976 | `0x40000` | TF-A BL31 |
+| `atf-2` | `0x10fe00` | 9,022 | `0x5f000` | |
+| `atf-3` | `0x112200` | 8,192 | `0xff100000` | |
+| `fdt-1` | `0x114200` | 197,784 | — | U-Boot 控制设备树，`rk3588-rock-5-itx` |
+
+> U-Boot 的控制 DTB 是 **rock-5-itx**（Armbian 的通用 rk3588 构建），板级信息全部由内核侧的 `rk3588-ai-733.dtb` 提供 —— 这也是 `armbianEnv.txt` 里 `fdtfile` 存在的原因。
+
+### 3.2 厂商：`U-Boot 2017.09`（Rockchip 分支，gcc 10.3.1 / 2021.07 工具链）
+
+`p1 uboot` 是 FIT（`FIT Image with ATF/OP-TEE/U-Boot/MCU`），`data-position` 为分区内绝对偏移：
+
+| image | 偏移 | 大小 | 载入地址 | 说明 |
+|---|---|---|---|---|
+| `uboot` | `0x1000` | 1,561,824 | `0x200000` | U-Boot proper |
+| `atf-1` | `0x17e600` | 200,008 | `0x40000` | BL31（含 BL32 段） |
+| `atf-2` | `0x1af400` | 24,576 | `0xf0000` | |
+| `atf-3` | `0x1b5400` | 24,576 | `0xff100000` | |
+| `optee` | `0x1bb400` | 465,304 | `0x8400000` | OP-TEE（Armbian 那份**没有**） |
+| `fdt` | `0x22ce00` | 8,141 | — | U-Boot dtb，config 名 `rk3588-evb` |
+
+厂商 U-Boot 的载入地址、控制 DTB（8 KiB 的 evb 最小集）与 Armbian 的都不同，两者**不能互换**。
+
+### 3.3 自校验（已逐项比对通过）
+
+切出来的每一段，SHA-256 与 FIT 内 `hash { algo = "sha256" }` 记录完全一致：
+
+| 段 | SHA-256（前 8 字节） |
+|---|---|
+| armbian `u-boot.bin` | `fcff99fe5c9922a2…` |
+| armbian `atf-1.bin`（BL31） | `263477798a027b2d…` |
+| armbian `fdt-1.dtb` | `9caa71aeba97f419…` |
+| vendor `uboot.bin` | `5a81f1a7704006fe…` |
+| vendor `atf-1.bin` | `c902200be1343fe5…` |
+| vendor `optee.bin` | `66e30bf9e879405a…` |
+| vendor `fdt.dtb` | `8ecccd16d2f12c4f…` |
+| vendor `boot-fdt.dtb` | `b439b2a6bedb1c64…` |
+
+---
+
+## 4. 四份设备树
+
+| 文件 | 来源 | 大小 | 节点数 | model |
+|---|---|---|---|---|
+| `armbian/dts/rk3588-ai-733.dtb` | ext4 `/boot/rk3588-ai-733.dtb` | 287,001 | 1569 | `AI733 RK3588 Board` |
+| `vendor/dts/boot-fdt.dtb` | `p3 boot` 的 FIT `images/fdt` | 291,494 | 1578 | `Rockchip RK3588 EVB7 LP4 V10 Board` |
+| `vendor/dts/root_ai-733-original.dtb` | rootfs `/root/ai-733-original.dtb` | 291,802 | 1581 | 同上 |
+| `vendor/dts/root_current.dtb` | rootfs `/root/current.dtb`（运行期 dump） | 294,912 | 1582 | 同上 + `serial-number` + `/memory` |
+
+**关键结论：只有 Armbian 那份是真正的 AI733 板级设备树**（`compatible = "ai733,rk3588"`）；厂商固件三份全部是 `rockchip,rk3588-evb7-lp4-v10` 模板改的，连 AI733 自己的 compatible 都没有。
+
+### 4.1 主要差异（完整清单见 `meta/dts-compare.md`）
+
+- **厂商多出 151~155 个节点**：`adc-keys`（menu/back/vol±，4 键）、3 路 `pwm-backlight`、`dsi@fde20000` / `dsi@fde30000` 的 `simple-panel-dsi` 面板与时序、`bt-sound` / `bt-sco`、`dp0-sound` / `dp1-sound`、`gpio-innohi`（自定义 GPIO 驱动：`ext_12V` / `ext_5V` / `ext_3V3` / `ext_uart_pwr` / `led_y` / `led_b` / `usb20_host_pwren1~2`）。
+- **反向 142 处“只在 Armbian 里有的节点”**：多数是命名差异而非功能差异 —— OPP 表节点名（Armbian `opp-b-1008000000` / 厂商 `opp-1008000000`）、`gpu-panthor@fb000000`（Armbian 主线 panthor）对厂商 `gpu@fb000000`、以及 Armbian 自己的 `gpio-leds` / `dmcdbg`。逐条见 `meta/dts-compare.md`。
+- **面板 LED 引脚两边一致**：`LED_B = GPIO2_B6`、`LED_Y = GPIO0_C5`；差别只在驱动 —— Armbian 用标准 `gpio-leds`（`default-trigger = "default-on"` / `default-state = "off"`），厂商用私有 `gpio-innohi`（带 `default-mode` / `default-value` / `boot-value` 语义）。
+- **12V 风扇两侧同源**：`pwm-fan` 都挂在 `pwm@fd8b0010`（20 kHz，周期 `0xc350`），档位 `0/50/100/150/200/255`；厂商额外带 `rockchip,temp-trips = 50000/55000/60000/65000/70000`（vendor 6.1 私有扩展，主线不认），Armbian 没写。
+- **status 差异 27~30 处**（`meta/dts-compare.md` 有全表），典型如：`pwm@fd8b0030`（Armbian disabled / 厂商 okay）、`can@fea60000`、`i2c@feaa0000`、`serial@feb*`、`hdmi@fdea0000`、`spdif-tx@*`、`usbhost3_0`。
+
+---
+
+## 5. 复现
+
+需要 Python 3.8+（不需要 dtc、不需要 root、不需要挂载镜像）：
+
+```bash
+# Armbian 镜像（.zip 解压出的 .img）
+python tools/extract.py Armbian_26.11.3_ai-733_trixie_vendor_6.1.172_minimal.img out-armbian --tag=armbian
+
+# 厂商备份镜像（先只解出前 16 GiB）
+gzip -dc ai733-debian-backup.img.gz | head -c 17179869184 > head16g.img
+python tools/extract_vendor.py head16g.img out-vendor
+
+# 想看镜像里别的板子的 dtb（Armbian 那份 ext4 里有 283 个）
+python tools/extract.py <img> out2 --dtb-glob='rk3588*.dtb'
+
+# 反编译任意 dtb / 对比多份 dtb
+python tools/fdt2dts.py <dtb> > out.dts
+python tools/compare_dtb.py "A:a.dtb" "B:b.dtb" > compare.md
+```
+
+拿 `dtc` 复核（可选）：
+
+```bash
+dtc -I dtb -O dts -o a.dts armbian/dts/rk3588-ai-733.dtb   # 与 armbian/dts/rk3588-ai-733.dts 应等价
+dtc -I dts -O dtb -o a.dtb armbian/dts/rk3588-ai-733.dts   # 回编译（需自行补 /include/ 依赖）
+```
+
+> 说明：`fdt2dts.py` 的输出与 `dtc -I dtb -O dts` 同风格（tab 缩进、`<0x..>` 单元、字符串列表），但**不产出 phandle 符号名**，只有数字；需要语义化名字时仍建议在 Linux 侧用 `dtc`。
+
+---
+
+## 6. 校验
+
+```bash
+sha256sum -c meta/SHA256SUMS
+```
+
+## 7. 已知限制
+
+- 厂商镜像的 `userdata`（104 GiB）等尾部区域未解压；`root_current.dtb` 是运行期 dump，`/memory` 与 `serial-number` 由 U-Boot 注入，不是 DTS 源文件内容。
+- `boot.cmd` / `boot.scr` 是编译前/后的同一份脚本，`.scr` 为 U-Boot 可执行的 FIT 包装。
+- Armbian ext4 里另有 283 个其它板子的 dtb（`/boot/dtb-6.1.172-vendor-rk35xx/rockchip/`），本仓只取了本板的；需要别的可用 `--dtb-glob` 自己捞。
+- 厂商 `U-Boot 2017.09` 与 Armbian `2026.04` 的载荷布局、载入地址都不同，**切勿混用**。

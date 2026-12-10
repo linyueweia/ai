@@ -1,0 +1,26 @@
+镜像: D:/Hermes/work/ai733/img/Armbian_26.11.3_ai-733_trixie_vendor_6.1.172_minimal.img  2034237440 bytes (1.89 GiB)  tag=armbian
+
+== GPT ==
+  p1 rootfs       first=32768    last=3971071  off=0x1000000   size=1923.0 MiB
+  rootfs = p1 @ 0x1000000
+
+== rootfs 内目标文件 6 个 ==
+  /etc/os-release                                                              324
+  /boot/boot.cmd                                                              5668
+  /boot/armbianEnv.txt                                                         203
+  /boot/boot.scr                                                              5740
+  /boot/config-6.1.172-vendor-rk35xx                                        253311
+  /boot/rk3588-ai-733.dtb                                                   287001
+
+== 裸区 ==
+  idbloader.img  @0x8000  221184 bytes  head=524b4e5300000000
+  FIT 头 2560 bytes, images=5
+  数据基址 = 0x800a00, itb 末端 = 0x945098 (1331352 bytes)
+    u-boot   off=0x0        size=986160   U-Boot
+    atf-1    off=0xf0e00    size=126976   ARM Trusted Firmware
+    atf-2    off=0x10fe00   size=9022     ARM Trusted Firmware
+    atf-3    off=0x112200   size=8192     ARM Trusted Firmware
+    fdt-1    off=0x114200   size=197784   fdt-rockchip/rk3588-rock-5-itx
+
+== 反编译 ==
+  ok  rk3588-ai-733.dtb (287001 bytes dtb)
