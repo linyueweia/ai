@@ -28,7 +28,9 @@
 armbian/                     Armbian 26.11.3（trixie）镜像
 ├── dts/rk3588-ai-733.dts     完整设备树（反编译，11773 行）
 ├── dts/rk3588-ai-733.dtb     原件 287,001 B
-├── u-boot/idbloader.img      DDR 初始化 + U-Boot SPL，216 KiB
+├── u-boot/idbloader.img      DDR 初始化 + U-Boot SPL，221,184 B（尾部 2 KiB 为 `0xFF` 填充）
+├── u-boot/idbloader-spl.dtb  idbloader 里内嵌的 SPL 设备树（model = `Radxa ROCK 5 ITX`）
+├── u-boot/idbloader-spl.dts  上述 dtb 的反编译
 ├── u-boot/u-boot.itb         FIT：U-Boot proper + BL31 + 控制 DTB
 ├── u-boot/fit/               上面 FIT 里切出来的各段（含 fdt-1.dts）
 └── boot/                     armbianEnv.txt / boot.cmd / boot.scr / 内核 config / os-release
@@ -40,6 +42,9 @@ vendor/                      厂商 Debian 11 备份镜像（ai733-debian-backup
 │   ├── root_current.dtb           rootfs 里 /root/current.dtb（运行期 dump，294,912 B）
 │   └── *.dts                      上述三份的反编译文本
 ├── u-boot/
+│   ├── idbloader.img          DDR 初始化 + U-Boot SPL，304,602 B（`0x8000` 起，止于内嵌 dtb 末尾）
+│   ├── idbloader-spl.dtb      idbloader 里内嵌的 SPL 设备树（model = `Rockchip RK3588 Evaluation Board`）
+│   ├── idbloader-spl.dts      上述 dtb 的反编译
 │   ├── u-boot.itb             p1 整段 2,289,101 B
 │   ├── fit/                   uboot / atf-1..3 / **optee** / 控制 DTB + FIT 结构
 │   └── boot-fit-structure.dts boot 分区内核 FIT 的结构
@@ -86,6 +91,7 @@ gz 是**多成员串接**，解压总量 >100 GiB（`userdata` 分区单独就 1
 
 | 分区 | 偏移 | 大小 | 说明 |
 |---|---|---|---|
+| （loader，分区表之前） | `0x8000`（扇区 64） | 304,602 B | 头 `RKNS`；DDR 初始化 + U-Boot SPL；占 512 KiB 槽位，内容后全为 0；同一份内容在 `0x88000` / `0x108000` / `0x188000` / `0x208000` 又各出现一次（逐字节相同） |
 | `uboot` | 8 MiB | 4 MiB | FIT：U-Boot 2017.09 / BL31 ×3 / OP-TEE / U-Boot dtb |
 | `misc` | 12 MiB | 4 MiB | |
 | `boot` | 16 MiB | 64 MiB | FIT：板级 **fdt** 291,494 B + kernel 39,059,968 B + resource |
@@ -128,7 +134,24 @@ gz 是**多成员串接**，解压总量 >100 GiB（`userdata` 分区单独就 1
 
 厂商 U-Boot 的载入地址、控制 DTB（8 KiB 的 evb 最小集）与 Armbian 的都不同，两者**不能互换**。
 
-### 3.3 自校验（已逐项比对通过）
+### 3.3 idbloader（`RKNS`）：两侧 loader 的 SPL 设备树也不是这块板
+
+idbloader 是 **DDR 初始化 bin + U-Boot SPL** 两段裸二进制，拼在一个 `0x8000` 处的 `RKNS` 头后面（`+0x08` 起两个 u16 = `0x0180` / `0x0002`，与「0x180 字节头表 + 2 条 hash 记录」吻合；记录各 88 B，含 32 B 的 SHA-256 样值）。`0x180`~`0x800` 全 0，`0x800` 起才是可执行的 DDR 初始化代码（首指令 `b #4`）。
+
+**SPL 自带一棵只够 SPL 阶段 probe 的小设备树**，model 直接暴露构建时用的模板板：
+
+| | Armbian | 厂商 Debian |
+|---|---|---|
+| 偏移 / 大小 | `0x8000` / 221,184 B（`0x36000`，尾部 2 KiB `0xFF` 烧写填充） | `0x8000` / 304,602 B（`0x4A5DA`，止于内嵌 dtb 末尾，其后全 0） |
+| SPL dtb 相对偏移 / 大小 | `0x341A8` / 5,076 B | `0x492E8` / 4,850 B |
+| SPL dtb `model` | **`Radxa ROCK 5 ITX`**（`radxa,rock-5-itx`） | **`Rockchip RK3588 Evaluation Board`**（`rockchip,rk3588-evb`） |
+| 头里的串口 | `serial2 = /serial@feb50000` | 同 |
+
+结论：**连 loader 层都不是给 AI733 编的** —— 一个拿 ROCK 5 ITX 建，一个是 RK 官方 EVB 通用件。这与第 4 节「名字是 Armbian 的、配置是原厂的」完全同构：**AI733 这个型号在固件里始终没有自己的 loader / SPL dtb**，板级信息一律推迟到内核 dtb 才出现。两侧 loader 因此**不能互换**（SPL 认的 DRAM 参数与 probe 的设备树都不同）。
+
+> 两张 hash 记录因为是「拼接后整包自校验」的产物、覆盖区间无法用常见切法（整段 / 0x800 起 / 组件区间）复现，**本仓只做原样切片、不做 hash 校验**，切片边界由「内嵌 dtb 末尾」这一硬证据确定。
+
+### 3.4 自校验（已逐项比对通过）
 
 切出来的每一段，SHA-256 与 FIT 内 `hash { algo = "sha256" }` 记录完全一致：
 
@@ -142,6 +165,8 @@ gz 是**多成员串接**，解压总量 >100 GiB（`userdata` 分区单独就 1
 | vendor `optee.bin` | `66e30bf9e879405a…` |
 | vendor `fdt.dtb` | `8ecccd16d2f12c4f…` |
 | vendor `boot-fdt.dtb` | `b439b2a6bedb1c64…` |
+
+两份 idbloader 没有 FIT 那样的逐段 hash 可比，整包校验和记在 `meta/SHA256SUMS`（`armbian idbloader.img` = `ef26ba611140bf9c…`、`vendor idbloader.img` = `28a22d98ea7fa213…`）。
 
 ---
 
@@ -207,6 +232,9 @@ dtc -I dts -O dtb -o a.dtb armbian/dts/rk3588-ai-733.dts   # 回编译（需自�
 ```
 
 > 说明：`fdt2dts.py` 的输出与 `dtc -I dtb -O dts` 同风格（tab 缩进、`<0x..>` 单元、字符串列表），但**不产出 phandle 符号名**，只有数字；需要语义化名字时仍建议在 Linux 侧用 `dtc`。
+>
+> `idbloader.img` 曾被 `.gitignore` 的 `*.img` 规则挡在库外（整盘镜像不该入库，loader 该入），
+> 现在 `.gitignore` 里加了 `!*/u-boot/idbloader.img` 例外，提取件直接 `git add` 即可，不必 `-f`。
 
 ---
 

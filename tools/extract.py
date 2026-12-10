@@ -139,6 +139,32 @@ def dts_of(dtb_path, dts_path, header=None):
     return txt
 
 
+def spl_dtb(f, base, limit, outdir, log):
+    """切出 idbloader（RKNS）末尾内嵌的 SPL 设备树并反编译。
+
+    DDR 初始化 + U-Boot SPL 是**两段裸二进制直接拼接**，SPL 自身带一棵
+    极小的、只够 SPL 阶段 probe 的设备树（model 往往就是构建时用的模板
+    板）。它决定了 SPL 认哪种内存/串口，是判断「loader 到底给谁编的」的
+    最直接证据。
+    """
+    if pread(f, base, 4) != b"RKNS":
+        return None
+    blob = pread(f, base, limit)
+    o = blob.find(FDT_MAGIC)
+    if o < 0:
+        return None
+    sz = struct.unpack_from(">I", blob, o + 4)[0]
+    dtb = blob[o:o + sz]
+    dst = os.path.join(outdir, "idbloader-spl.dtb")
+    write(dst, dtb)
+    root, rsv, _ = fdt2dts.parse(dtb)
+    model = dict(root.props).get("model", b"").split(b"\x00")[0].decode("utf-8", "replace")
+    dts_of(dst, os.path.join(outdir, "idbloader-spl.dts"),
+           "idbloader.img 内嵌的 SPL 设备树（model = %s）" % model)
+    log("  idbloader-spl.dtb 相对偏移 %#x  %d bytes  model=%s" % (o, sz, model))
+    return o, sz
+
+
 def main():
     img, out = sys.argv[1], sys.argv[2]
     tag = "armbian"
@@ -203,6 +229,7 @@ def main():
     n = carve(f, IDB_OFF, idb, ITB_OFF - IDB_OFF)
     log("  idbloader.img  @0x%x  %d bytes  head=%s"
         % (IDB_OFF, n, pread(f, IDB_OFF, 8).hex()))
+    spl_dtb(f, IDB_OFF, n, os.path.join(out, "u-boot"), log)
 
     itb = os.path.join(out, "u-boot", "u-boot.itb")
     fit = fit_images(f, ITB_OFF)

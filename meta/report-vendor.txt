@@ -14,6 +14,10 @@
   private2   off= 0x39fa00000 size=   104.0 MiB
   userdata   off= 0x3a6200000 size=104318.0 MiB
 
+== idbloader（RKNS）@0x8000 ==
+  idbloader.img  304602 bytes（槽位 512 KiB，0x4a5da 之后全为 0）
+  idbloader-spl.dtb @0x492e8  4850 bytes  model=Rockchip RK3588 Evaluation Board
+
 == p1 uboot FIT @0x800000（头 2560 字节）==
   config conf: {'description': b'rk3588-evb\x00', 'rollback-index': b'\x00\x00\x00\x00', 'firmware': b'atf-1\x00'}
   uboot    pos=   0x1000 size=1561824  U-Boot

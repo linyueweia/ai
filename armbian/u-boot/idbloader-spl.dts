@@ -1,0 +1,229 @@
+/dts-v1/;
+
+/* idbloader.img 内嵌的 SPL 设备树（model = Radxa ROCK 5 ITX） */
+
+/ {
+	compatible = "radxa,rock-5-itx", "rockchip,rk3588";
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+	model = "Radxa ROCK 5 ITX";
+	aliases {
+		serial2 = "/serial@feb50000";
+		mmc0 = "/mmc@fe2e0000";
+		mmc1 = "/mmc@fe2c0000";
+		spi5 = "/spi@fe2b0000";
+	};
+	firmware {
+		scmi {
+			compatible = "arm,scmi-smc";
+			arm,smc-id = <0x82000010>;
+			shmem = <0x1c>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			phandle = <0x154>;
+			protocol@14 {
+				reg = <0x14>;
+				#clock-cells = <0x01>;
+				phandle = <0x0a>;
+			};
+		};
+	};
+	clock-1 {
+		compatible = "fixed-clock";
+		clock-frequency = <0x16e3600>;
+		clock-output-names = "xin24m";
+		#clock-cells = <0x00>;
+		phandle = <0x157>;
+	};
+	syscon@fd58a000 {
+		compatible = "rockchip,rk3588-pmugrf", "syscon", "simple-mfd";
+		reg = <0x00 0xfd58a000 0x00 0x10000>;
+		phandle = <0x7f>;
+	};
+	syscon@fd58c000 {
+		compatible = "rockchip,rk3588-sys-grf", "syscon";
+		reg = <0x00 0xfd58c000 0x00 0x1000>;
+		phandle = <0x71>;
+	};
+	syscon@fd5b0000 {
+		compatible = "rockchip,rk3588-php-grf", "syscon";
+		reg = <0x00 0xfd5b0000 0x00 0x1000>;
+		phandle = <0x2e>;
+	};
+	syscon@fd5f0000 {
+		compatible = "rockchip,rk3588-ioc", "syscon";
+		reg = <0x00 0xfd5f0000 0x00 0x10000>;
+		phandle = <0x10f>;
+	};
+	clock-controller@fd7c0000 {
+		compatible = "rockchip,rk3588-cru";
+		reg = <0x00 0xfd7c0000 0x00 0x5c000>;
+		rockchip,grf = <0x2e>;
+		#clock-cells = <0x01>;
+		#reset-cells = <0x01>;
+		phandle = <0x21>;
+	};
+	spi@fe2b0000 {
+		compatible = "rockchip,sfc";
+		reg = <0x00 0xfe2b0000 0x00 0x4000>;
+		interrupts = <0x00 0xce 0x04 0x00>;
+		clocks = <0x21 0x12f 0x21 0x130>;
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		status = "okay";
+		pinctrl-names = "default";
+		pinctrl-0 = <0x8d>;
+		u-boot,spl-sfc-no-dma;
+		phandle = <0x194>;
+		flash@0 {
+			compatible = "jedec,spi-nor";
+			reg = <0x00>;
+			spi-max-frequency = <0x2faf080>;
+			spi-rx-bus-width = <0x04>;
+			spi-tx-bus-width = <0x01>;
+			phandle = <0x195>;
+		};
+	};
+	mmc@fe2c0000 {
+		compatible = "rockchip,rk3588-dw-mshc", "rockchip,rk3288-dw-mshc";
+		reg = <0x00 0xfe2c0000 0x00 0x4000>;
+		interrupts = <0x00 0xcb 0x04 0x00>;
+		clocks = <0x0a 0x17 0x0a 0x09 0x21 0x2ad 0x21 0x2ae>;
+		fifo-depth = <0x100>;
+		max-frequency = <0xbebc200>;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x8e 0x8f 0x90 0x91>;
+		power-domains = <0x22 0x28>;
+		status = "okay";
+		bus-width = <0x04>;
+		cap-mmc-highspeed;
+		cap-sd-highspeed;
+		disable-wp;
+		no-sdio;
+		no-mmc;
+		sd-uhs-sdr104;
+		vmmc-supply = <0x92>;
+		vqmmc-supply = <0x93>;
+		u-boot,spl-fifo-mode;
+		phandle = <0x196>;
+	};
+	mmc@fe2e0000 {
+		compatible = "rockchip,rk3588-dwcmshc";
+		reg = <0x00 0xfe2e0000 0x00 0x10000>;
+		interrupts = <0x00 0xcd 0x04 0x00>;
+		clocks = <0x21 0x12c 0x21 0x12a 0x21 0x12b 0x21 0x12d 0x21 0x12e>;
+		max-frequency = <0x8f0d180>;
+		pinctrl-0 = <0x97 0x98 0x99 0x9a 0x9b>;
+		pinctrl-names = "default";
+		resets = <0x21 0x118 0x21 0x116 0x21 0x117 0x21 0x119 0x21 0x11a>;
+		reset-names = "core", "bus", "axi", "block", "timer";
+		status = "okay";
+		bus-width = <0x08>;
+		mmc-hs400-1_8v;
+		mmc-hs400-enhanced-strobe;
+		no-sdio;
+		no-sd;
+		non-removable;
+		u-boot,spl-fifo-mode;
+		phandle = <0x198>;
+	};
+	serial@feb50000 {
+		compatible = "rockchip,rk3588-uart", "snps,dw-apb-uart";
+		reg = <0x00 0xfeb50000 0x00 0x100>;
+		interrupts = <0x00 0x14d 0x04 0x00>;
+		clocks = <0x21 0xaf 0x21 0xa0>;
+		dmas = <0x31 0x0a 0x31 0x0b>;
+		dma-names = "tx", "rx";
+		pinctrl-0 = <0xd2>;
+		pinctrl-names = "default";
+		reg-io-width = <0x04>;
+		reg-shift = <0x02>;
+		status = "okay";
+		clock-frequency = <0x16e3600>;
+		phandle = <0x1be>;
+	};
+	pinctrl {
+		compatible = "rockchip,rk3588-pinctrl";
+		ranges;
+		rockchip,grf = <0x10f>;
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		phandle = <0x110>;
+		pcfg-pull-up {
+			bias-pull-up;
+			phandle = <0x119>;
+		};
+		pcfg-pull-down {
+			bias-pull-down;
+			phandle = <0x113>;
+		};
+		pcfg-pull-none {
+			bias-disable;
+			phandle = <0x111>;
+		};
+		pcfg-pull-up-drv-level-2 {
+			bias-pull-up;
+			drive-strength = <0x02>;
+			phandle = <0x112>;
+		};
+		emmc {
+			emmc-rstnout {
+				rockchip,pins = <0x02 0x03 0x01 0x111>;
+				phandle = <0x97>;
+			};
+			emmc-bus8 {
+				rockchip,pins = <0x02 0x18 0x01 0x112 0x02 0x19 0x01 0x112 0x02 0x1a 0x01 0x112 0x02 0x1b 0x01 0x112 0x02 0x1c 0x01 0x112 0x02 0x1d 0x01 0x112 0x02 0x1e 0x01 0x112 0x02 0x1f 0x01 0x112>;
+				phandle = <0x98>;
+			};
+			emmc-clk {
+				rockchip,pins = <0x02 0x01 0x01 0x112>;
+				phandle = <0x99>;
+			};
+			emmc-cmd {
+				rockchip,pins = <0x02 0x00 0x01 0x112>;
+				phandle = <0x9a>;
+			};
+			emmc-data-strobe {
+				rockchip,pins = <0x02 0x02 0x01 0x113>;
+				phandle = <0x9b>;
+			};
+		};
+		fspi {
+			fspim2-pins {
+				rockchip,pins = <0x03 0x05 0x05 0x112 0x03 0x14 0x02 0x112 0x03 0x00 0x05 0x112 0x03 0x01 0x05 0x112 0x03 0x02 0x05 0x112 0x03 0x03 0x05 0x112>;
+				phandle = <0x8d>;
+			};
+		};
+		sdmmc {
+			sdmmc-bus4 {
+				rockchip,pins = <0x04 0x18 0x01 0x112 0x04 0x19 0x01 0x112 0x04 0x1a 0x01 0x112 0x04 0x1b 0x01 0x112>;
+				phandle = <0x8e>;
+			};
+			sdmmc-clk {
+				rockchip,pins = <0x04 0x1d 0x01 0x112>;
+				phandle = <0x8f>;
+			};
+			sdmmc-cmd {
+				rockchip,pins = <0x04 0x1c 0x01 0x112>;
+				phandle = <0x90>;
+			};
+			sdmmc-det {
+				rockchip,pins = <0x00 0x04 0x01 0x119>;
+				phandle = <0x91>;
+			};
+		};
+		uart2 {
+			uart2m0-xfer {
+				rockchip,pins = <0x00 0x0e 0x0a 0x119 0x00 0x0d 0x0a 0x119>;
+				phandle = <0xd2>;
+			};
+		};
+	};
+	chosen {
+		stdout-path = "serial2:1500000n8";
+		u-boot,spl-boot-order = "same-as-spl", "/mmc@fe2c0000", "/mmc@fe2e0000";
+	};
+	dmc {
+		compatible = "rockchip,rk3588-dmc";
+	};
+};

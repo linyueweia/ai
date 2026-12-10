@@ -1,4 +1,6 @@
 *.img
+# 整盘/备份镜像不入库，但 loader 是提取产物，必须留
+!*/u-boot/idbloader.img
 *.gz
 *.zip
 out-*/

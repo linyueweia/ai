@@ -2,6 +2,7 @@
 """ai-733 厂商备份镜像（ai733-debian-backup.img.gz）提取器。
 
 布局（Rockchip 厂商分区表，非 Armbian）：
+  idbloader @0x8000 512 KiB 槽位 —— RKNS：DDR 初始化 + U-Boot SPL（末尾内嵌 SPL dtb）
   p1 uboot   @8MiB  4MiB   —— FIT: uboot / atf-1..3 / optee / U-Boot dtb（data-position 绝对偏移）
   p3 boot    @16MiB 64MiB  —— FIT: fdt（板级设备树）/ kernel / resource
   p8 rootfs  @250MiB      —— ext4，里面有 /root/current.dtb、/root/ai-733-original.dtb
@@ -113,6 +114,31 @@ def main():
         p = {"off": first * 512, "size": (last - first + 1) * 512, "first": first}
         parts[nm] = p
         log("  %-10s off=%#12x size=%8.1f MiB" % (nm, p["off"], p["size"] / 2 ** 20))
+
+    # ---- idbloader（分区表之前，扇区 64）----
+    # Rockchip 把 loader 落在 GPT 之前：0x8000 起一个 512 KiB 槽位。槽位里
+    # 真实内容止于 SPL 内嵌 dtb 的末尾，其后是磁盘上从未写过的 0。这份备份
+    # 里同一份内容在 0x8000 / 0x88000 / 0x108000 / 0x188000 / 0x208000
+    # 各出现一次（逐字节相同），取第一份即可。
+    IDB_OFF = 0x8000
+    if pread(f, IDB_OFF, 4) == b"RKNS":
+        slot = pread(f, IDB_OFF, 0x80000)
+        doff = slot.find(FDT_MAGIC)
+        if doff < 0:
+            raise SystemExit("idbloader 里没找到内嵌 FDT")
+        dsz = struct.unpack_from(">I", slot, doff + 4)[0]
+        idb_n = doff + dsz
+        log("\n== idbloader（RKNS）@%#x ==" % IDB_OFF)
+        write(os.path.join(out, "u-boot", "idbloader.img"), slot[:idb_n])
+        log("  idbloader.img  %d bytes（槽位 512 KiB，%#x 之后全为 0）" % (idb_n, idb_n))
+        dst = os.path.join(out, "u-boot", "idbloader-spl.dtb")
+        write(dst, slot[doff:idb_n])
+        root, rsv, _ = fdt2dts.parse(slot[doff:idb_n])
+        model = dict(root.props).get("model", b"").split(b"\x00")[0].decode("utf-8", "replace")
+        dts_of(dst, dst[:-4] + ".dts", "厂商 idbloader.img 内嵌的 SPL 设备树（model = %s）" % model)
+        log("  idbloader-spl.dtb @%#x  %d bytes  model=%s" % (doff, dsz, model))
+    else:
+        log("\n== idbloader ==\n  @%#x 不是 RKNS，跳过" % IDB_OFF)
 
     # ---- p1 uboot ----
     if "uboot" in parts:
