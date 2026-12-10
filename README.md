@@ -5,10 +5,18 @@
 | 项目 | 值 |
 |---|---|
 | 板型 | `AI733 RK3588 Board` |
-| DTS compatible | `ai733,rk3588`, `rockchip,rk3588` |
+| **配置基准** | **`vendor/dts/boot-fdt.dtb`（原厂 Debian 出厂固件）** |
+| 原厂 compatible | `rockchip,rk3588-evb7-lp4-v10`, `rockchip,rk3588`（沿用 RK 模板未改名）|
+| Armbian compatible | `ai733,rk3588`, `rockchip,rk3588`（第三方移植所加）|
 | SoC | Rockchip RK3588 (ARM64) |
 | 内核 | `6.1.172-vendor-rk35xx`（两份镜像同一内核） |
 | 序列号样例 | `INDUSTRK2025II0005` |
+
+> **基准声明**：原厂 Debian 是这块板的出厂固件，**本仓一律以它为配置基准**。
+> Armbian 那份是第三方移植（U-Boot 控制 dtb 自报 `rk3588-rock-5-itx`，
+> `armbianEnv.txt` 里 `overlay_prefix=rock-5-itx`），虽有 `ai733,rk3588` 的名字，
+> 却比原厂少 **151 个板级节点**。名字是 Armbian 的，配置是原厂的 ——
+> 完整缺口清单见 [`meta/vendor-baseline.md`](meta/vendor-baseline.md)。
 
 > 本仓只存**提取产物**，不含内核/根文件系统。所有二进制均按镜像里的偏移原样切出，可用 `meta/SHA256SUMS` 校验，并与 FIT 里记录的自校验 SHA-256 逐项对过（见下）。
 
@@ -52,6 +60,8 @@ tools/                       纯 Python 提取链（无 dtc、无 root、Windows
 └── gpt_ls.py                  分区表速查
 
 meta/                        SHA256SUMS / 提取报告 / 设备树对比报告
+├── vendor-baseline.md       ★ 以原厂为准的基准文档：Armbian 缺的 151 节点逐组清单
+└── dts-compare.md           四份 dtb 的结构/status/compatible 差异（基准 = 原厂 boot-FIT）
 ```
 
 ---
@@ -144,12 +154,12 @@ gz 是**多成员串接**，解压总量 >100 GiB（`userdata` 分区单独就 1
 | `vendor/dts/root_ai-733-original.dtb` | rootfs `/root/ai-733-original.dtb` | 291,802 | 1581 | 同上 |
 | `vendor/dts/root_current.dtb` | rootfs `/root/current.dtb`（运行期 dump） | 294,912 | 1582 | 同上 + `serial-number` + `/memory` |
 
-**关键结论：只有 Armbian 那份是真正的 AI733 板级设备树**（`compatible = "ai733,rk3588"`）；厂商固件三份全部是 `rockchip,rk3588-evb7-lp4-v10` 模板改的，连 AI733 自己的 compatible 都没有。
+**关键结论：配置基准是原厂 `vendor/dts/boot-fdt.dtb`**（详见 [`meta/vendor-baseline.md`](meta/vendor-baseline.md)）。它虽然沿用 `rockchip,rk3588-evb7-lp4-v10` 的 compatible（RK 模板没改名），但补齐了全部板级定制 —— `gpio-innohi`（15 个受控点）、`mcu_s105`、双 DSI 面板、LVDS 桥、触摸、ADC 按键、红外、7 路串口、CAN；而 Armbian 那份虽然有 `ai733,rk3588` 的名字，却是第三方拿 Rock 5 ITX 套出来的**最小可用版，比原厂少 151 个板级节点**。**名字是 Armbian 的，配置是原厂的。**
 
 ### 4.1 主要差异（完整清单见 `meta/dts-compare.md`）
 
-- **厂商多出 151~155 个节点**：`adc-keys`（menu/back/vol±，4 键）、3 路 `pwm-backlight`、`dsi@fde20000` / `dsi@fde30000` 的 `simple-panel-dsi` 面板与时序、`bt-sound` / `bt-sco`、`dp0-sound` / `dp1-sound`、`gpio-innohi`（自定义 GPIO 驱动：`ext_12V` / `ext_5V` / `ext_3V3` / `ext_uart_pwr` / `led_y` / `led_b` / `usb20_host_pwren1~2`）。
-- **反向 142 处“只在 Armbian 里有的节点”**：多数是命名差异而非功能差异 —— OPP 表节点名（Armbian `opp-b-1008000000` / 厂商 `opp-1008000000`）、`gpu-panthor@fb000000`（Armbian 主线 panthor）对厂商 `gpu@fb000000`、以及 Armbian 自己的 `gpio-leds` / `dmcdbg`。逐条见 `meta/dts-compare.md`。
+- **原厂比 Armbian 多 151 个节点**（三份原厂 dtb 分别多 151 / 154 / 155）：`gpio-innohi` 整棵子树（15 个受控点）、`mcu_s105` 板级属性、`adc-keys`（menu/back/vol±）、3 路 `pwm-backlight`、`dsi@fde20000` / `dsi@fde30000` 面板与时序、`panel-edp0`、`lcd_param` 十种屏参、`gm8775` LVDS 桥、`gt9xx` 触摸、`bt-sound` / `bt-sco` / `dp0-sound` / `dp1-sound` / `spdif-tx*-sound`、`hdmiphy@fed6/7`、PCIe 与 MIPI 各路 regulator、红外 `ir_key1`、PVTM ×5。逐组清单见 `meta/vendor-baseline.md`。
+- **另有 142 个节点只在 Armbian 里**（原厂没有）：多数是命名差异而非功能差异 —— OPP 表节点名（Armbian `opp-b-1008000000` / 原厂 `opp-1008000000`）、`gpu-panthor@fb000000`（Armbian 主线 panthor）对原厂 `gpu@fb000000`、以及 Armbian 自己的 `gpio-leds` / `dmcdbg`。逐条见 `meta/dts-compare.md`。
 - **面板 LED 引脚两边一致**：`LED_B = GPIO2_B6`、`LED_Y = GPIO0_C5`；差别只在驱动 —— Armbian 用标准 `gpio-leds`（`default-trigger = "default-on"` / `default-state = "off"`），厂商用私有 `gpio-innohi`（带 `default-mode` / `default-value` / `boot-value` 语义）。
 - **12V 风扇两侧同源**：`pwm-fan` 都挂在 `pwm@fd8b0010`（20 kHz，周期 `0xc350`），档位 `0/50/100/150/200/255`；厂商额外带 `rockchip,temp-trips = 50000/55000/60000/65000/70000`（vendor 6.1 私有扩展，主线不认），Armbian 没写。
 - **status 差异 27~30 处**（`meta/dts-compare.md` 有全表），典型如：`pwm@fd8b0030`（Armbian disabled / 厂商 okay）、`can@fea60000`、`i2c@feaa0000`、`serial@feb*`、`hdmi@fdea0000`、`spdif-tx@*`、`usbhost3_0`。
