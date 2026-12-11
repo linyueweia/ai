@@ -3,6 +3,9 @@
 日期：2026-12-10　设备：AI-733（RK3588，8 GiB LPDDR4X，128 GB eMMC）
 镜像：`fnnas_rockchip_ai-733_k6.18.18_2026.09.23.img`（fnOS v1.1.31）
 
+> 该镜像的完整 loader 切片（16 MiB 裸区、idbloader、u-boot.itb、FIT 各段）已归档到
+> [`fnos/u-boot/`](../fnos/u-boot/README.md)，下文第 4 节的五段哈希与那里的 `fit/` 逐字节相同。
+
 ## 1. 现象
 
 冷启动串口停在下面两行之后**再无任何输出**（等 170 秒也没有）：

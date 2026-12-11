@@ -1,6 +1,8 @@
 # ai — AI733 (RK3588) 设备树与 U-Boot 提取件
 
-从两台 AI733 固件镜像里，把**设备树（DTS/DTB）**与 **U-Boot（idbloader / u-boot.itb / FIT 各段）**原样取出来，并反编译成可读的 DTS。
+从三台 AI733 固件镜像里，把**设备树（DTS/DTB）**与 **U-Boot（idbloader / u-boot.itb / FIT 各段）**原样取出来，并反编译成可读的 DTS。
+
+三条线：`armbian/`（Armbian 26.11.3）、`vendor/`（原厂 Debian 11）、**`fnos/`（第三方 fnOS，唯一实测能启动本板的 loader）**。
 
 | 项目 | 值 |
 |---|---|
@@ -49,6 +51,15 @@ vendor/                      厂商 Debian 11 备份镜像（ai733-debian-backup
 │   ├── fit/                   uboot / atf-1..3 / **optee** / 控制 DTB + FIT 结构
 │   └── boot-fit-structure.dts boot 分区内核 FIT 的结构
 └── boot/                      os-release / debian_version / hostname
+
+fnos/                        第三方 fnOS v1.1.31（内核 6.18.18）—— **唯一实测能启动本板的 loader**
+└── u-boot/
+    ├── loader-16m.bin        [0x0, 0x1000000) 整段 16 MiB 原样
+    ├── idbloader.img         320,612 B（`0x8000` 起，止于内嵌 dtb 末尾）
+    ├── idbloader-spl.dtb     内嵌 SPL 设备树（model = `Radxa ROCK 5 ITX`）
+    ├── idbloader-spl.dts     上述 dtb 的反编译
+    ├── u-boot.itb            1,484,857 B（FIT + **external data**）
+    └── fit/                  uboot / atf-1..3 / 控制 DTB + FIT 结构（无 optee）
 
 mcu/                         MCU 子系统（i2c4 @ 0x40，compatible innohi,mcu_s105）
 ├── armbian/ai733-mcu-poweroff.sh  Armbian 侧：关机时 i2c 发断电帧 + 硬盘驻停
@@ -101,6 +112,21 @@ gz 是**多成员串接**，解压总量 >100 GiB（`userdata` 分区单独就 1
 | `rootfs` | 250 MiB | 14 GiB | ext4（Debian 11 bullseye，hostname `linaro-alip`），`/root/` 下有两份 dtb |
 | `oem` / `userdat1` / `private2` / `userdata` | 14.6 GiB 起 | … / 104 GiB | 未取 |
 
+### 2.3 `fnnas_rockchip_ai-733_k6.18.18_2026.09.23.img`（第三方 fnOS）
+
+整盘 6,996,099,072 B。GPT（128 项 PTE），loader 同样裸放在分区表之前：
+
+| 区域 | 偏移 | 大小 | 内容 |
+|---|---|---|---|
+| idbloader | `0x8000` | 320,612 B | 头 `RKNS`；DDR **v1.18-9fa84341ce** + `U-Boot SPL 2017.09_armbian-…-S3f41-Pdfdd-H967e-Ve308-Bbf55-R448a` |
+| u-boot.itb | `0x800000` | 1,484,857 B | FIT `totalsize=1971`，**external data** 模式，数据基址 `FIT头+0x800` |
+| （未取） | `0x96a839` 起 | 至 16 MiB | 全 `0x00` |
+| p1 | `0x1000000`（16 MiB） | — | fnOS 根分区，本仓未取（loader 之外不在提取范围） |
+
+`0x800000` 处 FIT 的 `conf.description = "rk3588-rock-5-itx"`，默认环境 `fdtfile=rockchip/rk3588-rock-5-itx.dtb`、
+`soc=rockchip`、`bootdelay=0` —— 所以板级 DTB 必须由启动分区自己的 `boot.scr` / `armbianEnv.txt` 覆盖，
+不能指望 loader 默认值。详见 [`fnos/u-boot/README.md`](fnos/u-boot/README.md)。
+
 ---
 
 ## 3. U-Boot 明细
@@ -134,24 +160,47 @@ gz 是**多成员串接**，解压总量 >100 GiB（`userdata` 分区单独就 1
 
 厂商 U-Boot 的载入地址、控制 DTB（8 KiB 的 evb 最小集）与 Armbian 的都不同，两者**不能互换**。
 
-### 3.3 idbloader（`RKNS`）：两侧 loader 的 SPL 设备树也不是这块板
+### 3.3 idbloader（`RKNS`）：三份 loader 的 SPL 设备树都不是 AI733 自己的型号
 
 idbloader 是 **DDR 初始化 bin + U-Boot SPL** 两段裸二进制，拼在一个 `0x8000` 处的 `RKNS` 头后面（`+0x08` 起两个 u16 = `0x0180` / `0x0002`，与「0x180 字节头表 + 2 条 hash 记录」吻合；记录各 88 B，含 32 B 的 SHA-256 样值）。`0x180`~`0x800` 全 0，`0x800` 起才是可执行的 DDR 初始化代码（首指令 `b #4`）。
 
 **SPL 自带一棵只够 SPL 阶段 probe 的小设备树**，model 直接暴露构建时用的模板板：
 
-| | Armbian | 厂商 Debian |
-|---|---|---|
-| 偏移 / 大小 | `0x8000` / 221,184 B（`0x36000`，尾部 2 KiB `0xFF` 烧写填充） | `0x8000` / 304,602 B（`0x4A5DA`，止于内嵌 dtb 末尾，其后全 0） |
-| SPL dtb 相对偏移 / 大小 | `0x341A8` / 5,076 B | `0x492E8` / 4,850 B |
-| SPL dtb `model` | **`Radxa ROCK 5 ITX`**（`radxa,rock-5-itx`） | **`Rockchip RK3588 Evaluation Board`**（`rockchip,rk3588-evb`） |
-| 头里的串口 | `serial2 = /serial@feb50000` | 同 |
+| | Armbian | 厂商 Debian | **第三方 fnOS** |
+|---|---|---|---|
+| 偏移 / 大小 | `0x8000` / 221,184 B（尾部 2 KiB `0xFF` 烧写填充） | `0x8000` / 304,602 B（止于内嵌 dtb 末尾，其后全 0） | `0x8000` / 320,612 B（止于内嵌 dtb 末尾，其后 8,035,229 B 全 0） |
+| DDR blob | `v1.20-b8ce94f14b` | 无版本标签（2017.09 老件） | **`v1.18-9fa84341ce`** |
+| SPL | `2026.04_armbian-…-S88dc…` | `2017.09-g5f53abfa1e-221223 #zzz` | `2017.09_armbian-…-S3f41-Pdfdd-H967e-Ve308-Bbf55-R448a` |
+| SPL dtb 相对偏移 / 大小 | `0x341A8` / 5,076 B | `0x492E8` / 4,850 B | `0x55058` / 5,132 B |
+| SPL dtb `model` | **`Radxa ROCK 5 ITX`**（`radxa,rock-5-itx`） | **`Rockchip RK3588 Evaluation Board`**（`rockchip,rk3588-evb`） | **`Radxa ROCK 5 ITX`**（`radxa,rock-5-itx`） |
+| 头里的串口 | `serial2 = /serial@feb50000` | 同 | 同 |
+| 实机结果 | **上电串口 0 字节**（SPL 打印前即死） | 原厂出厂件，可用 | **能启动** |
 
-结论：**连 loader 层都不是给 AI733 编的** —— 一个拿 ROCK 5 ITX 建，一个是 RK 官方 EVB 通用件。这与第 4 节「名字是 Armbian 的、配置是原厂的」完全同构：**AI733 这个型号在固件里始终没有自己的 loader / SPL dtb**，板级信息一律推迟到内核 dtb 才出现。两侧 loader 因此**不能互换**（SPL 认的 DRAM 参数与 probe 的设备树都不同）。
+**结论修正**：三份 loader 的 SPL dtb **都不是**「AI733」专属型号 —— 两个拿 ROCK 5 ITX 建，一个是 RK 官方 EVB 通用件。所以**决定能不能启动的不是 SPL dtb 的板名**：Armbian 与本件（fnOS）的 SPL dtb 板名完全相同，一个死一个活，差别在 **DDR blob 与 SPL 构建**——可用组合是 `DDR v1.18-9fa84341ce` + `U-Boot SPL 2017.09` 系，Armbian 的 `DDR v1.20` + `2026.04` 在这块板上过不了 DRAM 训练。
+
+板级信息一律推迟到内核 dtb 才出现（第 4 节），因此 `AI733` 这个型号在 loader 层始终是「借用别人的 SPL dtb」。三份 loader **互相不能混搭**（DDR 参数、SPL probe 的设备树、BL31 载入地址都不同）。
+
+> 补充：`fnos` 那份与 `vendor` 那份虽同属 2017.09 代，但**不是同一个构建**（SPL 版本串不同、FIT 布局不同：vendor 用 `data-position`，fnos 用 `data-offset` + external data），也不能互换。
 
 > 两张 hash 记录因为是「拼接后整包自校验」的产物、覆盖区间无法用常见切法（整段 / 0x800 起 / 组件区间）复现，**本仓只做原样切片、不做 hash 校验**，切片边界由「内嵌 dtb 末尾」这一硬证据确定。
 
-### 3.4 自校验（已逐项比对通过）
+### 3.4 第三方 fnOS：`u-boot.itb` 是 **external data** FIT
+
+`0x800000` 处 FIT `totalsize` 只有 **1971 B**，真数据按 `data-offset` 追加在后，且 **`data-offset` 相对 `FIT 头 + 0x800`**（不是相对 FIT 头）：
+
+| image | offset | size | 绝对范围 | 载入地址 |
+|---|---|---|---|---|
+| `uboot` | `0x000000` | 1,199,592 | `0x800800..0x9255e8` | `0x200000` |
+| `atf-1` | `0x124e00` | 204,860 | `0x925600..0x95763c` | `0x40000` |
+| `atf-2` | `0x157000` | 36,864 | `0x957800..0x960800` | `0xff100000` |
+| `atf-3` | `0x160000` | 24,576 | `0x960800..0x966800` | `0xf0000` |
+| `fdt` | `0x166000` | 16,441 | `0x966800..0x96a839` | — |
+
+基址 `+0x800` 是**用 FIT 内 `hash/value` 反证**的：换成 `FIT头` / `+0xa00` / `+0x200` 五段都算不出记录值。
+`0x96a839` 之后到 16 MiB 全 `0x00`，所以 `u-boot.itb` 长度就是 1,484,857 B。
+FIT 里没有 `optee` 段（厂商那份有 465,304 B 的 OP-TEE）。
+
+### 3.5 自校验（已逐项比对通过）
 
 切出来的每一段，SHA-256 与 FIT 内 `hash { algo = "sha256" }` 记录完全一致：
 
@@ -165,8 +214,17 @@ idbloader 是 **DDR 初始化 bin + U-Boot SPL** 两段裸二进制，拼在一�
 | vendor `optee.bin` | `66e30bf9e879405a…` |
 | vendor `fdt.dtb` | `8ecccd16d2f12c4f…` |
 | vendor `boot-fdt.dtb` | `b439b2a6bedb1c64…` |
+| **fnos `u-boot.bin`** | `9db4275c133170a0…` |
+| **fnos `bl31.bin`（atf-1）** | `7612223b82b911a5…` |
+| **fnos `atf-2.bin`** | `70505bb764db81a6…` |
+| **fnos `atf-3.bin`** | `b2af21b50499777f…` |
+| **fnos `fdt-1.dtb`** | `61f8f4cb0e6e04dd…` |
 
-两份 idbloader 没有 FIT 那样的逐段 hash 可比，整包校验和记在 `meta/SHA256SUMS`（`armbian idbloader.img` = `ef26ba611140bf9c…`、`vendor idbloader.img` = `28a22d98ea7fa213…`）。
+> fnos 这五条与 [`meta/boot-hang-boot-targets.md`](meta/boot-hang-boot-targets.md) 第 4 节记录的哈希逐字节相同
+> —— 那份文档分析的镜像就是本仓 `fnos/` 的来源件，两边可互相引用。
+
+三份 idbloader 没有 FIT 那样的逐段 hash 可比，整包校验和记在 `meta/SHA256SUMS`
+（`armbian idbloader.img` = `ef26ba611140bf9c…`、`vendor idbloader.img` = `28a22d98ea7fa213…`、`fnos idbloader.img` = `f0492a5c2501aaf3…`）。
 
 ---
 
@@ -180,6 +238,8 @@ idbloader 是 **DDR 初始化 bin + U-Boot SPL** 两段裸二进制，拼在一�
 | `vendor/dts/root_current.dtb` | rootfs `/root/current.dtb`（运行期 dump） | 294,912 | 1582 | 同上 + `serial-number` + `/memory` |
 
 **关键结论：配置基准是原厂 `vendor/dts/boot-fdt.dtb`**（详见 [`meta/vendor-baseline.md`](meta/vendor-baseline.md)）。它虽然沿用 `rockchip,rk3588-evb7-lp4-v10` 的 compatible（RK 模板没改名），但补齐了全部板级定制 —— `gpio-innohi`（15 个受控点）、`mcu_s105`、双 DSI 面板、LVDS 桥、触摸、ADC 按键、红外、7 路串口、CAN；而 Armbian 那份虽然有 `ai733,rk3588` 的名字，却是第三方拿 Rock 5 ITX 套出来的**最小可用版，比原厂少 151 个板级节点**。**名字是 Armbian 的，配置是原厂的。**
+
+> 第三方 fnOS 的板级 DTB（130,337 B，能启动本板的那份）不在本仓，归档在 `ai-ff` 仓的 `refs/rk3588-ai-733-fnos-hardware-truth.dtb` 与 `refs/fnos-boot/`。
 
 ### 4.1 主要差异（完整清单见 `meta/dts-compare.md`）
 
@@ -250,6 +310,8 @@ sha256sum -c meta/SHA256SUMS
 - `boot.cmd` / `boot.scr` 是编译前/后的同一份脚本，`.scr` 为 U-Boot 可执行的 FIT 包装。
 - Armbian ext4 里另有 283 个其它板子的 dtb（`/boot/dtb-6.1.172-vendor-rk35xx/rockchip/`），本仓只取了本板的；需要别的可用 `--dtb-glob` 自己捞。
 - 厂商 `U-Boot 2017.09` 与 Armbian `2026.04` 的载荷布局、载入地址都不同，**切勿混用**。
+- `fnos/u-boot/loader-16m.bin` 是**未打补丁的原件**：默认 `boot_targets` 把 eMMC 排第六，冷启动会停在 nvme 探测（见 [`meta/boot-hang-boot-targets.md`](meta/boot-hang-boot-targets.md)）。要能用需改 env 串与 FIT 内 uboot 哈希两个扇区；本仓保留原件作对照基线。
+- `fnos` 只取 loader（前 16 MiB），p1 根分区未提取。
 - **MCU 脚本未接线**：Armbian 映像里 `ai733-mcu-poweroff.sh` 没有 systemd-shutdown hook 挂载点，
   原厂 `mcu.service` 在 `multi-user.target.wants` 里也无 enable 链接 —— 两者都需要实机
   `systemctl` 确认后再启用，不要凭文件存在判断已生效。

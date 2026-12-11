@@ -1,0 +1,92 @@
+/dts-v1/;
+
+/* p1 16 MiB 裸区的 u-boot.itb FIT 结构（第三方 fnOS，能启动本板） */
+/* data-offset 相对「FIT 头 + 0x800」；每段已用 FIT 内 hash 段校验 */
+
+/ {
+	version = <0>;
+	totalsize = <0x7b3>;
+	timestamp = <0x691df92b>;
+	description = "FIT Image with ATF/OP-TEE/U-Boot/MCU";
+	#address-cells = <0x01>;
+	images {
+		uboot {
+			data-size = <0x124de8>;
+			data-offset = <0x0>;
+			description = "U-Boot";
+			type = "standalone";
+			arch = "arm64";
+			os = "U-Boot";
+			compression = "none";
+			load = <0x200000>;
+			hash {
+				value = <0x9db4275c 0x133170a0 0x2d335b53 0xd8f4f7f8 0x08131156 0x447f1bfc 0x6dcbc722 0x7e1fd4fe>;
+				algo = "sha256";
+			};
+		};
+		atf-1 {
+			data-size = <0x3203c>;
+			data-offset = <0x124e00>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0x40000>;
+			hash {
+				value = <0x7612223b 0x82b911a5 0x6f044a2b 0xe63befd1 0xe0d47f95 0x79c50e5b 0x59ca62f1 0x2361912d>;
+				algo = "sha256";
+			};
+		};
+		atf-2 {
+			data-size = <0x9000>;
+			data-offset = <0x157000>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0xff100000>;
+			hash {
+				value = <0x70505bb7 0x64db81a6 0x65c8bba4 0x953d804e 0xd9eab580 0xd5428888 0xa4436121 0xeff11c50>;
+				algo = "sha256";
+			};
+		};
+		atf-3 {
+			data-size = <0x6000>;
+			data-offset = <0x160000>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0xf0000>;
+			hash {
+				value = <0xb2af21b5 0x0499777f 0x862cc9d8 0xd6ca9707 0x248694b7 0x39badbe8 0x75e3b683 0x4ae77e0d>;
+				algo = "sha256";
+			};
+		};
+		fdt {
+			data-size = <0x4039>;
+			data-offset = <0x166000>;
+			description = "U-Boot dtb";
+			type = "flat_dt";
+			arch = "arm64";
+			compression = "none";
+			hash {
+				value = <0x61f8f4cb 0x0e6e04dd 0x47514445 0x9d28590e 0x216459b6 0x42099b37 0x95f00249 0xb94688c2>;
+				algo = "sha256";
+			};
+		};
+	};
+	configurations {
+		default = "conf";
+		conf {
+			description = "rk3588-rock-5-itx";
+			rollback-index = <0x00>;
+			firmware = "atf-1";
+			loadables = "uboot", "atf-2", "atf-3";
+			fdt = "fdt";
+		};
+	};
+};

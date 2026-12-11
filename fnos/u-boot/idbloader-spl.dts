@@ -1,0 +1,239 @@
+/dts-v1/;
+
+/ {
+	compatible = "radxa,rock-5-itx", "rockchip,rk3588";
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+	model = "Radxa ROCK 5 ITX";
+	aliases {
+		serial2 = "/serial@feb50000";
+		spi5 = "/spi@fe2b0000";
+		gpio0 = "/pinctrl/gpio@fd8a0000";
+		mmc0 = "/mmc@fe2e0000";
+		mmc1 = "/mmc@fe2c0000";
+	};
+	firmware {
+		u-boot,dm-spl;
+		scmi {
+			compatible = "arm,scmi-smc";
+			shmem = <0x10000009>;
+			arm,smc-id = <0x82000010>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			u-boot,dm-spl;
+			protocol@14 {
+				reg = <0x14>;
+				#clock-cells = <0x01>;
+				u-boot,dm-spl;
+				phandle = <0x1000000a>;
+			};
+		};
+	};
+	sram@10f000 {
+		compatible = "mmio-sram";
+		reg = <0x00 0x10f000 0x00 0x100>;
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		ranges = <0x00 0x00 0x10f000 0x100>;
+		u-boot,dm-spl;
+		scmi_shmem@0 {
+			compatible = "arm,scmi-shmem";
+			reg = <0x00 0x100>;
+			u-boot,dm-spl;
+			phandle = <0x10000009>;
+		};
+	};
+	syscon@fd58c000 {
+		compatible = "rockchip,rk3588-sys-grf", "syscon";
+		reg = <0x00 0xfd58c000 0x00 0x1000>;
+		u-boot,dm-spl;
+		status = "okay";
+		phandle = <0x10000026>;
+	};
+	syscon@fd5f0000 {
+		compatible = "rockchip,rk3588-ioc", "syscon";
+		reg = <0x00 0xfd5f0000 0x00 0x10000>;
+		u-boot,dm-spl;
+		phandle = <0x10000097>;
+	};
+	clock-controller@fd7c0000 {
+		compatible = "rockchip,rk3588-cru";
+		rockchip,grf = <0x10000015>;
+		reg = <0x00 0xfd7c0000 0x00 0x5c000>;
+		#clock-cells = <0x01>;
+		#reset-cells = <0x01>;
+		u-boot,dm-spl;
+		status = "okay";
+		phandle = <0x1000000b>;
+	};
+	spi@fe2b0000 {
+		compatible = "rockchip,sfc";
+		reg = <0x00 0xfe2b0000 0x00 0x4000>;
+		interrupts = <0x00 0xce 0x04>;
+		clocks = <0x1000000b 0x13d 0x1000000b 0x13e>;
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		status = "okay";
+		u-boot,dm-spl;
+		flash@0 {
+			u-boot,dm-spl;
+			compatible = "spi-nand";
+			reg = <0x00>;
+			spi-tx-bus-width = <0x01>;
+			spi-rx-bus-width = <0x04>;
+			spi-max-frequency = <0x4c4b400>;
+		};
+		flash@1 {
+			u-boot,dm-spl;
+			compatible = "jedec,spi-nor";
+			label = "sfc_nor";
+			reg = <0x00>;
+			spi-tx-bus-width = <0x01>;
+			spi-rx-bus-width = <0x04>;
+			spi-max-frequency = <0x4c4b400>;
+		};
+	};
+	mmc@fe2c0000 {
+		compatible = "rockchip,rk3588-dw-mshc", "rockchip,rk3288-dw-mshc";
+		reg = <0x00 0xfe2c0000 0x00 0x4000>;
+		interrupts = <0x00 0xcb 0x04>;
+		clocks = <0x1000000a 0x09 0x1000000a 0x17 0x1000000b 0x2c2 0x1000000b 0x2c3>;
+		fifo-depth = <0x100>;
+		max-frequency = <0xbebc200>;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x1000002a 0x1000002b 0x1000002c 0x1000002d>;
+		status = "okay";
+		bus-width = <0x04>;
+		u-boot,dm-spl;
+		cd-gpios = <0x1000002e 0x04 0x00>;
+	};
+	mmc@fe2e0000 {
+		compatible = "rockchip,rk3588-dwcmshc", "rockchip,dwcmshc-sdhci";
+		reg = <0x00 0xfe2e0000 0x00 0x10000>;
+		interrupts = <0x00 0xcd 0x04>;
+		clocks = <0x1000000b 0x13a 0x1000000b 0x138 0x1000000b 0x139 0x1000000b 0x13b 0x1000000b 0x13c>;
+		max-frequency = <0xbebc200>;
+		status = "okay";
+		bus-width = <0x08>;
+		u-boot,dm-spl;
+		mmc-hs200-1_8v;
+		non-removable;
+	};
+	decompress@fea80000 {
+		compatible = "rockchip,hw-decompress";
+		reg = <0x00 0xfea80000 0x00 0x1000>;
+		interrupts = <0x00 0x55 0x04>;
+		clocks = <0x1000000b 0x75 0x1000000b 0x77 0x1000000b 0x76>;
+		resets = <0x1000000b 0x118>;
+		reset-names = "dresetn";
+		status = "okay";
+		u-boot,dm-spl;
+	};
+	serial@feb50000 {
+		compatible = "rockchip,rk3588-uart", "snps,dw-apb-uart";
+		reg = <0x00 0xfeb50000 0x00 0x100>;
+		interrupts = <0x00 0x14d 0x04>;
+		clocks = <0x1000000b 0xbb 0x1000000b 0xac>;
+		reg-shift = <0x02>;
+		reg-io-width = <0x04>;
+		dmas = <0x10000017 0x0a 0x10000017 0x0b>;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x10000073>;
+		status = "okay";
+		u-boot,dm-spl;
+	};
+	otp@fecc0000 {
+		compatible = "rockchip,rk3588-otp";
+		reg = <0x00 0xfecc0000 0x00 0x400>;
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		clocks = <0x1000000b 0x96 0x1000000b 0x95 0x1000000b 0x97 0x1000000b 0x99>;
+		resets = <0x1000000b 0x12a 0x1000000b 0x129 0x1000000b 0x12b>;
+		reset-names = "otpc", "apb", "arb";
+		u-boot,dm-spl;
+		status = "okay";
+	};
+	pinctrl {
+		compatible = "rockchip,rk3588-pinctrl";
+		rockchip,grf = <0x10000097>;
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+		u-boot,dm-spl;
+		phandle = <0x10000098>;
+		gpio@fd8a0000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0x00 0xfd8a0000 0x00 0x100>;
+			interrupts = <0x00 0x115 0x04>;
+			clocks = <0x1000000b 0x284 0x1000000b 0x285>;
+			gpio-controller;
+			#gpio-cells = <0x02>;
+			gpio-ranges = <0x10000098 0x00 0x00 0x20>;
+			interrupt-controller;
+			#interrupt-cells = <0x02>;
+			u-boot,dm-spl;
+			status = "okay";
+			phandle = <0x1000002e>;
+		};
+		pcfg-pull-up {
+			bias-pull-up;
+			u-boot,dm-spl;
+			phandle = <0x1000009b>;
+		};
+		pcfg-pull-none {
+			bias-disable;
+			u-boot,dm-spl;
+			phandle = <0x10000099>;
+		};
+		pcfg-pull-up-drv-level-2 {
+			bias-pull-up;
+			drive-strength = <0x02>;
+			u-boot,dm-spl;
+			phandle = <0x1000009a>;
+		};
+		sdmmc {
+			u-boot,dm-spl;
+			sdmmc-bus4 {
+				rockchip,pins = <0x04 0x18 0x01 0x1000009a 0x04 0x19 0x01 0x1000009a 0x04 0x1a 0x01 0x1000009a 0x04 0x1b 0x01 0x1000009a>;
+				u-boot,dm-spl;
+				phandle = <0x1000002d>;
+			};
+			sdmmc-clk {
+				rockchip,pins = <0x04 0x1d 0x01 0x1000009a>;
+				u-boot,dm-spl;
+				phandle = <0x1000002a>;
+			};
+			sdmmc-cmd {
+				rockchip,pins = <0x04 0x1c 0x01 0x1000009a>;
+				u-boot,dm-spl;
+				phandle = <0x1000002b>;
+			};
+			sdmmc-det {
+				rockchip,pins = <0x00 0x04 0x01 0x1000009b>;
+				u-boot,dm-spl;
+				phandle = <0x1000002c>;
+			};
+			sdmmc-pwren {
+				rockchip,pins = <0x00 0x05 0x02 0x10000099>;
+				u-boot,dm-spl;
+			};
+		};
+	};
+	crypto@fe370000 {
+		compatible = "rockchip,rk3588-crypto";
+		reg = <0x00 0xfe370000 0x00 0x4000>;
+		clocks = <0x1000000a 0x14 0x1000000a 0x15>;
+		clock-frequency = <0x14dc9380 0x14dc9380>;
+		status = "okay";
+		u-boot,dm-spl;
+	};
+	chosen {
+		stdout-path = "/serial@feb50000";
+		u-boot,spl-boot-order = "/mmc@fe2c0000", "/spi@fe2b0000/flash@1", "/mmc@fe2e0000", "/spi@fe2b0000/flash@0";
+	};
+	secure-otp@fe3a0000 {
+		u-boot,dm-spl;
+		compatible = "rockchip,rk3588-secure-otp";
+		reg = <0x00 0xfe3a0000 0x00 0x4000>;
+	};
+};

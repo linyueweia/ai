@@ -1,0 +1,741 @@
+/dts-v1/;
+
+/ {
+	compatible = "radxa,rock-5-itx", "rockchip,rk3588";
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+	model = "Radxa ROCK 5 ITX";
+	aliases {
+		serial2 = "/serial@feb50000";
+		spi5 = "/spi@fe2b0000";
+		gpio0 = "/pinctrl/gpio@fd8a0000";
+		gpio1 = "/pinctrl/gpio@fec20000";
+		gpio2 = "/pinctrl/gpio@fec30000";
+		gpio3 = "/pinctrl/gpio@fec40000";
+		gpio4 = "/pinctrl/gpio@fec50000";
+		mmc0 = "/mmc@fe2e0000";
+		mmc1 = "/mmc@fe2c0000";
+	};
+	firmware {
+		u-boot,dm-spl;
+		scmi {
+			compatible = "arm,scmi-smc";
+			shmem = <0x10000009>;
+			arm,smc-id = <0x82000010>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			u-boot,dm-spl;
+			protocol@14 {
+				reg = <0x14>;
+				#clock-cells = <0x01>;
+				u-boot,dm-spl;
+				phandle = <0x1000000a>;
+			};
+		};
+	};
+	psci {
+		compatible = "arm,psci-1.0";
+		method = "smc";
+		u-boot,dm-pre-reloc;
+		status = "okay";
+	};
+	xin24m {
+		compatible = "fixed-clock";
+		#clock-cells = <0x00>;
+		clock-frequency = <0x16e3600>;
+		clock-output-names = "xin24m";
+		u-boot,dm-pre-reloc;
+		status = "okay";
+	};
+	sram@10f000 {
+		compatible = "mmio-sram";
+		reg = <0x00 0x10f000 0x00 0x100>;
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		ranges = <0x00 0x00 0x10f000 0x100>;
+		u-boot,dm-spl;
+		scmi_shmem@0 {
+			compatible = "arm,scmi-shmem";
+			reg = <0x00 0x100>;
+			u-boot,dm-spl;
+			phandle = <0x10000009>;
+		};
+	};
+	usb@fc800000 {
+		compatible = "rockchip,rk3588-ehci", "generic-ehci";
+		reg = <0x00 0xfc800000 0x00 0x40000>;
+		interrupts = <0x00 0xd7 0x04>;
+		clocks = <0x1000000b 0x19d 0x1000000b 0x19e 0x1000000e>;
+		companion = <0x1000000f>;
+		phys = <0x10000010>;
+		phy-names = "usb2-phy";
+		power-domains = <0x1000000c 0x1f>;
+		status = "okay";
+		u-boot,dm-pre-reloc;
+	};
+	usb@fc840000 {
+		compatible = "generic-ohci";
+		reg = <0x00 0xfc840000 0x00 0x40000>;
+		interrupts = <0x00 0xd8 0x04>;
+		clocks = <0x1000000b 0x19d 0x1000000b 0x19e 0x1000000e>;
+		phys = <0x10000010>;
+		phy-names = "usb2-phy";
+		power-domains = <0x1000000c 0x1f>;
+		status = "okay";
+		u-boot,dm-pre-reloc;
+		phandle = <0x1000000f>;
+	};
+	usb@fc880000 {
+		compatible = "rockchip,rk3588-ehci", "generic-ehci";
+		reg = <0x00 0xfc880000 0x00 0x40000>;
+		interrupts = <0x00 0xda 0x04>;
+		clocks = <0x1000000b 0x19f 0x1000000b 0x1a0 0x10000011>;
+		companion = <0x10000012>;
+		phys = <0x10000013>;
+		phy-names = "usb2-phy";
+		power-domains = <0x1000000c 0x1f>;
+		status = "okay";
+		u-boot,dm-pre-reloc;
+	};
+	usb@fc8c0000 {
+		compatible = "generic-ohci";
+		reg = <0x00 0xfc8c0000 0x00 0x40000>;
+		interrupts = <0x00 0xdb 0x04>;
+		clocks = <0x1000000b 0x19f 0x1000000b 0x1a0 0x10000011>;
+		phys = <0x10000013>;
+		phy-names = "usb2-phy";
+		power-domains = <0x1000000c 0x1f>;
+		status = "okay";
+		u-boot,dm-pre-reloc;
+		phandle = <0x10000012>;
+	};
+	syscon@fd58c000 {
+		compatible = "rockchip,rk3588-sys-grf", "syscon";
+		reg = <0x00 0xfd58c000 0x00 0x1000>;
+		u-boot,dm-spl;
+		status = "okay";
+		phandle = <0x10000026>;
+	};
+	syscon@fd5ac000 {
+		compatible = "rockchip,rk3588-usb-grf", "syscon";
+		reg = <0x00 0xfd5ac000 0x00 0x4000>;
+		u-boot,dm-pre-reloc;
+		phandle = <0x10000092>;
+	};
+	syscon@fd5b0000 {
+		compatible = "rockchip,rk3588-php-grf", "syscon";
+		reg = <0x00 0xfd5b0000 0x00 0x1000>;
+		u-boot,dm-pre-reloc;
+		status = "okay";
+		phandle = <0x10000015>;
+	};
+	syscon@fd5bc000 {
+		compatible = "rockchip,pipe-phy-grf", "syscon";
+		reg = <0x00 0xfd5bc000 0x00 0x100>;
+		u-boot,dm-pre-reloc;
+		status = "okay";
+		phandle = <0x10000095>;
+	};
+	syscon@fd5c4000 {
+		compatible = "rockchip,pipe-phy-grf", "syscon";
+		reg = <0x00 0xfd5c4000 0x00 0x100>;
+		u-boot,dm-pre-reloc;
+		status = "okay";
+		phandle = <0x10000096>;
+	};
+	syscon@fd5c8000 {
+		compatible = "rockchip,rk3588-usbdpphy-grf", "syscon";
+		reg = <0x00 0xfd5c8000 0x00 0x4000>;
+		u-boot,dm-pre-reloc;
+		phandle = <0x10000093>;
+	};
+	syscon@fd5d0000 {
+		compatible = "rockchip,rk3588-usb2phy-grf", "syscon", "simple-mfd";
+		reg = <0x00 0xfd5d0000 0x00 0x4000>;
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		u-boot,dm-pre-reloc;
+		phandle = <0x10000091>;
+		usb2-phy@0 {
+			compatible = "rockchip,rk3588-usb2phy";
+			reg = <0x00 0x10>;
+			interrupts = <0x00 0x189 0x04>;
+			resets = <0x1000000b 0xc0047 0x1000000b 0x488>;
+			reset-names = "phy", "apb";
+			clocks = <0x1000000b 0x2b5>;
+			#clock-cells = <0x00>;
+			status = "okay";
+			u-boot,dm-pre-reloc;
+			otg-port {
+				#phy-cells = <0x00>;
+				status = "okay";
+				u-boot,dm-pre-reloc;
+				phandle = <0x1000000d>;
+			};
+		};
+	};
+	syscon@fd5d8000 {
+		compatible = "rockchip,rk3588-usb2phy-grf", "syscon", "simple-mfd";
+		reg = <0x00 0xfd5d8000 0x00 0x4000>;
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		u-boot,dm-pre-reloc;
+		status = "okay";
+		usb2-phy@8000 {
+			compatible = "rockchip,rk3588-usb2phy";
+			reg = <0x8000 0x10>;
+			interrupts = <0x00 0x187 0x04>;
+			resets = <0x1000000b 0xc0049 0x1000000b 0x48a>;
+			reset-names = "phy", "apb";
+			clocks = <0x1000000b 0x2b5>;
+			clock-output-names = "usb480m_phy2";
+			#clock-cells = <0x00>;
+			status = "okay";
+			u-boot,dm-pre-reloc;
+			phandle = <0x1000000e>;
+			host-port {
+				#phy-cells = <0x00>;
+				status = "okay";
+				u-boot,dm-pre-reloc;
+				phy-supply = <0x10000014>;
+				phandle = <0x10000010>;
+			};
+		};
+	};
+	syscon@fd5dc000 {
+		compatible = "rockchip,rk3588-usb2phy-grf", "syscon", "simple-mfd";
+		reg = <0x00 0xfd5dc000 0x00 0x4000>;
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		u-boot,dm-pre-reloc;
+		status = "okay";
+		usb2-phy@c000 {
+			compatible = "rockchip,rk3588-usb2phy";
+			reg = <0xc000 0x10>;
+			interrupts = <0x00 0x188 0x04>;
+			resets = <0x1000000b 0xc004a 0x1000000b 0x48b>;
+			reset-names = "phy", "apb";
+			clocks = <0x1000000b 0x2b5>;
+			clock-output-names = "usb480m_phy3";
+			#clock-cells = <0x00>;
+			status = "okay";
+			u-boot,dm-pre-reloc;
+			phandle = <0x10000011>;
+			host-port {
+				#phy-cells = <0x00>;
+				status = "okay";
+				u-boot,dm-pre-reloc;
+				phy-supply = <0x10000014>;
+				phandle = <0x10000013>;
+			};
+		};
+	};
+	syscon@fd5f0000 {
+		compatible = "rockchip,rk3588-ioc", "syscon";
+		reg = <0x00 0xfd5f0000 0x00 0x10000>;
+		u-boot,dm-spl;
+		phandle = <0x10000097>;
+	};
+	clock-controller@fd7c0000 {
+		compatible = "rockchip,rk3588-cru";
+		rockchip,grf = <0x10000015>;
+		reg = <0x00 0xfd7c0000 0x00 0x5c000>;
+		#clock-cells = <0x01>;
+		#reset-cells = <0x01>;
+		u-boot,dm-spl;
+		status = "okay";
+		phandle = <0x1000000b>;
+	};
+	pcie@fe190000 {
+		compatible = "rockchip,rk3588-pcie", "snps,dw-pcie";
+		#address-cells = <0x03>;
+		#size-cells = <0x02>;
+		bus-range = <0x40 0x4f>;
+		clocks = <0x1000000b 0x152 0x1000000b 0x157 0x1000000b 0x14d 0x1000000b 0x15d 0x1000000b 0x162>;
+		device_type = "pci";
+		interrupts = <0x00 0xfd 0x04 0x00 0xfc 0x04 0x00 0xfb 0x04 0x00 0xfa 0x04 0x00 0xf9 0x04>;
+		interrupt-names = "sys", "pmc", "msg", "legacy", "err";
+		#interrupt-cells = <0x01>;
+		interrupt-map-mask = <0x00 0x00 0x00 0x07>;
+		interrupt-map = <0x00 0x00 0x00 0x01 0x10000024 0x00 0x00 0x00 0x00 0x02 0x10000024 0x01 0x00 0x00 0x00 0x03 0x10000024 0x02 0x00 0x00 0x00 0x04 0x10000024 0x03>;
+		linux,pci-domain = <0x04>;
+		num-ib-windows = <0x08>;
+		num-ob-windows = <0x08>;
+		max-link-speed = <0x02>;
+		msi-map = <0x4000 0x10000022 0x4000 0x1000>;
+		num-lanes = <0x01>;
+		phys = <0x10000025 0x02>;
+		phy-names = "pcie-phy";
+		power-domains = <0x1000000c 0x20>;
+		ranges = <0x800 0x00 0xf4000000 0x00 0xf4000000 0x00 0x100000 0x81000000 0x00 0xf4100000 0x00 0xf4100000 0x00 0x100000 0x82000000 0x00 0xf4200000 0x00 0xf4200000 0x00 0xe00000 0xc3000000 0x0a 0x00 0x0a 0x00 0x00 0x40000000>;
+		reg = <0x0a 0x41000000 0x00 0x400000 0x00 0xfe190000 0x00 0x10000>;
+		reg-names = "pcie-dbi", "pcie-apb";
+		resets = <0x1000000b 0x211>;
+		reset-names = "pipe";
+		status = "disabled";
+		u-boot,dm-pre-reloc;
+		legacy-interrupt-controller {
+			interrupt-controller;
+			#address-cells = <0x00>;
+			#interrupt-cells = <0x01>;
+			interrupts = <0x00 0xfa 0x01>;
+			u-boot,dm-pre-reloc;
+			phandle = <0x10000024>;
+		};
+	};
+	spi@fe2b0000 {
+		compatible = "rockchip,sfc";
+		reg = <0x00 0xfe2b0000 0x00 0x4000>;
+		interrupts = <0x00 0xce 0x04>;
+		clocks = <0x1000000b 0x13d 0x1000000b 0x13e>;
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		status = "okay";
+		u-boot,dm-spl;
+		flash@0 {
+			u-boot,dm-spl;
+			compatible = "spi-nand";
+			reg = <0x00>;
+			spi-tx-bus-width = <0x01>;
+			spi-rx-bus-width = <0x04>;
+			spi-max-frequency = <0x4c4b400>;
+		};
+		flash@1 {
+			u-boot,dm-spl;
+			compatible = "jedec,spi-nor";
+			label = "sfc_nor";
+			reg = <0x00>;
+			spi-tx-bus-width = <0x01>;
+			spi-rx-bus-width = <0x04>;
+			spi-max-frequency = <0x4c4b400>;
+		};
+	};
+	mmc@fe2c0000 {
+		compatible = "rockchip,rk3588-dw-mshc", "rockchip,rk3288-dw-mshc";
+		reg = <0x00 0xfe2c0000 0x00 0x4000>;
+		interrupts = <0x00 0xcb 0x04>;
+		clocks = <0x1000000a 0x09 0x1000000a 0x17 0x1000000b 0x2c2 0x1000000b 0x2c3>;
+		fifo-depth = <0x100>;
+		max-frequency = <0xbebc200>;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x1000002a 0x1000002b 0x1000002c 0x1000002d>;
+		status = "okay";
+		bus-width = <0x04>;
+		u-boot,dm-spl;
+		cd-gpios = <0x1000002e 0x04 0x00>;
+	};
+	mmc@fe2e0000 {
+		compatible = "rockchip,rk3588-dwcmshc", "rockchip,dwcmshc-sdhci";
+		reg = <0x00 0xfe2e0000 0x00 0x10000>;
+		interrupts = <0x00 0xcd 0x04>;
+		clocks = <0x1000000b 0x13a 0x1000000b 0x138 0x1000000b 0x139 0x1000000b 0x13b 0x1000000b 0x13c>;
+		max-frequency = <0xbebc200>;
+		status = "okay";
+		bus-width = <0x08>;
+		u-boot,dm-spl;
+		mmc-hs200-1_8v;
+		non-removable;
+	};
+	decompress@fea80000 {
+		compatible = "rockchip,hw-decompress";
+		reg = <0x00 0xfea80000 0x00 0x1000>;
+		interrupts = <0x00 0x55 0x04>;
+		clocks = <0x1000000b 0x75 0x1000000b 0x77 0x1000000b 0x76>;
+		resets = <0x1000000b 0x118>;
+		reset-names = "dresetn";
+		status = "okay";
+		u-boot,dm-spl;
+	};
+	serial@feb50000 {
+		compatible = "rockchip,rk3588-uart", "snps,dw-apb-uart";
+		reg = <0x00 0xfeb50000 0x00 0x100>;
+		interrupts = <0x00 0x14d 0x04>;
+		clocks = <0x1000000b 0xbb 0x1000000b 0xac>;
+		reg-shift = <0x02>;
+		reg-io-width = <0x04>;
+		dmas = <0x10000017 0x0a 0x10000017 0x0b>;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x10000073>;
+		status = "okay";
+		u-boot,dm-spl;
+	};
+	saradc@fec10000 {
+		compatible = "rockchip,rk3588-saradc";
+		reg = <0x00 0xfec10000 0x00 0x10000>;
+		interrupts = <0x00 0x18e 0x04>;
+		#io-channel-cells = <0x01>;
+		clocks = <0x1000000b 0x9d 0x1000000b 0x9c>;
+		resets = <0x1000000b 0xbe>;
+		reset-names = "saradc-apb";
+		status = "okay";
+		u-boot,dm-pre-reloc;
+		phandle = <0x100000b1>;
+	};
+	otp@fecc0000 {
+		compatible = "rockchip,rk3588-otp";
+		reg = <0x00 0xfecc0000 0x00 0x400>;
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		clocks = <0x1000000b 0x96 0x1000000b 0x95 0x1000000b 0x97 0x1000000b 0x99>;
+		resets = <0x1000000b 0x12a 0x1000000b 0x129 0x1000000b 0x12b>;
+		reset-names = "otpc", "apb", "arb";
+		u-boot,dm-spl;
+		status = "okay";
+	};
+	phy@fed80000 {
+		compatible = "rockchip,rk3588-usbdp-phy";
+		reg = <0x00 0xfed80000 0x00 0x10000>;
+		rockchip,u2phy-grf = <0x10000091>;
+		rockchip,usb-grf = <0x10000092>;
+		rockchip,usbdpphy-grf = <0x10000093>;
+		rockchip,vo-grf = <0x10000094>;
+		clocks = <0x1000000b 0x2b6 0x1000000b 0x27f 0x1000000b 0x269>;
+		resets = <0x1000000b 0x28 0x1000000b 0x29 0x1000000b 0x2a 0x1000000b 0x2b 0x1000000b 0x482>;
+		reset-names = "init", "cmn", "lane", "pcs_apb", "pma_apb";
+		status = "okay";
+		u-boot,dm-pre-reloc;
+		u3-port {
+			#phy-cells = <0x00>;
+			status = "okay";
+			u-boot,dm-pre-reloc;
+		};
+	};
+	phy@fee00000 {
+		compatible = "rockchip,rk3588-naneng-combphy";
+		reg = <0x00 0xfee00000 0x00 0x100>;
+		#phy-cells = <0x01>;
+		clocks = <0x1000000b 0x2bd 0x1000000b 0x185>;
+		resets = <0x1000000b 0x20005 0x1000000b 0x4d6>;
+		reset-names = "combphy-apb", "combphy";
+		rockchip,pipe-grf = <0x10000015>;
+		rockchip,pipe-phy-grf = <0x10000095>;
+		status = "disabled";
+		u-boot,dm-pre-reloc;
+		phandle = <0x10000025>;
+	};
+	pinctrl {
+		compatible = "rockchip,rk3588-pinctrl";
+		rockchip,grf = <0x10000097>;
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+		u-boot,dm-spl;
+		phandle = <0x10000098>;
+		gpio@fd8a0000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0x00 0xfd8a0000 0x00 0x100>;
+			interrupts = <0x00 0x115 0x04>;
+			clocks = <0x1000000b 0x284 0x1000000b 0x285>;
+			gpio-controller;
+			#gpio-cells = <0x02>;
+			gpio-ranges = <0x10000098 0x00 0x00 0x20>;
+			interrupt-controller;
+			#interrupt-cells = <0x02>;
+			u-boot,dm-spl;
+			status = "okay";
+			phandle = <0x1000002e>;
+		};
+		gpio@fec20000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0x00 0xfec20000 0x00 0x100>;
+			interrupts = <0x00 0x116 0x04>;
+			clocks = <0x1000000b 0x7d 0x1000000b 0x7e>;
+			gpio-controller;
+			#gpio-cells = <0x02>;
+			gpio-ranges = <0x10000098 0x00 0x20 0x20>;
+			interrupt-controller;
+			#interrupt-cells = <0x02>;
+			u-boot,dm-pre-reloc;
+			status = "okay";
+			phandle = <0x100000b2>;
+		};
+		gpio@fec30000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0x00 0xfec30000 0x00 0x100>;
+			interrupts = <0x00 0x117 0x04>;
+			clocks = <0x1000000b 0x7f 0x1000000b 0x80>;
+			gpio-controller;
+			#gpio-cells = <0x02>;
+			gpio-ranges = <0x10000098 0x00 0x40 0x20>;
+			interrupt-controller;
+			#interrupt-cells = <0x02>;
+			u-boot,dm-pre-reloc;
+			status = "okay";
+		};
+		gpio@fec40000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0x00 0xfec40000 0x00 0x100>;
+			interrupts = <0x00 0x118 0x04>;
+			clocks = <0x1000000b 0x81 0x1000000b 0x82>;
+			gpio-controller;
+			#gpio-cells = <0x02>;
+			gpio-ranges = <0x10000098 0x00 0x60 0x20>;
+			interrupt-controller;
+			#interrupt-cells = <0x02>;
+			u-boot,dm-pre-reloc;
+			status = "okay";
+			phandle = <0x100000b3>;
+		};
+		gpio@fec50000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0x00 0xfec50000 0x00 0x100>;
+			interrupts = <0x00 0x119 0x04>;
+			clocks = <0x1000000b 0x83 0x1000000b 0x84>;
+			gpio-controller;
+			#gpio-cells = <0x02>;
+			gpio-ranges = <0x10000098 0x00 0x80 0x20>;
+			interrupt-controller;
+			#interrupt-cells = <0x02>;
+			u-boot,dm-pre-reloc;
+			status = "okay";
+			phandle = <0x100000a2>;
+		};
+		pcfg-pull-up {
+			bias-pull-up;
+			u-boot,dm-spl;
+			phandle = <0x1000009b>;
+		};
+		pcfg-pull-none {
+			bias-disable;
+			u-boot,dm-spl;
+			phandle = <0x10000099>;
+		};
+		pcfg-pull-up-drv-level-2 {
+			bias-pull-up;
+			drive-strength = <0x02>;
+			u-boot,dm-spl;
+			phandle = <0x1000009a>;
+		};
+		sdmmc {
+			u-boot,dm-spl;
+			sdmmc-bus4 {
+				rockchip,pins = <0x04 0x18 0x01 0x1000009a 0x04 0x19 0x01 0x1000009a 0x04 0x1a 0x01 0x1000009a 0x04 0x1b 0x01 0x1000009a>;
+				u-boot,dm-spl;
+				phandle = <0x1000002d>;
+			};
+			sdmmc-clk {
+				rockchip,pins = <0x04 0x1d 0x01 0x1000009a>;
+				u-boot,dm-spl;
+				phandle = <0x1000002a>;
+			};
+			sdmmc-cmd {
+				rockchip,pins = <0x04 0x1c 0x01 0x1000009a>;
+				u-boot,dm-spl;
+				phandle = <0x1000002b>;
+			};
+			sdmmc-det {
+				rockchip,pins = <0x00 0x04 0x01 0x1000009b>;
+				u-boot,dm-spl;
+				phandle = <0x1000002c>;
+			};
+			sdmmc-pwren {
+				rockchip,pins = <0x00 0x05 0x02 0x10000099>;
+				u-boot,dm-spl;
+			};
+		};
+		usb {
+			u-boot,dm-pre-reloc;
+			vcc5v0_host_en {
+				u-boot,dm-pre-reloc;
+				rockchip,pins = <0x03 0x0f 0x00 0x10000099>;
+				phandle = <0x100000b4>;
+			};
+		};
+	};
+	syscon@fd5b8000 {
+		compatible = "rockchip,pcie30-phy-grf", "syscon";
+		reg = <0x00 0xfd5b8000 0x00 0x10000>;
+		u-boot,dm-pre-reloc;
+		status = "okay";
+		phandle = <0x100000ae>;
+	};
+	syscon@fd5c0000 {
+		compatible = "rockchip,pipe-phy-grf", "syscon";
+		reg = <0x00 0xfd5c0000 0x00 0x100>;
+		u-boot,dm-pre-reloc;
+		status = "okay";
+		phandle = <0x100000ad>;
+	};
+	pcie@fe150000 {
+		compatible = "rockchip,rk3588-pcie", "snps,dw-pcie";
+		#address-cells = <0x03>;
+		#size-cells = <0x02>;
+		bus-range = <0x00 0x0f>;
+		clocks = <0x1000000b 0x14e 0x1000000b 0x153 0x1000000b 0x149 0x1000000b 0x158 0x1000000b 0x15e>;
+		device_type = "pci";
+		interrupts = <0x00 0x107 0x04 0x00 0x106 0x04 0x00 0x105 0x04 0x00 0x104 0x04 0x00 0x103 0x04>;
+		interrupt-names = "sys", "pmc", "msg", "legacy", "err";
+		#interrupt-cells = <0x01>;
+		interrupt-map-mask = <0x00 0x00 0x00 0x07>;
+		interrupt-map = <0x00 0x00 0x00 0x01 0x100000a0 0x00 0x00 0x00 0x00 0x02 0x100000a0 0x01 0x00 0x00 0x00 0x03 0x100000a0 0x02 0x00 0x00 0x00 0x04 0x100000a0 0x03>;
+		linux,pci-domain = <0x00>;
+		num-ib-windows = <0x10>;
+		num-ob-windows = <0x10>;
+		max-link-speed = <0x03>;
+		msi-map = <0x00 0x10000022 0x00 0x1000>;
+		num-lanes = <0x02>;
+		phys = <0x100000a1>;
+		phy-names = "pcie-phy";
+		power-domains = <0x1000000c 0x22>;
+		ranges = <0x800 0x00 0xf0000000 0x00 0xf0000000 0x00 0x100000 0x81000000 0x00 0xf0100000 0x00 0xf0100000 0x00 0x100000 0x82000000 0x00 0xf0200000 0x00 0xf0200000 0x00 0xe00000 0xc3000000 0x09 0x00 0x09 0x00 0x00 0x40000000>;
+		reg = <0x0a 0x40000000 0x00 0x400000 0x00 0xfe150000 0x00 0x10000>;
+		reg-names = "pcie-dbi", "pcie-apb";
+		resets = <0x1000000b 0x20d>;
+		reset-names = "pipe";
+		status = "okay";
+		u-boot,dm-pre-reloc;
+		reset-gpios = <0x100000a2 0x0e 0x00>;
+		vpcie3v3-supply = <0x100000a3>;
+	};
+	pcie@fe160000 {
+		compatible = "rockchip,rk3588-pcie", "snps,dw-pcie";
+		#address-cells = <0x03>;
+		#size-cells = <0x02>;
+		bus-range = <0x10 0x1f>;
+		clocks = <0x1000000b 0x14f 0x1000000b 0x154 0x1000000b 0x14a 0x1000000b 0x159 0x1000000b 0x15f>;
+		device_type = "pci";
+		interrupts = <0x00 0x102 0x04 0x00 0x101 0x04 0x00 0x100 0x04 0x00 0xff 0x04 0x00 0xfe 0x04>;
+		interrupt-names = "sys", "pmc", "msg", "legacy", "err";
+		#interrupt-cells = <0x01>;
+		interrupt-map-mask = <0x00 0x00 0x00 0x07>;
+		interrupt-map = <0x00 0x00 0x00 0x01 0x100000a4 0x00 0x00 0x00 0x00 0x02 0x100000a4 0x01 0x00 0x00 0x00 0x03 0x100000a4 0x02 0x00 0x00 0x00 0x04 0x100000a4 0x03>;
+		linux,pci-domain = <0x01>;
+		num-ib-windows = <0x10>;
+		num-ob-windows = <0x10>;
+		max-link-speed = <0x03>;
+		msi-map = <0x1000 0x10000022 0x1000 0x1000>;
+		num-lanes = <0x02>;
+		phys = <0x100000a1>;
+		phy-names = "pcie-phy";
+		power-domains = <0x1000000c 0x20>;
+		ranges = <0x800 0x00 0xf1000000 0x00 0xf1000000 0x00 0x100000 0x81000000 0x00 0xf1100000 0x00 0xf1100000 0x00 0x100000 0x82000000 0x00 0xf1200000 0x00 0xf1200000 0x00 0xe00000 0xc3000000 0x09 0x40000000 0x09 0x40000000 0x00 0x40000000>;
+		reg = <0x0a 0x40400000 0x00 0x400000 0x00 0xfe160000 0x00 0x10000>;
+		reg-names = "pcie-dbi", "pcie-apb";
+		resets = <0x1000000b 0x20e>;
+		reset-names = "pipe";
+		status = "okay";
+		u-boot,dm-pre-reloc;
+		reset-gpios = <0x100000a2 0x08 0x00>;
+		vpcie3v3-supply = <0x100000a3>;
+	};
+	crypto@fe370000 {
+		compatible = "rockchip,rk3588-crypto";
+		reg = <0x00 0xfe370000 0x00 0x4000>;
+		clocks = <0x1000000a 0x14 0x1000000a 0x15>;
+		clock-frequency = <0x14dc9380 0x14dc9380>;
+		status = "okay";
+		u-boot,dm-spl;
+	};
+	rng@fe378000 {
+		compatible = "rockchip,trngv1";
+		reg = <0x00 0xfe378000 0x00 0x200>;
+		status = "okay";
+		u-boot,dm-pre-reloc;
+	};
+	phy@fee80000 {
+		compatible = "rockchip,rk3588-pcie3-phy";
+		reg = <0x00 0xfee80000 0x00 0x20000>;
+		#phy-cells = <0x00>;
+		clocks = <0x1000000b 0x188>;
+		resets = <0x1000000b 0x2000a>;
+		reset-names = "phy";
+		rockchip,pipe-grf = <0x10000015>;
+		rockchip,phy-grf = <0x100000ae>;
+		status = "okay";
+		u-boot,dm-pre-reloc;
+		rockchip,pcie30-phymode = <0x00>;
+		phandle = <0x100000a1>;
+	};
+	chosen {
+		stdout-path = "/serial@feb50000";
+		u-boot,spl-boot-order = "/mmc@fe2c0000", "/spi@fe2b0000/flash@1", "/mmc@fe2e0000", "/spi@fe2b0000/flash@0";
+	};
+	secure-otp@fe3a0000 {
+		u-boot,dm-spl;
+		compatible = "rockchip,rk3588-secure-otp";
+		reg = <0x00 0xfe3a0000 0x00 0x4000>;
+	};
+	vcc12v-dcin {
+		u-boot,dm-pre-reloc;
+		compatible = "regulator-fixed";
+		regulator-name = "vcc12v_dcin";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0xb71b00>;
+		regulator-max-microvolt = <0xb71b00>;
+		phandle = <0x100000af>;
+	};
+	vcc5v0-sys {
+		u-boot,dm-pre-reloc;
+		compatible = "regulator-fixed";
+		regulator-name = "vcc5v0_sys";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0x4c4b40>;
+		regulator-max-microvolt = <0x4c4b40>;
+		vin-supply = <0x100000af>;
+		phandle = <0x100000b0>;
+	};
+	power-led {
+		u-boot,dm-pre-reloc;
+		compatible = "regulator-fixed";
+		regulator-name = "power_led";
+		enable-active-high;
+		gpio = <0x1000002e 0x0f 0x00>;
+		regulator-boot-on;
+		regulator-always-on;
+		vin-supply = <0x100000b0>;
+	};
+	user-led {
+		u-boot,dm-pre-reloc;
+		compatible = "regulator-fixed";
+		regulator-name = "user_led";
+		enable-active-high;
+		gpio = <0x1000002e 0x10 0x00>;
+		regulator-boot-on;
+		regulator-always-on;
+		vin-supply = <0x100000b0>;
+	};
+	adc-keys {
+		compatible = "adc-keys";
+		io-channels = <0x100000b1 0x01>;
+		io-channel-names = "buttons";
+		keyup-threshold-microvolt = <0x1b7740>;
+		u-boot,dm-pre-reloc;
+		status = "okay";
+		volumeup-key {
+			u-boot,dm-pre-reloc;
+			linux,code = <0x73>;
+			label = "volume up";
+			press-threshold-microvolt = <0x6d6>;
+		};
+	};
+	vcc3v3-pcie30 {
+		u-boot,dm-pre-reloc;
+		compatible = "regulator-fixed";
+		regulator-name = "vcc3v3_pcie30";
+		regulator-min-microvolt = <0x325aa0>;
+		regulator-max-microvolt = <0x325aa0>;
+		enable-active-high;
+		gpio = <0x100000b2 0x04 0x00>;
+		regulator-boot-on;
+		regulator-always-on;
+		vin-supply = <0x100000b0>;
+		phandle = <0x100000a3>;
+	};
+	vcc5v0-host-regulator {
+		u-boot,dm-pre-reloc;
+		compatible = "regulator-fixed";
+		regulator-name = "vcc5v0_host";
+		regulator-boot-on;
+		regulator-always-on;
+		regulator-min-microvolt = <0x4c4b40>;
+		regulator-max-microvolt = <0x4c4b40>;
+		enable-active-high;
+		gpio = <0x100000b3 0x0f 0x00>;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x100000b4>;
+		vin-supply = <0x100000b0>;
+		phandle = <0x10000014>;
+	};
+};
