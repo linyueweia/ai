@@ -1,0 +1,98 @@
+{
+ "magic": "ANDROID!",
+ "kernel_size": 38993928,
+ "kernel_addr": "0x10008000",
+ "ramdisk_size": 1351140,
+ "ramdisk_addr": "0x11000000",
+ "second_size": 953856,
+ "second_addr": "0x10f00000",
+ "tags_addr": "0x10000100",
+ "page_size": 2048,
+ "header_version": 2,
+ "os_version": "0x18000167",
+ "os_patch": "12-00",
+ "name": "",
+ "cmdline": "console=ttyFIQ0 firmware_class.path=/vendor/etc/firmware init=/init rootwait ro loop.max_part=7 androidboot.console=ttyFIQ0 androidboot.wificountrycode=CN androidboot.hardware=rk30board androidboot.boot_devices=fe2e0000.mmc androidboot.selinux=permissive buildvariant=userdebug",
+ "id": "e74af07f3abe92a6be8329e8f900ee1811d168bc000000000000000000000000",
+ "extra_cmdline": "",
+ "recovery_dtbo_size": 0,
+ "recovery_dtbo_offset": 0,
+ "header_size": 1660,
+ "dtb_size": 838586,
+ "dtb_addr": "0x11f00000",
+ "kernel_file_off": 2048,
+ "ramdisk_file_off": 38998016,
+ "second_file_off": 40349696,
+ "second_format": "RSCE",
+ "kernel_sha256": "39df122b69060c410fc455609bb6cf43e0d3d33ea1ce6786ee74686bf2e73b56",
+ "kernel_version": "Linux version 5.10.160 (zql@246) (aarch64-linux-gnu-gcc (Linaro GCC 6.3-2017.05) 6.3.1 20170404, GNU ld (Linaro_Binutils-2017.05) 2.27.0.20161019) #181 SMP PREEMPT Mon Jun 17 16:45:23 CST 2024",
+ "ramdisk_sha256": "965131682cbe8d7270ceed51ee773da7dfdbc59aad3bdc4ec7d9d53f724e22c4",
+ "ramdisk_head": "1f8b0800000000000003b4bd4b732359",
+ "ramdisk_files": 13,
+ "rsce": {
+  "magic": "RSCE",
+  "version": "01010100",
+  "entries": [
+   {
+    "idx": 0,
+    "name": "ENTRrk-kernel.dtb",
+    "type": 20,
+    "offset": 3072,
+    "size": 281092,
+    "sha256": "af975e20f6978a2f8f022d53126c8554e5c55d210afb797b58d968c787c7f010",
+    "fdt_totalsize": 281092,
+    "model": "Rockchip RK3588 EVB7 LP4 V10 Board",
+    "compatible": "rockchip,rk3588-evb7-lp4-v10 rockchip,rk3588"
+   },
+   {
+    "idx": 1,
+    "name": "ENTRynh732.dtb",
+    "type": 20,
+    "offset": 284672,
+    "size": 281092,
+    "sha256": "af975e20f6978a2f8f022d53126c8554e5c55d210afb797b58d968c787c7f010",
+    "fdt_totalsize": 281092,
+    "model": "Rockchip RK3588 EVB7 LP4 V10 Board",
+    "compatible": "rockchip,rk3588-evb7-lp4-v10 rockchip,rk3588"
+   },
+   {
+    "idx": 2,
+    "name": "ENTRynh733.dtb",
+    "type": 20,
+    "offset": 566272,
+    "size": 280980,
+    "sha256": "0bef205fc7e1d2393c71eb5e5ebdd20409303cdbdf49b84bad1341e2df0df649",
+    "fdt_totalsize": 280980,
+    "model": "Rockchip RK3588 EVB7 LP4 V10 Board",
+    "compatible": "rockchip,rk3588-evb7-lp4-v10 rockchip,rk3588"
+   },
+   {
+    "idx": 3,
+    "name": "ENTRlogo_kernel.bmp",
+    "type": 20,
+    "offset": 847360,
+    "size": 52814,
+    "sha256": "ffd2434dbc22b2278fddd9139c866ea4049a6633d15f5908aaa32ca9b18397e1",
+    "bmp": {
+     "w": 232,
+     "h": 223,
+     "bpp": 8
+    }
+   },
+   {
+    "idx": 4,
+    "name": "ENTRlogo.bmp",
+    "type": 20,
+    "offset": 900608,
+    "size": 52814,
+    "sha256": "ffd2434dbc22b2278fddd9139c866ea4049a6633d15f5908aaa32ca9b18397e1",
+    "bmp": {
+     "w": 232,
+     "h": 223,
+     "bpp": 8
+    }
+   }
+  ]
+ },
+ "ramdisk_file_list_count": 13
+}

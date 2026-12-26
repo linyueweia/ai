@@ -1,0 +1,30 @@
+# do mount_all early can imporve boot time when FBE
+# is enabled
+on init
+    start vendor.keymint-default
+    start vendor.keymaster-4-0
+
+on early-fs
+    start vold
+
+on fs
+    mount_all /vendor/etc/fstab.${ro.hardware} --early
+
+on late-fs
+    # Start services for bootanim
+    start servicemanager
+    start hwcomposer-2-1
+    start gralloc-2-0
+    start surfaceflinger
+    mkdir /mnt/private1 0000 root media_rw
+    mount ext4 /dev/block/by-name/private1 /mnt/private1
+    chown root media_rw /mnt/private1
+    chown root media_rw /mnt/private1/*
+    chmod 777 /mnt/private1
+    chmod 777 /mnt/private1/*
+
+    start bootanim
+
+    exec_start wait_for_optee
+    # Mount RW partitions which need run fsck
+    mount_all /vendor/etc/fstab.${ro.hardware} --late

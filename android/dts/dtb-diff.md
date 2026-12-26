@@ -1,0 +1,2120 @@
+# 三份 Android DTB 差异（基准 = ynh733）
+
+
+## ynh732 vs ynh733
+
+### 仅 ynh732 有的节点 (1)
+- `gpio-innohi/GPIO4`  compatible=-
+
+### 仅 ynh733 有的节点 (44)
+- `csi2-dphy1/ports`  compatible=-
+- `csi2-dphy1/ports/port@0`  compatible=-
+- `csi2-dphy1/ports/port@0/endpoint@1`  compatible=-
+- `csi2-dphy1/ports/port@1`  compatible=-
+- `csi2-dphy1/ports/port@1/endpoint@0`  compatible=-
+- `csi2-dphy2/ports`  compatible=-
+- `csi2-dphy2/ports/port@0`  compatible=-
+- `csi2-dphy2/ports/port@0/endpoint@1`  compatible=-
+- `csi2-dphy2/ports/port@1`  compatible=-
+- `csi2-dphy2/ports/port@1/endpoint@0`  compatible=-
+- `gpio-innohi/vbyone_reset`  compatible=-
+- `i2c@feab0000/gc2053@37`  compatible=galaxycore,gc2053
+- `i2c@feab0000/gc2053@37/port`  compatible=-
+- `i2c@feab0000/gc2053@37/port/endpoint`  compatible=-
+- `i2c@feab0000/gc2093@7e`  compatible=galaxycore,gc2093
+- `i2c@feab0000/gc2093@7e/port`  compatible=-
+- `i2c@feab0000/gc2093@7e/port/endpoint`  compatible=-
+- `mipi2-csi2@fdd30000/ports`  compatible=-
+- `mipi2-csi2@fdd30000/ports/port@0`  compatible=-
+- `mipi2-csi2@fdd30000/ports/port@0/endpoint@1`  compatible=-
+- `mipi2-csi2@fdd30000/ports/port@1`  compatible=-
+- `mipi2-csi2@fdd30000/ports/port@1/endpoint@0`  compatible=-
+- `mipi3-csi2@fdd40000/ports`  compatible=-
+- `mipi3-csi2@fdd40000/ports/port@0`  compatible=-
+- `mipi3-csi2@fdd40000/ports/port@0/endpoint@1`  compatible=-
+- `mipi3-csi2@fdd40000/ports/port@1`  compatible=-
+- `mipi3-csi2@fdd40000/ports/port@1/endpoint@0`  compatible=-
+- `panel-edp1`  compatible=simple-panel
+- `panel-edp1/display-timings`  compatible=-
+- `panel-edp1/display-timings/timing0`  compatible=-
+- `panel-edp1/port`  compatible=-
+- `panel-edp1/port/endpoint`  compatible=-
+- `rkcif-mipi-lvds2-sditf/port`  compatible=-
+- `rkcif-mipi-lvds2-sditf/port/endpoint`  compatible=-
+- `rkcif-mipi-lvds2/port`  compatible=-
+- `rkcif-mipi-lvds2/port/endpoint`  compatible=-
+- `rkcif-mipi-lvds3-sditf/port`  compatible=-
+- `rkcif-mipi-lvds3-sditf/port/endpoint`  compatible=-
+- `rkcif-mipi-lvds3/port`  compatible=-
+- `rkcif-mipi-lvds3/port/endpoint`  compatible=-
+- `rkisp0-vir2/port`  compatible=-
+- `rkisp0-vir2/port/endpoint@0`  compatible=-
+- `rkisp1-vir0/port`  compatible=-
+- `rkisp1-vir0/port/endpoint@0`  compatible=-
+
+### 共有节点中属性不同
+- `__symbols__`
+  - cif_mipi_in0: /rkcif-mipi-lvds2/port/endpoint → -
+  - cif_mipi_in1: /rkcif-mipi-lvds3/port/endpoint → -
+  - csidcphy0_out: /csi2-dphy1/ports/port@1/endpoint@0 → -
+  - csidcphy1_out: /csi2-dphy2/ports/port@1/endpoint@0 → -
+  - edp1_out_panel: /edp@fded0000/ports/port@1/endpoint → -
+  - edp1_timing: /panel-edp1/display-timings/timing0 → -
+  - gc2053: /i2c@feab0000/gc2053@37 → -
+  - gc2053_out: /i2c@feab0000/gc2053@37/port/endpoint → -
+  - gc2093: /i2c@feab0000/gc2093@7e → -
+  - gc2093_out: /i2c@feab0000/gc2093@7e/port/endpoint → -
+  - isp0_vir2: /rkisp0-vir2/port/endpoint@0 → -
+  - isp1_vir0: /rkisp1-vir0/port/endpoint@0 → -
+  - mipi1_lvds_sditf: /rkcif-mipi-lvds3-sditf/port/endpoint → -
+  - mipi2_csi2_input: /mipi2-csi2@fdd30000/ports/port@0/endpoint@1 → -
+  - mipi2_csi2_output: /mipi2-csi2@fdd30000/ports/port@1/endpoint@0 → -
+  - mipi3_csi2_input: /mipi3-csi2@fdd40000/ports/port@0/endpoint@1 → -
+  - mipi3_csi2_output: /mipi3-csi2@fdd40000/ports/port@1/endpoint@0 → -
+  - mipi_in_ucam2: /csi2-dphy1/ports/port@0/endpoint@1 → -
+  - mipi_in_ucam3: /csi2-dphy2/ports/port@0/endpoint@1 → -
+  - mipi_lvds_sditf: /rkcif-mipi-lvds2-sditf/port/endpoint → -
+  - panel_edp1: /panel-edp1 → -
+  - panel_in_edp1: /panel-edp1/port/endpoint → -
+- `adc-keys`
+  - io-channels: <0x1b9 0x1> → <0x1a5 0x1>
+- `av1d@fdc70000`
+  - iommus: <0xbe> → <0xb3>
+  - power-domains: <0x56 0x17> → <0x4b 0x17>
+  - rockchip,srv: <0xa8> → <0x9d>
+- `avsd-plus@fdb51000`
+  - iommus: <0xa7> → <0x9c>
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+  - rockchip,srv: <0xa8> → <0x9d>
+- `backlight0`
+  - enable-gpios: <0xe9 0x5 0x0> → <0xda 0x5 0x0>
+  - pwms: <0x1ba 0x0 0x61a8 0x0> → <0x1a6 0x0 0x61a8 0x0>
+- `backlight1`
+  - enable-gpios: <0xe9 0x6 0x0> → <0xda 0x6 0x0>
+  - pwms: <0x1d0 0x0 0x61a8 0x0> → <0x1bd 0x0 0x61a8 0x0>
+- `backlight2`
+  - pwms: <0x1d1 0x0 0x61a8 0x0> → <0x1be 0x0 0x61a8 0x0>
+- `can@fea50000`
+  - pinctrl-0: <0x13a> → <0x12b>
+- `can@fea60000`
+  - pinctrl-0: <0x13b> → <0x12c>
+- `can@fea70000`
+  - pinctrl-0: <0x13c> → <0x12d>
+- `clock-controller@fd7c0000`
+  - rockchip,grf: <0x6a> → <0x5f>
+- `codec-digital@fe500000`
+  - pinctrl-0: <0x139> → <0x12a>
+  - power-domains: <0x56 0x26> → <0x4b 0x26>
+  - rockchip,grf: <0xb8> → <0xad>
+- `crypto@fe370000`
+  - resets: <0x114 0xf> → <0x105 0xf>
+- `csi2-dphy0-hw@fedc0000`
+  - rockchip,grf: <0x17f> → <0x16b>
+  - rockchip,sys_grf: <0xb8> → <0xad>
+  - status: okay → disabled
+- `csi2-dphy1`
+  - status: okay → disabled
+- `csi2-dphy1-hw@fedc8000`
+  - rockchip,grf: <0x1b6> → <0x1a2>
+  - rockchip,sys_grf: <0xb8> → <0xad>
+- `csi2-dphy2`
+  - status: okay → disabled
+- `csi2-dphy3`
+  - rockchip,hw: <0x18f> → <0x17b>
+- `csi2-dphy4`
+  - rockchip,hw: <0x18f> → <0x17b>
+- `csi2-dphy5`
+  - rockchip,hw: <0x18f> → <0x17b>
+- `dfi@fe060000`
+  - rockchip,pmu_grf: <0x103> → <0xf4>
+- `display-subsystem`
+  - memory-region: <0x32> → <0x2e>
+  - ports: <0x31> → <0x2d>
+- `display-subsystem/route/route-dp0`
+  - connect: <0x33> → <0x2f>
+- `display-subsystem/route/route-dp1`
+  - connect: <0x3a> → <0x35>
+- `display-subsystem/route/route-dsi0`
+  - connect: <0x34> → <0x30>
+- `display-subsystem/route/route-dsi1`
+  - connect: <0x35> → <0x31>
+- `display-subsystem/route/route-edp0`
+  - connect: <0x36> → <0x32>
+- `display-subsystem/route/route-edp1`
+  - connect: <0x37> → -
+- `display-subsystem/route/route-hdmi0`
+  - connect: <0x38> → <0x33>
+- `display-subsystem/route/route-hdmi1`
+  - connect: <0x3b> → <0x36>
+- `display-subsystem/route/route-rgb`
+  - connect: <0x39> → <0x34>
+- `dmc`
+  - center-supply: <0x3e> → <0x39>
+  - devfreq-events: <0x3c> → <0x37>
+  - mem-supply: <0x3f> → <0x3a>
+  - operating-points-v2: <0x3d> → <0x38>
+- `dmc-opp-table`
+  - nvmem-cells: <0x40> → <0x3b>
+- `dp0-sound`
+  - rockchip,codec: <0x1c0 0x1> → <0x1ac 0x1>
+  - rockchip,cpu: <0x1bf> → <0x1ab>
+- `dp1-sound`
+  - rockchip,codec: <0x1c2 0x1> → <0x1ae 0x1>
+  - rockchip,cpu: <0x1c1> → <0x1ad>
+- `dp@fde50000`
+  - phys: <0xf4> → <0xe5>
+  - power-domains: <0x56 0x19> → <0x4b 0x19>
+- `dp@fde50000/ports/port@0/endpoint@0`
+  - remote-endpoint: <0xf5> → <0xe6>
+- `dp@fde50000/ports/port@0/endpoint@1`
+  - remote-endpoint: <0x33> → <0x2f>
+- `dp@fde50000/ports/port@0/endpoint@2`
+  - remote-endpoint: <0xf6> → <0xe7>
+- `dp@fde60000`
+  - hpd-gpios: <0xe9 0x8 0x0> → <0xda 0x8 0x0>
+  - phys: <0x194> → <0x180>
+  - pinctrl-0: <0x195> → <0x181>
+  - power-domains: <0x56 0x19> → <0x4b 0x19>
+- `dp@fde60000/ports/port@0/endpoint@0`
+  - remote-endpoint: <0x196> → <0x182>
+- `dp@fde60000/ports/port@0/endpoint@1`
+  - remote-endpoint: <0x3a> → <0x183>
+- `dp@fde60000/ports/port@0/endpoint@2`
+  - remote-endpoint: <0x197> → <0x35>
+- `dsi@fde20000`
+  - power-domains: <0x56 0x18> → <0x4b 0x18>
+  - rockchip,grf: <0xc9> → <0xba>
+- `dsi@fde20000/panel@0`
+  - backlight: <0xe7> → <0xd8>
+  - bridge: <0xea> → <0xdb>
+  - enable-gpios: <0xe8 0x14 0x0> → <0xd9 0x14 0x0>
+  - reset-gpios: <0xe9 0x16 0x1> → <0xda 0x16 0x1>
+- `dsi@fde20000/panel@0/display-timings`
+  - native-mode: <0xeb> → <0xdc>
+- `dsi@fde20000/panel@0/ports/port@0/endpoint`
+  - remote-endpoint: <0xec> → <0xdd>
+- `dsi@fde20000/ports/port@0/endpoint@0`
+  - remote-endpoint: <0xe5> → <0x30>
+- `dsi@fde20000/ports/port@0/endpoint@1`
+  - remote-endpoint: <0x34> → <0xd6>
+- `dsi@fde20000/ports/port@1/endpoint`
+  - remote-endpoint: <0xe6> → <0xd7>
+- `dsi@fde30000`
+  - power-domains: <0x56 0x18> → <0x4b 0x18>
+  - rockchip,grf: <0xc9> → <0xba>
+- `dsi@fde30000/panel@0`
+  - backlight: <0xef> → <0xe0>
+  - bridge: <0xea> → <0xdb>
+  - enable-gpios: <0xe8 0xa 0x0> → <0xd9 0xa 0x0>
+  - pinctrl-0: <0xf0> → <0xe1>
+  - reset-gpios: <0xe9 0x1 0x1> → <0xda 0x1 0x1>
+- `dsi@fde30000/panel@0/display-timings`
+  - native-mode: <0xf1> → <0xe2>
+- `dsi@fde30000/panel@0/ports/port@0/endpoint`
+  - remote-endpoint: <0xf2> → <0xe3>
+- `dsi@fde30000/ports/port@0/endpoint@0`
+  - remote-endpoint: <0xed> → <0x31>
+- `dsi@fde30000/ports/port@0/endpoint@1`
+  - remote-endpoint: <0x35> → <0xde>
+- `dsi@fde30000/ports/port@1/endpoint`
+  - remote-endpoint: <0xee> → <0xdf>
+- `edp@fdec0000`
+  - phys: <0xff> → <0xf0>
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+  - rockchip,grf: <0xca> → <0xbb>
+- `edp@fdec0000/ports/port@0/endpoint@0`
+  - remote-endpoint: <0x100> → <0xf1>
+- `edp@fdec0000/ports/port@0/endpoint@1`
+  - remote-endpoint: <0x36> → <0xf2>
+- `edp@fdec0000/ports/port@0/endpoint@2`
+  - remote-endpoint: <0x101> → <0x32>
+- `edp@fdec0000/ports/port@1/endpoint`
+  - remote-endpoint: <0x102> → <0xf3>
+- `edp@fded0000`
+  - force-hpd: <> → -
+  - phys: <0x19f> → <0x18b>
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+  - rockchip,grf: <0xca> → <0xbb>
+- `edp@fded0000/ports/port@0/endpoint@0`
+  - remote-endpoint: <0x1a0> → <0x18c>
+- `edp@fded0000/ports/port@0/endpoint@1`
+  - remote-endpoint: <0x37> → <0x18d>
+- `edp@fded0000/ports/port@0/endpoint@2`
+  - remote-endpoint: <0x1a1> → <0x18e>
+- `edp@fded0000/ports/port@1/endpoint`
+  - remote-endpoint: <0x1a2> → -
+- `es8388-sound`
+  - hp-con-gpio: <0xe8 0x1a 0x0> → <0xd9 0x1a 0x0>
+  - hp-det-gpio: <0xe8 0x1d 0x0> → <0xd9 0x1d 0x0>
+  - io-channels: <0x1b9 0x3> → <0x1a5 0x3>
+  - pinctrl-0: <0x1d4> → <0x1c1>
+  - rockchip,codec: <0x1d3> → <0x1c0>
+  - rockchip,cpu: <0x1d2> → <0x1bf>
+  - spk-con-gpio: <0xe9 0x9 0x0> → <0xda 0x9 0x0>
+- `ethernet@fe1b0000`
+  - power-domains: <0x56 0x21> → <0x4b 0x21>
+  - rockchip,grf: <0xb8> → <0xad>
+  - rockchip,php_grf: <0x6a> → <0x5f>
+  - snps,axi-config: <0x1af> → <0x19b>
+  - snps,mtl-rx-config: <0x1b0> → <0x19c>
+  - snps,mtl-tx-config: <0x1b1> → <0x19d>
+- `ethernet@fe1c0000`
+  - power-domains: <0x56 0x21> → <0x4b 0x21>
+  - rockchip,grf: <0xb8> → <0xad>
+  - rockchip,php_grf: <0x6a> → <0x5f>
+  - snps,axi-config: <0x109> → <0xfa>
+  - snps,mtl-rx-config: <0x10a> → <0xfb>
+  - snps,mtl-tx-config: <0x10b> → <0xfc>
+- `fiq-debugger`
+  - pinctrl-0: <0x1e6> → <0x1d3>
+- `firmware/scmi`
+  - shmem: <0x41> → <0x3c>
+- `gpio-innohi`
+  - pinctrl-0: <0x1c3> → <0x1af>
+- `gpio-innohi/GPIO1`
+  - gpios: <0xe8 0x16 0x0> → <0xd9 0x7 0x0>
+- `gpio-innohi/GPIO2`
+  - gpios: <0xfc 0xc 0x0> → <0xd9 0x8 0x0>
+- `gpio-innohi/GPIO3`
+  - gpios: <0x140 0x8 0x0> → <0xd9 0x10 0x0>
+- `gpio-innohi/ext_12V`
+  - gpios: <0x1c4 0xf 0x0> → <0x1b0 0xf 0x0>
+- `gpio-innohi/ext_3V3`
+  - gpios: <0x1c4 0x13 0x0> → <0x1b0 0x13 0x0>
+- `gpio-innohi/ext_5V`
+  - gpios: <0x1c4 0x10 0x0> → <0x1b0 0x10 0x0>
+- `gpio-innohi/ext_uart_pwr`
+  - gpios: <0xfc 0x13 0x0> → <0xed 0x13 0x0>
+- `gpio-innohi/led_b`
+  - gpios: <0x1c4 0xe 0x0> → <0x1b0 0xe 0x0>
+- `gpio-innohi/led_y`
+  - gpios: <0x140 0x15 0x0> → <0x131 0x15 0x0>
+- `gpio-innohi/usb20_host_pwren1`
+  - gpios: <0x140 0x14 0x0> → <0x131 0x14 0x0>
+  - label: USB_1 → usb20_host_pwren1
+- `gpio-innohi/usb20_host_pwren2`
+  - gpios: <0xe9 0xf 0x0> → <0xda 0xf 0x0>
+  - label: USB_2 → usb20_host_pwren2
+- `gpio-innohi/usb30_host_pwren`
+  - gpios: <0xfc 0x8 0x0> → <0xed 0x8 0x0>
+  - label: USB_3 → usb30_host_pwren
+- `gpu-opp-table`
+  - nvmem-cells: <0x59 0x20> → <0x4e 0x20>
+  - rockchip,grf: <0x5a> → <0x4f>
+- `gpu@fb000000`
+  - mali-supply: <0x58> → <0x4d>
+  - mem-supply: <0x58> → <0x4d>
+  - operating-points-v2: <0x57> → <0x4c>
+  - power-domains: <0x56 0xc> → <0x4b 0xc>
+- `hdcp@fde40000`
+  - power-domains: <0x56 0x19> → <0x4b 0x19>
+  - rockchip,vo-grf: <0xf3> → <0xe4>
+- `hdcp@fde70000`
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+  - rockchip,vo-grf: <0xca> → <0xbb>
+- `hdmi0-sound`
+  - rockchip,codec: <0x1bc> → <0x1a8>
+  - rockchip,cpu: <0x1bb> → <0x1a7>
+- `hdmi1-sound`
+  - rockchip,codec: <0x1be> → <0x1aa>
+  - rockchip,cpu: <0x1bd> → <0x1a9>
+- `hdmi@fde80000`
+  - backlight: <0xe7> → <0xd8>
+  - clocks: 000000020000022100000002000002650000000200000222... → 000000020000022100000002000002650000000200000222...
+  - enable-gpios: <0xfc 0x9 0x0> → <0xed 0x9 0x0>
+  - phys: <0xfb> → <0xec>
+  - pinctrl-0: <0xf8 0xf9 0xfa> → <0xe9 0xea 0xeb>
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+  - rockchip,grf: <0xb8> → <0xad>
+  - rockchip,vo1_grf: <0xca> → <0xbb>
+- `hdmi@fde80000/ports/port@0/endpoint@0`
+  - remote-endpoint: <0xfd> → <0xee>
+- `hdmi@fde80000/ports/port@0/endpoint@1`
+  - remote-endpoint: <0x38> → <0xef>
+- `hdmi@fde80000/ports/port@0/endpoint@2`
+  - remote-endpoint: <0xfe> → <0x33>
+- `hdmi@fdea0000`
+  - clocks: 000000020000022400000002000002660000000200000225... → 000000020000022400000002000002660000000200000225...
+  - enable-gpios: <0xe9 0x17 0x0> → <0xda 0x17 0x0>
+  - phys: <0x19c> → <0x188>
+  - pinctrl-0: <0x199 0x19a 0x19b> → <0x185 0x186 0x187>
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+  - rockchip,grf: <0xb8> → <0xad>
+  - rockchip,vo1_grf: <0xca> → <0xbb>
+- `hdmi@fdea0000/ports/port@0/endpoint@0`
+  - remote-endpoint: <0x19d> → <0x189>
+- `hdmi@fdea0000/ports/port@0/endpoint@1`
+  - remote-endpoint: <0x3b> → <0x18a>
+- `hdmi@fdea0000/ports/port@0/endpoint@2`
+  - remote-endpoint: <0x19e> → <0x36>
+- `hdmiin-sound`
+  - rockchip,bitclock-master: <0x1d6> → <0x1c3>
+  - rockchip,codec: <0x1d6 0x0> → <0x1c3 0x0>
+  - rockchip,cpu: <0x1d7> → <0x1c4>
+  - rockchip,frame-master: <0x1d6> → <0x1c3>
+- `hdmiphy@fed60000`
+  - rockchip,grf: <0x17a> → <0x166>
+- `hdmiphy@fed70000`
+  - rockchip,grf: <0x1b2> → <0x19e>
+- `hdmirx-controller@fdee0000`
+  - hdmirx-det-gpios: <0xe9 0xb 0x1> → <0xda 0xb 0x1>
+  - pinctrl-0: <0x1a3 0x1a4 0x1a5 0x1a6> → <0x18f 0x190 0x191 0x192>
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+  - rockchip,grf: <0xb8> → <0xad>
+  - rockchip,vo1_grf: <0xca> → <0xbb>
+- `i2c@fd880000`
+  - pinctrl-0: <0x6b> → <0x60>
+- `i2c@fd880000/rk8602@42`
+  - vin-supply: <0x6c> → <0x61>
+- `i2c@fd880000/rk8603@43`
+  - vin-supply: <0x6c> → <0x61>
+- `i2c@fea90000`
+  - pinctrl-0: <0x13d> → <0x12e>
+- `i2c@fea90000/rk8602@42`
+  - vin-supply: <0x6c> → <0x61>
+- `i2c@feaa0000`
+  - pinctrl-0: <0x13e> → <0x12f>
+- `i2c@feaa0000/gt9xx@14`
+  - goodix,irq-gpio: <0x140 0x1b 0x8> → <0x131 0x1b 0x8>
+  - goodix,rst-gpio: <0x140 0x16 0x0> → <0x131 0x16 0x0>
+  - pinctrl-0: <0x13f> → <0x130>
+- `i2c@feab0000`
+  - pinctrl-0: <0x141> → <>
+  - status: okay → disabled
+- `i2c@feac0000`
+  - pinctrl-0: <0x146> → <0x132>
+- `i2c@fead0000`
+  - pinctrl-0: <0x147> → <0x133>
+- `i2c@fec80000`
+  - pinctrl-0: <0x173> → <0x15f>
+- `i2c@fec90000`
+  - pinctrl-0: <0x174> → <0x160>
+- `i2c@fec90000/es8388@11`
+  - pinctrl-0: <0x175> → <0x161>
+- `i2c@feca0000`
+  - pinctrl-0: <0x176> → <0x162>
+- `i2s@fddc0000`
+  - dmas: <0xe4 0x0> → <0xd5 0x0>
+  - power-domains: <0x56 0x19> → <0x4b 0x19>
+- `i2s@fddc8000`
+  - dmas: <0xe4 0x16> → <0xd5 0x16>
+  - power-domains: <0x56 0x19> → <0x4b 0x19>
+- `i2s@fddf0000`
+  - dmas: <0xe4 0x2> → <0xd5 0x2>
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+- `i2s@fddf4000`
+  - dmas: <0xe4 0x4> → <0xd5 0x4>
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+- `i2s@fddf8000`
+  - dmas: <0xe4 0x15> → <0xd5 0x15>
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+- `i2s@fddfc000`
+  - dmas: <0xe4 0x17> → <0xd5 0x17>
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+- `i2s@fde00000`
+  - dmas: <0xe4 0x18> → <0xd5 0x18>
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+- `i2s@fe470000`
+  - dmas: <0x6d 0x0 0x6d 0x1> → <0x62 0x0 0x62 0x1>
+  - pinctrl-0: <0x115 0x116 0x117 0x118> → <0x106 0x107 0x108 0x109>
+  - power-domains: <0x56 0x26> → <0x4b 0x26>
+- `i2s@fe480000`
+  - dmas: <0x6d 0x2 0x6d 0x3> → <0x62 0x2 0x62 0x3>
+  - pinctrl-0: 000001190000011a0000011b0000011c0000011d0000011e... → 0000010a0000010b0000010c0000010d0000010e0000010f...
+- `i2s@fe490000`
+  - dmas: <0xe3 0x0 0xe3 0x1> → <0xd4 0x0 0xd4 0x1>
+  - pinctrl-0: <0x123 0x124 0x125 0x126> → <0x114 0x115 0x116 0x117>
+  - power-domains: <0x56 0x26> → <0x4b 0x26>
+- `i2s@fe4a0000`
+  - dmas: <0xe3 0x2 0xe3 0x3> → <0xd4 0x2 0xd4 0x3>
+  - pinctrl-0: <0x127 0x128 0x129 0x12a> → <0x118 0x119 0x11a 0x11b>
+  - power-domains: <0x56 0x26> → <0x4b 0x26>
+- `iep@fdbb0000`
+  - iommus: <0xb1> → <0xa6>
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+  - rockchip,srv: <0xa8> → <0x9d>
+- `iommu@fdb50800`
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+- `iommu@fdb60f00`
+  - power-domains: <0x56 0x16> → <0x4b 0x16>
+- `iommu@fdb70f00`
+  - power-domains: <0x56 0x1e> → <0x4b 0x1e>
+- `iommu@fdb90480`
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+- `iommu@fdba0800`
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+- `iommu@fdba4800`
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+- `iommu@fdba8800`
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+- `iommu@fdbac800`
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+- `iommu@fdbb0800`
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+- `iommu@fdbdf000`
+  - power-domains: <0x56 0x10> → <0x4b 0x10>
+- `iommu@fdbef000`
+  - power-domains: <0x56 0x11> → <0x4b 0x11>
+- `iommu@fdc38700`
+  - power-domains: <0x56 0xe> → <0x4b 0xe>
+- `iommu@fdc48700`
+  - power-domains: <0x56 0xf> → <0x4b 0xf>
+- `iommu@fdca0000`
+  - power-domains: <0x56 0x17> → <0x4b 0x17>
+- `iommu@fdcb7f00`
+  - power-domains: <0x56 0x1b> → <0x4b 0x1b>
+  - status: okay → disabled
+- `iommu@fdcc7f00`
+  - power-domains: <0x56 0x1c> → <0x4b 0x1c>
+  - status: okay → disabled
+- `iommu@fdcd0f00`
+  - power-domains: <0x56 0x1d> → <0x4b 0x1d>
+- `iommu@fdcd8f00`
+  - power-domains: <0x56 0x1d> → <0x4b 0x1d>
+- `iommu@fdce0800`
+  - power-domains: <0x56 0x1b> → <0x4b 0x1b>
+  - status: okay → disabled
+- `jpegd@fdb90000`
+  - iommus: <0xab> → <0xa0>
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+  - rockchip,srv: <0xa8> → <0x9d>
+- `jpege-core@fdba0000`
+  - iommus: <0xac> → <0xa1>
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+  - rockchip,ccu: <0xad> → <0xa2>
+  - rockchip,srv: <0xa8> → <0x9d>
+- `jpege-core@fdba4000`
+  - iommus: <0xae> → <0xa3>
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+  - rockchip,ccu: <0xad> → <0xa2>
+  - rockchip,srv: <0xa8> → <0x9d>
+- `jpege-core@fdba8000`
+  - iommus: <0xaf> → <0xa4>
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+  - rockchip,ccu: <0xad> → <0xa2>
+  - rockchip,srv: <0xa8> → <0x9d>
+- `jpege-core@fdbac000`
+  - iommus: <0xb0> → <0xa5>
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+  - rockchip,ccu: <0xad> → <0xa2>
+  - rockchip,srv: <0xa8> → <0x9d>
+- `lcd_param/dsi0_to_lvds`
+  - bridge: <0x1e9> → <0x1bb>
+  - source: <0x1e8> → <0x1ba>
+- `lcd_param/hdmi0_to_hdmi1`
+  - source: <0x1be> → <0x1aa>
+- `lcd_param/lcd0`
+  - backlight: <0xe7> → <0xd8>
+- `lcd_param/lcd1`
+  - backlight: <0x1cb> → <0x1b7>
+- `lcd_param/mipi0`
+  - backlight: <0xef> → <0xe0>
+  - source: <0x1ea> → <0x1bc>
+- `lcd_param/vbyone_to_hdmi0`
+  - source: <0x1bc> → <0x1a8>
+- `mipi2-csi2@fdd30000`
+  - status: okay → disabled
+- `mipi3-csi2@fdd40000`
+  - status: okay → disabled
+- `mmc@fe2c0000`
+  - pinctrl-0: <0x10c 0x10d 0x10e 0x10f> → <0xfd 0xfe 0xff 0x100>
+  - power-domains: <0x56 0x28> → <0x4b 0x28>
+  - vmmc-supply: <0x111> → <0x102>
+  - vqmmc-supply: <0x110> → <0x101>
+- `mmc@fe2d0000`
+  - mmc-pwrseq: <0x113> → <0x104>
+  - pinctrl-0: <0x112> → <0x103>
+  - power-domains: <0x56 0x25> → <0x4b 0x25>
+- `npu-opp-table`
+  - nvmem-cells: <0xa5 0x20> → <0x9a 0x20>
+  - rockchip,grf: <0xa6> → <0x9b>
+- `npu@fdab0000`
+  - iommus: <0xa3> → <0x98>
+  - mem-supply: <0xa4> → <0x99>
+  - operating-points-v2: <0xa2> → <0x97>
+  - power-domains: 0000005600000009000000560000000a000000560000000b → 0000004b000000090000004b0000000a0000004b0000000b
+  - rknpu-supply: <0xa4> → <0x99>
+- `panel-edp0`
+  - backlight: <0x1cb> → <0x1b7>
+  - bridge: <0xea> → <0xdb>
+  - enable-gpios: <0xe8 0x4 0x0> → <0xd9 0x4 0x0>
+- `panel-edp0/display-timings`
+  - native-mode: <0x1cc> → <0x1b8>
+- `panel-edp0/port/endpoint`
+  - remote-endpoint: <0x1cd> → <0x1b9>
+- `pcie20-avdd0v85`
+  - vin-supply: <0x1d8> → <0x1c5>
+- `pcie20-avdd1v8`
+  - vin-supply: <0x1d9> → <0x1c6>
+- `pcie30-avdd0v75`
+  - vin-supply: <0x1da> → <0x1c7>
+- `pcie30-avdd1v8`
+  - vin-supply: <0x1d9> → <0x1c6>
+- `pcie@fe150000`
+  - interrupt-map: 00000000000000000000000000000001000001a700000000... → 000000000000000000000000000000010000019300000000...
+  - msi-map: <0x0 0x1a8 0x0 0x1000> → <0x0 0x194 0x0 0x1000>
+  - phys: <0x1a9> → <0x195>
+  - power-domains: <0x56 0x22> → <0x4b 0x22>
+  - reset-gpios: <0xfc 0xe 0x0> → <0xed 0xe 0x0>
+  - rockchip,pipe-grf: <0x6a> → <0x5f>
+  - status: disabled → okay
+  - vpcie3v3-supply: <0x1aa> → <0x196>
+- `pcie@fe160000`
+  - interrupt-map: 00000000000000000000000000000001000001ab00000000... → 000000000000000000000000000000010000019700000000...
+  - msi-map: <0x1000 0x1a8 0x1000 0x1000> → <0x1000 0x194 0x1000 0x1000>
+  - phys: <0x1a9> → <0x195>
+  - power-domains: <0x56 0x22> → <0x4b 0x22>
+  - rockchip,pipe-grf: <0x6a> → <0x5f>
+- `pcie@fe170000`
+  - interrupt-map: 00000000000000000000000000000001000001ac00000000... → 000000000000000000000000000000010000019800000000...
+  - msi-map: <0x2000 0x105 0x2000 0x1000> → <0x2000 0xf6 0x2000 0x1000>
+  - phys: <0x1ad 0x2> → <0x199 0x2>
+  - reset-gpios: <0xe8 0xc 0x0> → <0xd9 0xc 0x0>
+  - rockchip,pipe-grf: <0x6a> → <0x5f>
+- `pcie@fe180000`
+  - interrupt-map: 000000000000000000000000000000010000010400000000... → 00000000000000000000000000000001000000f500000000...
+  - msi-map: <0x3000 0x105 0x3000 0x1000> → <0x3000 0xf6 0x3000 0x1000>
+  - phys: <0x64 0x2> → <0x59 0x2>
+  - reset-gpios: <0xfc 0x2 0x0> → <0xed 0x2 0x0>
+  - rockchip,pipe-grf: <0x6a> → <0x5f>
+- `pcie@fe190000`
+  - interrupt-map: 000000000000000000000000000000010000010600000000... → 00000000000000000000000000000001000000f700000000...
+  - msi-map: <0x4000 0x105 0x4000 0x1000> → <0x4000 0xf6 0x4000 0x1000>
+  - phys: <0x107 0x2> → <0xf8 0x2>
+  - reset-gpios: <0xe8 0xc 0x0> → <0xd9 0xc 0x0>
+  - rockchip,pipe-grf: <0x6a> → <0x5f>
+- `pdm@fe4b0000`
+  - dmas: <0x6d 0x4> → <0x62 0x4>
+  - pinctrl-0: 0000012b0000012c0000012d0000012e0000012f00000130 → 0000011c0000011d0000011e0000011f0000012000000121
+- `pdm@fe4c0000`
+  - dmas: <0xe3 0x4> → <0xd4 0x4>
+  - pinctrl-0: 000001310000013200000133000001340000013500000136 → 000001220000012300000124000001250000012600000127
+  - power-domains: <0x56 0x26> → <0x4b 0x26>
+- `phy@fed60000`
+  - rockchip,grf: <0x17a> → <0x166>
+- `phy@fed70000`
+  - rockchip,grf: <0x1b2> → <0x19e>
+- `phy@fed80000`
+  - clocks: 00000002000002b6000000020000027f0000000200000269... → 00000002000002b6000000020000027f0000000200000269...
+  - rockchip,u2phy-grf: <0x17b> → <0x167>
+  - rockchip,usb-grf: <0x68> → <0x5d>
+  - rockchip,usbdpphy-grf: <0x17c> → <0x168>
+  - rockchip,vo-grf: <0xf3> → <0xe4>
+- `phy@fed90000`
+  - clocks: 00000002000002b60000000200000280000000020000026a... → 00000002000002b60000000200000280000000020000026a...
+  - rockchip,u2phy-grf: <0x1b3> → <0x19f>
+  - rockchip,usb-grf: <0x68> → <0x5d>
+  - rockchip,usbdpphy-grf: <0x1b4> → <0x1a0>
+  - rockchip,vo-grf: <0xf3> → <0xe4>
+- `phy@fed90000/u3-port`
+  - maximum-speed: - → high-speed
+- `phy@feda0000`
+  - rockchip,grf: <0x17d> → <0x169>
+- `phy@fedb0000`
+  - rockchip,grf: <0x17e> → <0x16a>
+- `phy@fee00000`
+  - rockchip,pipe-grf: <0x6a> → <0x5f>
+  - rockchip,pipe-phy-grf: <0x180> → <0x16c>
+- `phy@fee10000`
+  - rockchip,pipe-grf: <0x6a> → <0x5f>
+  - rockchip,pipe-phy-grf: <0x1b7> → <0x1a3>
+- `phy@fee20000`
+  - rockchip,pipe-grf: <0x6a> → <0x5f>
+  - rockchip,pipe-phy-grf: <0x181> → <0x16d>
+- `phy@fee80000`
+  - rockchip,pcie30-phymode: <0x4> → <0x0>
+  - rockchip,phy-grf: <0x1b8> → <0x1a4>
+  - rockchip,pipe-grf: <0x6a> → <0x5f>
+  - status: disabled → okay
+- `pinctrl`
+  - rockchip,grf: <0x182> → <0x16e>
+- `pinctrl/auddsm/auddsm-pins`
+  - rockchip,pins: 000000030000000100000004000001840000000300000002... → 000000030000000100000004000001700000000300000002...
+- `pinctrl/bt1120/bt1120-pins`
+  - rockchip,pins: 000000040000000800000002000001840000000400000000... → 000000040000000800000002000001700000000400000000...
+- `pinctrl/bt656/bt656-pins`
+  - rockchip,pins: 0000000400000008000000020000018c0000000400000000... → 000000040000000800000002000001780000000400000000...
+- `pinctrl/cam/mipicsi0-pwr`
+  - rockchip,pins: <0x1 0x1a 0x0 0x184> → <0x1 0x1a 0x0 0x170>
+- `pinctrl/cam/mipicsi1-pwr`
+  - rockchip,pins: <0x1 0x1b 0x0 0x184> → <0x1 0x1b 0x0 0x170>
+- `pinctrl/cam/mipidcphy0-pwr`
+  - rockchip,pins: <0x2 0x14 0x0 0x184> → <0x2 0x14 0x0 0x170>
+- `pinctrl/can0/can0m0-pins`
+  - rockchip,pins: 00000000000000100000000b00000184000000000000000f... → 00000000000000100000000b00000170000000000000000f...
+- `pinctrl/can0/can0m1-pins`
+  - rockchip,pins: 000000040000001d0000000900000184000000040000001c... → 000000040000001d0000000900000170000000040000001c...
+- `pinctrl/can1/can1m0-pins`
+  - rockchip,pins: 000000030000000d0000000900000184000000030000000e... → 000000030000000d0000000900000170000000030000000e...
+- `pinctrl/can1/can1m1-pins`
+  - rockchip,pins: 000000040000000a0000000c00000184000000040000000b... → 000000040000000a0000000c00000170000000040000000b...
+- `pinctrl/can2/can2m0-pins`
+  - rockchip,pins: 000000030000001400000009000001840000000300000015... → 000000030000001400000009000001700000000300000015...
+- `pinctrl/can2/can2m1-pins`
+  - rockchip,pins: 000000000000001c0000000a00000184000000000000001d... → 000000000000001c0000000a00000170000000000000001d...
+- `pinctrl/cif/cif-clk`
+  - rockchip,pins: <0x4 0xc 0x1 0x184> → <0x4 0xc 0x1 0x170>
+- `pinctrl/cif/cif-dvp-bus16`
+  - rockchip,pins: 000000030000001400000001000001840000000300000015... → 000000030000001400000001000001700000000300000015...
+- `pinctrl/cif/cif-dvp-bus8`
+  - rockchip,pins: 000000040000000000000001000001840000000400000001... → 000000040000000000000001000001700000000400000001...
+- `pinctrl/cif/cif-dvp-clk`
+  - rockchip,pins: 00000004000000080000000100000184000000040000000a... → 00000004000000080000000100000170000000040000000a...
+- `pinctrl/clk32k/clk32k-in`
+  - rockchip,pins: <0x0 0xa 0x1 0x184> → <0x0 0xa 0x1 0x170>
+- `pinctrl/clk32k/clk32k-out0`
+  - rockchip,pins: <0x0 0xa 0x2 0x184> → <0x0 0xa 0x2 0x170>
+- `pinctrl/clk32k/clk32k-out1`
+  - rockchip,pins: <0x2 0x15 0x1 0x184> → <0x2 0x15 0x1 0x170>
+- `pinctrl/cpu/cpu-pins`
+  - rockchip,pins: 00000000000000190000000200000184000000000000001d... → 00000000000000190000000200000170000000000000001d...
+- `pinctrl/ddrphych0/ddrphych0-pins`
+  - rockchip,pins: 000000040000000000000007000001840000000400000001... → 000000040000000000000007000001700000000400000001...
+- `pinctrl/ddrphych1/ddrphych1-pins`
+  - rockchip,pins: 000000040000000400000007000001840000000400000005... → 000000040000000400000007000001700000000400000005...
+- `pinctrl/ddrphych2/ddrphych2-pins`
+  - rockchip,pins: 000000040000000800000007000001840000000400000009... → 000000040000000800000007000001700000000400000009...
+- `pinctrl/ddrphych3/ddrphych3-pins`
+  - rockchip,pins: 000000040000000c0000000700000184000000040000000d... → 000000040000000c0000000700000170000000040000000d...
+- `pinctrl/dp0/dp0m0-pins`
+  - rockchip,pins: <0x4 0xc 0x5 0x184> → <0x4 0xc 0x5 0x170>
+- `pinctrl/dp0/dp0m1-pins`
+  - rockchip,pins: <0x0 0x14 0xa 0x184> → <0x0 0x14 0xa 0x170>
+- `pinctrl/dp0/dp0m2-pins`
+  - rockchip,pins: <0x1 0x0 0x5 0x184> → <0x1 0x0 0x5 0x170>
+- `pinctrl/dp1/dp1m0-pins`
+  - rockchip,pins: <0x3 0x1d 0x5 0x184> → <0x3 0x1d 0x5 0x170>
+- `pinctrl/dp1/dp1m1-pins`
+  - rockchip,pins: <0x0 0x15 0xa 0x184> → <0x0 0x15 0xa 0x170>
+- `pinctrl/dp1/dp1m2-pins`
+  - rockchip,pins: <0x1 0x1 0x5 0x184> → <0x1 0x1 0x5 0x170>
+- `pinctrl/emmc/emmc-bus8`
+  - rockchip,pins: 000000020000001800000001000001850000000200000019... → 000000020000001800000001000001710000000200000019...
+- `pinctrl/emmc/emmc-clk`
+  - rockchip,pins: <0x2 0x1 0x1 0x185> → <0x2 0x1 0x1 0x171>
+- `pinctrl/emmc/emmc-cmd`
+  - rockchip,pins: <0x2 0x0 0x1 0x185> → <0x2 0x0 0x1 0x171>
+- `pinctrl/emmc/emmc-data-strobe`
+  - rockchip,pins: <0x2 0x2 0x1 0x184> → <0x2 0x2 0x1 0x170>
+- `pinctrl/emmc/emmc-rstnout`
+  - rockchip,pins: <0x2 0x3 0x1 0x184> → <0x2 0x3 0x1 0x170>
+- `pinctrl/eth0/eth0-pins`
+  - rockchip,pins: <0x2 0x13 0x1 0x184> → <0x2 0x13 0x1 0x170>
+- `pinctrl/eth1/eth1-pins`
+  - rockchip,pins: <0x3 0x6 0x1 0x184> → <0x3 0x6 0x1 0x170>
+- `pinctrl/fspi/fspim0-cs1`
+  - rockchip,pins: <0x2 0x1f 0x2 0x185> → <0x2 0x1f 0x2 0x171>
+- `pinctrl/fspi/fspim0-pins`
+  - rockchip,pins: 00000002000000000000000200000185000000020000001e... → 00000002000000000000000200000171000000020000001e...
+- `pinctrl/fspi/fspim1-cs1`
+  - rockchip,pins: <0x2 0xd 0x3 0x185> → <0x2 0xd 0x3 0x171>
+- `pinctrl/fspi/fspim1-pins`
+  - rockchip,pins: 000000020000000b0000000300000185000000020000000c... → 000000020000000b0000000300000171000000020000000c...
+- `pinctrl/fspi/fspim2-cs1`
+  - rockchip,pins: <0x3 0x15 0x2 0x185> → <0x3 0x15 0x2 0x171>
+- `pinctrl/fspi/fspim2-pins`
+  - rockchip,pins: 000000030000000500000005000001850000000300000014... → 000000030000000500000005000001710000000300000014...
+- `pinctrl/gmac0/gmac0-clkinout`
+  - rockchip,pins: <0x4 0x13 0x1 0x184> → <0x4 0x13 0x1 0x170>
+- `pinctrl/gmac0/gmac0-miim`
+  - rockchip,pins: 000000040000001400000001000001840000000400000015... → 000000040000001400000001000001700000000400000015...
+- `pinctrl/gmac0/gmac0-ppsclk`
+  - rockchip,pins: <0x2 0x14 0x1 0x184> → <0x2 0x14 0x1 0x170>
+- `pinctrl/gmac0/gmac0-ppstring`
+  - rockchip,pins: <0x2 0xd 0x1 0x184> → <0x2 0xd 0x1 0x170>
+- `pinctrl/gmac0/gmac0-ptp-refclk`
+  - rockchip,pins: <0x2 0xc 0x1 0x184> → <0x2 0xc 0x1 0x170>
+- `pinctrl/gmac0/gmac0-rgmii-bus`
+  - rockchip,pins: 000000020000000600000001000001840000000200000007... → 000000020000000600000001000001700000000200000007...
+- `pinctrl/gmac0/gmac0-rgmii-clk`
+  - rockchip,pins: 00000002000000080000000100000184000000020000000b... → 00000002000000080000000100000170000000020000000b...
+- `pinctrl/gmac0/gmac0-rx-bus2`
+  - rockchip,pins: 000000020000001100000001000001840000000200000012... → 000000020000001100000001000001700000000200000012...
+- `pinctrl/gmac0/gmac0-tx-bus2`
+  - rockchip,pins: 000000020000000e0000000100000184000000020000000f... → 000000020000000e0000000100000170000000020000000f...
+- `pinctrl/gmac0/gmac0-txer`
+  - rockchip,pins: <0x4 0x16 0x1 0x184> → <0x4 0x16 0x1 0x170>
+- `pinctrl/gmac1/gmac1-clkinout`
+  - rockchip,pins: <0x3 0xe 0x1 0x184> → <0x3 0xe 0x1 0x170>
+- `pinctrl/gmac1/gmac1-miim`
+  - rockchip,pins: 000000030000001200000001000001840000000300000013... → 000000030000001200000001000001700000000300000013...
+- `pinctrl/gmac1/gmac1-ppsclk`
+  - rockchip,pins: <0x3 0x11 0x1 0x184> → <0x3 0x11 0x1 0x170>
+- `pinctrl/gmac1/gmac1-ppstrig`
+  - rockchip,pins: <0x3 0x10 0x1 0x184> → <0x3 0x10 0x1 0x170>
+- `pinctrl/gmac1/gmac1-ptp-ref-clk`
+  - rockchip,pins: <0x3 0xf 0x1 0x184> → <0x3 0xf 0x1 0x170>
+- `pinctrl/gmac1/gmac1-rgmii-bus`
+  - rockchip,pins: 000000030000000200000001000001840000000300000003... → 000000030000000200000001000001700000000300000003...
+- `pinctrl/gmac1/gmac1-rgmii-clk`
+  - rockchip,pins: 000000030000000500000001000001840000000300000004... → 000000030000000500000001000001700000000300000004...
+- `pinctrl/gmac1/gmac1-rx-bus2`
+  - rockchip,pins: 000000030000000700000001000001840000000300000008... → 000000030000000700000001000001700000000300000008...
+- `pinctrl/gmac1/gmac1-tx-bus2`
+  - rockchip,pins: 000000030000000b0000000100000184000000030000000c... → 000000030000000b0000000100000170000000030000000c...
+- `pinctrl/gmac1/gmac1-txer`
+  - rockchip,pins: <0x3 0xa 0x1 0x184> → <0x3 0xa 0x1 0x170>
+- `pinctrl/gpio-func/tsadc-gpio-func`
+  - rockchip,pins: <0x0 0x1 0x0 0x184> → <0x0 0x1 0x0 0x170>
+- `pinctrl/gpio@fd8a0000`
+  - gpio-ranges: <0x183 0x0 0x0 0x20> → <0x16f 0x0 0x0 0x20>
+- `pinctrl/gpio@fec20000`
+  - gpio-ranges: <0x183 0x0 0x20 0x20> → <0x16f 0x0 0x20 0x20>
+- `pinctrl/gpio@fec30000`
+  - gpio-ranges: <0x183 0x0 0x40 0x20> → <0x16f 0x0 0x40 0x20>
+- `pinctrl/gpio@fec40000`
+  - gpio-ranges: <0x183 0x0 0x60 0x20> → <0x16f 0x0 0x60 0x20>
+- `pinctrl/gpio@fec50000`
+  - gpio-ranges: <0x183 0x0 0x80 0x20> → <0x16f 0x0 0x80 0x20>
+- `pinctrl/gpu/gpu-pins`
+  - rockchip,pins: <0x0 0x15 0x2 0x184> → <0x0 0x15 0x2 0x170>
+- `pinctrl/hdmi/hdmi-debug0`
+  - rockchip,pins: <0x1 0x7 0x7 0x184> → <0x1 0x7 0x7 0x170>
+- `pinctrl/hdmi/hdmi-debug1`
+  - rockchip,pins: <0x1 0x8 0x7 0x184> → <0x1 0x8 0x7 0x170>
+- `pinctrl/hdmi/hdmi-debug2`
+  - rockchip,pins: <0x1 0x9 0x7 0x184> → <0x1 0x9 0x7 0x170>
+- `pinctrl/hdmi/hdmi-debug3`
+  - rockchip,pins: <0x1 0xa 0x7 0x184> → <0x1 0xa 0x7 0x170>
+- `pinctrl/hdmi/hdmi-debug4`
+  - rockchip,pins: <0x1 0xb 0x7 0x184> → <0x1 0xb 0x7 0x170>
+- `pinctrl/hdmi/hdmi-debug5`
+  - rockchip,pins: <0x1 0xc 0x7 0x184> → <0x1 0xc 0x7 0x170>
+- `pinctrl/hdmi/hdmi-debug6`
+  - rockchip,pins: <0x1 0x0 0x7 0x184> → <0x1 0x0 0x7 0x170>
+- `pinctrl/hdmi/hdmim0-rx-cec`
+  - rockchip,pins: <0x4 0xd 0x5 0x184> → <0x4 0xd 0x5 0x170>
+- `pinctrl/hdmi/hdmim0-rx-hpdin`
+  - rockchip,pins: <0x4 0xe 0x5 0x184> → <0x4 0xe 0x5 0x170>
+- `pinctrl/hdmi/hdmim0-rx-scl`
+  - rockchip,pins: <0x0 0x1a 0xb 0x184> → <0x0 0x1a 0xb 0x170>
+- `pinctrl/hdmi/hdmim0-rx-sda`
+  - rockchip,pins: <0x0 0x19 0xb 0x184> → <0x0 0x19 0xb 0x170>
+- `pinctrl/hdmi/hdmim0-tx0-cec`
+  - rockchip,pins: <0x4 0x11 0x5 0x184> → <0x4 0x11 0x5 0x170>
+- `pinctrl/hdmi/hdmim0-tx0-hpd`
+  - rockchip,pins: <0x1 0x5 0x5 0x184> → <0x1 0x5 0x5 0x170>
+- `pinctrl/hdmi/hdmim0-tx0-scl`
+  - rockchip,pins: <0x4 0xf 0x5 0x186> → <0x4 0xf 0x5 0x172>
+- `pinctrl/hdmi/hdmim0-tx0-sda`
+  - rockchip,pins: <0x4 0x10 0x5 0x187> → <0x4 0x10 0x5 0x173>
+- `pinctrl/hdmi/hdmim0-tx1-cec`
+  - rockchip,pins: <0x2 0x14 0x4 0x184> → <0x2 0x14 0x4 0x170>
+- `pinctrl/hdmi/hdmim0-tx1-hpd`
+  - rockchip,pins: <0x1 0x6 0x5 0x184> → <0x1 0x6 0x5 0x170>
+- `pinctrl/hdmi/hdmim0-tx1-scl`
+  - rockchip,pins: <0x2 0xd 0x4 0x184> → <0x2 0xd 0x4 0x170>
+- `pinctrl/hdmi/hdmim0-tx1-sda`
+  - rockchip,pins: <0x2 0xc 0x4 0x184> → <0x2 0xc 0x4 0x170>
+- `pinctrl/hdmi/hdmim1-rx`
+  - rockchip,pins: 00000003000000190000000500000184000000030000001a... → 00000003000000190000000500000170000000030000001a...
+- `pinctrl/hdmi/hdmim1-rx-cec`
+  - rockchip,pins: <0x3 0x19 0x5 0x184> → <0x3 0x19 0x5 0x170>
+- `pinctrl/hdmi/hdmim1-rx-hpdin`
+  - rockchip,pins: <0x3 0x1c 0x5 0x184> → <0x3 0x1c 0x5 0x170>
+- `pinctrl/hdmi/hdmim1-rx-scl`
+  - rockchip,pins: <0x3 0x1a 0x5 0x188> → <0x3 0x1a 0x5 0x174>
+- `pinctrl/hdmi/hdmim1-rx-sda`
+  - rockchip,pins: <0x3 0x1b 0x5 0x188> → <0x3 0x1b 0x5 0x174>
+- `pinctrl/hdmi/hdmim1-tx0-cec`
+  - rockchip,pins: <0x0 0x19 0xd 0x184> → <0x0 0x19 0xd 0x170>
+- `pinctrl/hdmi/hdmim1-tx0-hpd`
+  - rockchip,pins: <0x3 0x1c 0x3 0x184> → <0x3 0x1c 0x3 0x170>
+- `pinctrl/hdmi/hdmim1-tx0-scl`
+  - rockchip,pins: <0x0 0x1d 0xb 0x186> → <0x0 0x1d 0xb 0x172>
+- `pinctrl/hdmi/hdmim1-tx0-sda`
+  - rockchip,pins: <0x0 0x1c 0xb 0x187> → <0x0 0x1c 0xb 0x173>
+- `pinctrl/hdmi/hdmim1-tx1-cec`
+  - rockchip,pins: <0x0 0x1a 0xd 0x184> → <0x0 0x1a 0xd 0x170>
+- `pinctrl/hdmi/hdmim1-tx1-hpd`
+  - rockchip,pins: <0x3 0xf 0x5 0x184> → <0x3 0xf 0x5 0x170>
+- `pinctrl/hdmi/hdmim1-tx1-scl`
+  - rockchip,pins: <0x3 0x16 0x5 0x186> → <0x3 0x16 0x5 0x172>
+- `pinctrl/hdmi/hdmim1-tx1-sda`
+  - rockchip,pins: <0x3 0x15 0x5 0x187> → <0x3 0x15 0x5 0x173>
+- `pinctrl/hdmi/hdmim2-rx-cec`
+  - rockchip,pins: <0x1 0xf 0x5 0x184> → <0x1 0xf 0x5 0x170>
+- `pinctrl/hdmi/hdmim2-rx-hpdin`
+  - rockchip,pins: <0x1 0xe 0x5 0x184> → <0x1 0xe 0x5 0x170>
+- `pinctrl/hdmi/hdmim2-rx-scl`
+  - rockchip,pins: <0x1 0x1e 0x5 0x184> → <0x1 0x1e 0x5 0x170>
+- `pinctrl/hdmi/hdmim2-rx-sda`
+  - rockchip,pins: <0x1 0x1f 0x5 0x184> → <0x1 0x1f 0x5 0x170>
+- `pinctrl/hdmi/hdmim2-tx0-scl`
+  - rockchip,pins: <0x3 0x17 0x5 0x186> → <0x3 0x17 0x5 0x172>
+- `pinctrl/hdmi/hdmim2-tx0-sda`
+  - rockchip,pins: <0x3 0x18 0x5 0x187> → <0x3 0x18 0x5 0x173>
+- `pinctrl/hdmi/hdmim2-tx1-cec`
+  - rockchip,pins: <0x3 0x14 0x5 0x184> → <0x3 0x14 0x5 0x170>
+- `pinctrl/hdmi/hdmim2-tx1-scl`
+  - rockchip,pins: <0x1 0x4 0x5 0x186> → <0x1 0x4 0x5 0x172>
+- `pinctrl/hdmi/hdmim2-tx1-sda`
+  - rockchip,pins: <0x1 0x3 0x5 0x187> → <0x1 0x3 0x5 0x173>
+- `pinctrl/hdmi/hdmirx-det`
+  - rockchip,pins: <0x3 0xb 0x0 0x189> → <0x3 0xb 0x0 0x175>
+- `pinctrl/headphone/hp-det`
+  - rockchip,pins: <0x1 0x1d 0x0 0x184> → <0x1 0x1d 0x0 0x170>
+- `pinctrl/i2c0/i2c0m0-xfer`
+  - rockchip,pins: 000000000000000b00000002000001880000000000000006... → 000000000000000b00000002000001740000000000000006...
+- `pinctrl/i2c0/i2c0m1-xfer`
+  - rockchip,pins: 000000040000001500000009000001880000000400000016... → 000000040000001500000009000001740000000400000016...
+- `pinctrl/i2c0/i2c0m2-xfer`
+  - rockchip,pins: 00000000000000190000000300000188000000000000001a... → 00000000000000190000000300000174000000000000001a...
+- `pinctrl/i2c1/i2c1m0-xfer`
+  - rockchip,pins: 000000000000000d0000000900000188000000000000000e... → 000000000000000d0000000900000174000000000000000e...
+- `pinctrl/i2c1/i2c1m1-xfer`
+  - rockchip,pins: 000000000000000800000002000001880000000000000009... → 000000000000000800000002000001740000000000000009...
+- `pinctrl/i2c1/i2c1m2-xfer`
+  - rockchip,pins: 000000000000001c0000000900000188000000000000001d... → 000000000000001c0000000900000174000000000000001d...
+- `pinctrl/i2c1/i2c1m3-xfer`
+  - rockchip,pins: 000000020000001c0000000900000188000000020000001d... → 000000020000001c0000000900000174000000020000001d...
+- `pinctrl/i2c1/i2c1m4-xfer`
+  - rockchip,pins: 000000010000001a0000000900000188000000010000001b... → 000000010000001a0000000900000174000000010000001b...
+- `pinctrl/i2c2/i2c2m0-xfer`
+  - rockchip,pins: 000000000000000f00000009000001880000000000000010... → 000000000000000f00000009000001740000000000000010...
+- `pinctrl/i2c2/i2c2m1-xfer`
+  - rockchip,pins: 000000020000001100000009000001880000000200000010... → 000000020000001100000009000001740000000200000010...
+- `pinctrl/i2c2/i2c2m2-xfer`
+  - rockchip,pins: 000000020000000300000009000001880000000200000002... → 000000020000000300000009000001740000000200000002...
+- `pinctrl/i2c2/i2c2m3-xfer`
+  - rockchip,pins: 000000010000001500000009000001880000000100000014... → 000000010000001500000009000001740000000100000014...
+- `pinctrl/i2c2/i2c2m4-xfer`
+  - rockchip,pins: 000000010000000100000009000001880000000100000000... → 000000010000000100000009000001740000000100000000...
+- `pinctrl/i2c3/i2c3m0-xfer`
+  - rockchip,pins: 000000010000001100000009000001880000000100000010... → 000000010000001100000009000001740000000100000010...
+- `pinctrl/i2c3/i2c3m1-xfer`
+  - rockchip,pins: 000000030000000f00000009000001880000000300000010... → 000000030000000f00000009000001740000000300000010...
+- `pinctrl/i2c3/i2c3m2-xfer`
+  - rockchip,pins: 000000040000000400000009000001880000000400000005... → 000000040000000400000009000001740000000400000005...
+- `pinctrl/i2c3/i2c3m3-xfer`
+  - rockchip,pins: 000000020000000a0000000900000188000000020000000b... → 000000020000000a0000000900000174000000020000000b...
+- `pinctrl/i2c3/i2c3m4-xfer`
+  - rockchip,pins: 000000040000001800000009000001880000000400000019... → 000000040000001800000009000001740000000400000019...
+- `pinctrl/i2c4/i2c4m0-xfer`
+  - rockchip,pins: 000000030000000600000009000001880000000300000005... → 000000030000000600000009000001740000000300000005...
+- `pinctrl/i2c4/i2c4m1-xfer`
+  - rockchip,pins: 000000020000000d0000000900000188000000020000000c... → 000000020000000d0000000900000174000000020000000c...
+- `pinctrl/i2c4/i2c4m2-xfer`
+  - rockchip,pins: 000000000000001500000009000001880000000000000014... → 000000000000001500000009000001740000000000000014...
+- `pinctrl/i2c4/i2c4m3-xfer`
+  - rockchip,pins: 000000010000000300000009000001880000000100000002... → 000000010000000300000009000001740000000100000002...
+- `pinctrl/i2c4/i2c4m4-xfer`
+  - rockchip,pins: 000000010000001700000009000001880000000100000016... → 000000010000001700000009000001740000000100000016...
+- `pinctrl/i2c5/i2c5m0-xfer`
+  - rockchip,pins: 000000030000001700000009000001880000000300000018... → 000000030000001700000009000001740000000300000018...
+- `pinctrl/i2c5/i2c5m1-xfer`
+  - rockchip,pins: 000000040000000e0000000900000188000000040000000f... → 000000040000000e0000000900000174000000040000000f...
+- `pinctrl/i2c5/i2c5m2-xfer`
+  - rockchip,pins: 000000040000000600000009000001880000000400000007... → 000000040000000600000009000001740000000400000007...
+- `pinctrl/i2c5/i2c5m3-xfer`
+  - rockchip,pins: 000000010000000e0000000900000188000000010000000f... → 000000010000000e0000000900000174000000010000000f...
+- `pinctrl/i2c5/i2c5m4-xfer`
+  - rockchip,pins: 000000020000000e0000000900000188000000020000000f... → 000000020000000e0000000900000174000000020000000f...
+- `pinctrl/i2c6/i2c6m0-xfer`
+  - rockchip,pins: 000000000000001800000009000001880000000000000017... → 000000000000001800000009000001740000000000000017...
+- `pinctrl/i2c6/i2c6m1-xfer`
+  - rockchip,pins: 000000010000001300000009000001880000000100000012... → 000000010000001300000009000001740000000100000012...
+- `pinctrl/i2c6/i2c6m2-xfer`
+  - rockchip,pins: 000000020000001300000009000001880000000200000012... → 000000020000001300000009000001740000000200000012...
+- `pinctrl/i2c6/i2c6m3-xfer`
+  - rockchip,pins: 000000040000000900000009000001880000000400000008... → 000000040000000900000009000001740000000400000008...
+- `pinctrl/i2c6/i2c6m4-xfer`
+  - rockchip,pins: 000000030000000100000009000001880000000300000000... → 000000030000000100000009000001740000000300000000...
+- `pinctrl/i2c7/i2c7m0-xfer`
+  - rockchip,pins: 000000010000001800000009000001890000000100000019... → 000000010000001800000009000001750000000100000019...
+- `pinctrl/i2c7/i2c7m1-xfer`
+  - rockchip,pins: 000000040000001300000009000001880000000400000014... → 000000040000001300000009000001740000000400000014...
+- `pinctrl/i2c7/i2c7m2-xfer`
+  - rockchip,pins: 000000030000001a0000000900000188000000030000001b... → 000000030000001a0000000900000174000000030000001b...
+- `pinctrl/i2c7/i2c7m3-xfer`
+  - rockchip,pins: 000000040000000a0000000900000188000000040000000b... → 000000040000000a0000000900000174000000040000000b...
+- `pinctrl/i2c8/i2c8m0-xfer`
+  - rockchip,pins: 000000040000001a0000000900000188000000040000001b... → 000000040000001a0000000900000174000000040000001b...
+- `pinctrl/i2c8/i2c8m1-xfer`
+  - rockchip,pins: 000000020000000800000009000001880000000200000009... → 000000020000000800000009000001740000000200000009...
+- `pinctrl/i2c8/i2c8m2-xfer`
+  - rockchip,pins: 000000010000001e0000000900000188000000010000001f... → 000000010000001e0000000900000174000000010000001f...
+- `pinctrl/i2c8/i2c8m3-xfer`
+  - rockchip,pins: 000000040000001000000009000001880000000400000011... → 000000040000001000000009000001740000000400000011...
+- `pinctrl/i2c8/i2c8m4-xfer`
+  - rockchip,pins: 000000030000001200000009000001880000000300000013... → 000000030000001200000009000001740000000300000013...
+- `pinctrl/i2s0/i2s0-lrck`
+  - rockchip,pins: <0x1 0x15 0x1 0x184> → <0x1 0x15 0x1 0x170>
+- `pinctrl/i2s0/i2s0-mclk`
+  - rockchip,pins: <0x1 0x12 0x1 0x184> → <0x1 0x12 0x1 0x170>
+- `pinctrl/i2s0/i2s0-sclk`
+  - rockchip,pins: <0x1 0x13 0x1 0x184> → <0x1 0x13 0x1 0x170>
+- `pinctrl/i2s0/i2s0-sdi0`
+  - rockchip,pins: <0x1 0x1c 0x2 0x184> → <0x1 0x1c 0x2 0x170>
+- `pinctrl/i2s0/i2s0-sdi1`
+  - rockchip,pins: <0x1 0x1b 0x2 0x184> → <0x1 0x1b 0x2 0x170>
+- `pinctrl/i2s0/i2s0-sdi2`
+  - rockchip,pins: <0x1 0x1a 0x2 0x184> → <0x1 0x1a 0x2 0x170>
+- `pinctrl/i2s0/i2s0-sdi3`
+  - rockchip,pins: <0x1 0x19 0x2 0x184> → <0x1 0x19 0x2 0x170>
+- `pinctrl/i2s0/i2s0-sdo0`
+  - rockchip,pins: <0x1 0x17 0x1 0x184> → <0x1 0x17 0x1 0x170>
+- `pinctrl/i2s0/i2s0-sdo1`
+  - rockchip,pins: <0x1 0x18 0x1 0x184> → <0x1 0x18 0x1 0x170>
+- `pinctrl/i2s0/i2s0-sdo2`
+  - rockchip,pins: <0x1 0x19 0x1 0x184> → <0x1 0x19 0x1 0x170>
+- `pinctrl/i2s0/i2s0-sdo3`
+  - rockchip,pins: <0x1 0x1a 0x1 0x184> → <0x1 0x1a 0x1 0x170>
+- `pinctrl/i2s1/i2s1m0-lrck`
+  - rockchip,pins: <0x4 0x2 0x3 0x184> → <0x4 0x2 0x3 0x170>
+- `pinctrl/i2s1/i2s1m0-mclk`
+  - rockchip,pins: <0x4 0x0 0x3 0x184> → <0x4 0x0 0x3 0x170>
+- `pinctrl/i2s1/i2s1m0-sclk`
+  - rockchip,pins: <0x4 0x1 0x3 0x184> → <0x4 0x1 0x3 0x170>
+- `pinctrl/i2s1/i2s1m0-sdi0`
+  - rockchip,pins: <0x4 0x5 0x3 0x184> → <0x4 0x5 0x3 0x170>
+- `pinctrl/i2s1/i2s1m0-sdi1`
+  - rockchip,pins: <0x4 0x6 0x3 0x184> → <0x4 0x6 0x3 0x170>
+- `pinctrl/i2s1/i2s1m0-sdi2`
+  - rockchip,pins: <0x4 0x7 0x3 0x184> → <0x4 0x7 0x3 0x170>
+- `pinctrl/i2s1/i2s1m0-sdi3`
+  - rockchip,pins: <0x4 0x8 0x3 0x184> → <0x4 0x8 0x3 0x170>
+- `pinctrl/i2s1/i2s1m0-sdo0`
+  - rockchip,pins: <0x4 0x9 0x3 0x184> → <0x4 0x9 0x3 0x170>
+- `pinctrl/i2s1/i2s1m0-sdo1`
+  - rockchip,pins: <0x4 0xa 0x3 0x184> → <0x4 0xa 0x3 0x170>
+- `pinctrl/i2s1/i2s1m0-sdo2`
+  - rockchip,pins: <0x4 0xb 0x3 0x184> → <0x4 0xb 0x3 0x170>
+- `pinctrl/i2s1/i2s1m0-sdo3`
+  - rockchip,pins: <0x4 0xc 0x3 0x184> → <0x4 0xc 0x3 0x170>
+- `pinctrl/i2s1/i2s1m1-lrck`
+  - rockchip,pins: <0x0 0xf 0x1 0x184> → <0x0 0xf 0x1 0x170>
+- `pinctrl/i2s1/i2s1m1-mclk`
+  - rockchip,pins: <0x0 0xd 0x1 0x184> → <0x0 0xd 0x1 0x170>
+- `pinctrl/i2s1/i2s1m1-sclk`
+  - rockchip,pins: <0x0 0xe 0x1 0x184> → <0x0 0xe 0x1 0x170>
+- `pinctrl/i2s1/i2s1m1-sdi0`
+  - rockchip,pins: <0x0 0x15 0x1 0x184> → <0x0 0x15 0x1 0x170>
+- `pinctrl/i2s1/i2s1m1-sdi1`
+  - rockchip,pins: <0x0 0x16 0x1 0x184> → <0x0 0x16 0x1 0x170>
+- `pinctrl/i2s1/i2s1m1-sdi2`
+  - rockchip,pins: <0x0 0x17 0x1 0x184> → <0x0 0x17 0x1 0x170>
+- `pinctrl/i2s1/i2s1m1-sdi3`
+  - rockchip,pins: <0x0 0x18 0x1 0x184> → <0x0 0x18 0x1 0x170>
+- `pinctrl/i2s1/i2s1m1-sdo0`
+  - rockchip,pins: <0x0 0x19 0x1 0x184> → <0x0 0x19 0x1 0x170>
+- `pinctrl/i2s1/i2s1m1-sdo1`
+  - rockchip,pins: <0x0 0x1a 0x1 0x184> → <0x0 0x1a 0x1 0x170>
+- `pinctrl/i2s1/i2s1m1-sdo2`
+  - rockchip,pins: <0x0 0x1c 0x1 0x184> → <0x0 0x1c 0x1 0x170>
+- `pinctrl/i2s1/i2s1m1-sdo3`
+  - rockchip,pins: <0x0 0x1d 0x1 0x184> → <0x0 0x1d 0x1 0x170>
+- `pinctrl/i2s2/i2s2m0-lrck`
+  - rockchip,pins: <0x2 0x10 0x2 0x184> → <0x2 0x10 0x2 0x170>
+- `pinctrl/i2s2/i2s2m0-mclk`
+  - rockchip,pins: <0x2 0xe 0x2 0x184> → <0x2 0xe 0x2 0x170>
+- `pinctrl/i2s2/i2s2m0-sclk`
+  - rockchip,pins: <0x2 0xf 0x2 0x184> → <0x2 0xf 0x2 0x170>
+- `pinctrl/i2s2/i2s2m0-sdi`
+  - rockchip,pins: <0x2 0x13 0x2 0x184> → <0x2 0x13 0x2 0x170>
+- `pinctrl/i2s2/i2s2m0-sdo`
+  - rockchip,pins: <0x4 0x13 0x2 0x184> → <0x4 0x13 0x2 0x170>
+- `pinctrl/i2s2/i2s2m1-lrck`
+  - rockchip,pins: <0x3 0xe 0x3 0x184> → <0x3 0xe 0x3 0x170>
+- `pinctrl/i2s2/i2s2m1-mclk`
+  - rockchip,pins: <0x3 0xc 0x3 0x184> → <0x3 0xc 0x3 0x170>
+- `pinctrl/i2s2/i2s2m1-sclk`
+  - rockchip,pins: <0x3 0xd 0x3 0x184> → <0x3 0xd 0x3 0x170>
+- `pinctrl/i2s2/i2s2m1-sdi`
+  - rockchip,pins: <0x3 0xa 0x3 0x184> → <0x3 0xa 0x3 0x170>
+- `pinctrl/i2s2/i2s2m1-sdo`
+  - rockchip,pins: <0x3 0xb 0x3 0x184> → <0x3 0xb 0x3 0x170>
+- `pinctrl/i2s3/i2s3-lrck`
+  - rockchip,pins: <0x3 0x2 0x3 0x184> → <0x3 0x2 0x3 0x170>
+- `pinctrl/i2s3/i2s3-mclk`
+  - rockchip,pins: <0x3 0x0 0x3 0x184> → <0x3 0x0 0x3 0x170>
+- `pinctrl/i2s3/i2s3-sclk`
+  - rockchip,pins: <0x3 0x1 0x3 0x184> → <0x3 0x1 0x3 0x170>
+- `pinctrl/i2s3/i2s3-sdi`
+  - rockchip,pins: <0x3 0x4 0x3 0x184> → <0x3 0x4 0x3 0x170>
+- `pinctrl/i2s3/i2s3-sdo`
+  - rockchip,pins: <0x3 0x3 0x3 0x184> → <0x3 0x3 0x3 0x170>
+- `pinctrl/jtag/jtagm0-pins`
+  - rockchip,pins: 000000040000001a0000000500000184000000040000001b... → 000000040000001a0000000500000170000000040000001b...
+- `pinctrl/jtag/jtagm1-pins`
+  - rockchip,pins: 000000040000001800000005000001840000000400000019... → 000000040000001800000005000001700000000400000019...
+- `pinctrl/jtag/jtagm2-pins`
+  - rockchip,pins: 000000000000000d0000000200000184000000000000000e... → 000000000000000d0000000200000170000000000000000e...
+- `pinctrl/lcd/lcd-rst-gpio`
+  - rockchip,pins: <0x3 0x1 0x0 0x184> → <0x3 0x1 0x0 0x170>
+- `pinctrl/litcpu/litcpu-pins`
+  - rockchip,pins: <0x0 0x1b 0x1 0x184> → <0x0 0x1b 0x1 0x170>
+- `pinctrl/mcu/mcum0-pins`
+  - rockchip,pins: 000000040000001c0000000500000184000000040000001d... → 000000040000001c0000000500000170000000040000001d...
+- `pinctrl/mcu/mcum1-pins`
+  - rockchip,pins: 000000030000001c0000000600000184000000030000001d... → 000000030000001c0000000600000170000000030000001d...
+- `pinctrl/mipi/mipi-te0`
+  - rockchip,pins: <0x3 0x12 0x2 0x184> → <0x3 0x12 0x2 0x170>
+- `pinctrl/mipi/mipi-te1`
+  - rockchip,pins: <0x3 0x13 0x2 0x184> → <0x3 0x13 0x2 0x170>
+- `pinctrl/mipi/mipim0-camera0-clk`
+  - rockchip,pins: <0x4 0x9 0x1 0x184> → <0x4 0x9 0x1 0x170>
+- `pinctrl/mipi/mipim0-camera1-clk`
+  - rockchip,pins: <0x1 0xe 0x2 0x184> → <0x1 0xe 0x2 0x170>
+- `pinctrl/mipi/mipim0-camera2-clk`
+  - rockchip,pins: <0x1 0xf 0x2 0x184> → <0x1 0xf 0x2 0x170>
+- `pinctrl/mipi/mipim0-camera3-clk`
+  - rockchip,pins: <0x1 0x1e 0x2 0x184> → <0x1 0x1e 0x2 0x170>
+- `pinctrl/mipi/mipim0-camera4-clk`
+  - rockchip,pins: <0x1 0x1f 0x2 0x184> → <0x1 0x1f 0x2 0x170>
+- `pinctrl/mipi/mipim1-camera0-clk`
+  - rockchip,pins: <0x3 0x5 0x4 0x184> → <0x3 0x5 0x4 0x170>
+- `pinctrl/mipi/mipim1-camera1-clk`
+  - rockchip,pins: <0x3 0x6 0x4 0x184> → <0x3 0x6 0x4 0x170>
+- `pinctrl/mipi/mipim1-camera2-clk`
+  - rockchip,pins: <0x3 0x7 0x4 0x184> → <0x3 0x7 0x4 0x170>
+- `pinctrl/mipi/mipim1-camera3-clk`
+  - rockchip,pins: <0x3 0x8 0x4 0x184> → <0x3 0x8 0x4 0x170>
+- `pinctrl/mipi/mipim1-camera4-clk`
+  - rockchip,pins: <0x3 0x9 0x4 0x184> → <0x3 0x9 0x4 0x170>
+- `pinctrl/npu/npu-pins`
+  - rockchip,pins: <0x0 0x16 0x2 0x184> → <0x0 0x16 0x2 0x170>
+- `pinctrl/own_gpio/own-gpio-pins`
+  - rockchip,pins: 0000000400000011000000000000018e0000000200000013... → 000000020000001300000000000001790000000000000015...
+- `pinctrl/pcf8563/pcf8563-int`
+  - rockchip,pins: <0x0 0x8 0x0 0x189> → <0x0 0x8 0x0 0x175>
+- `pinctrl/pcie20x1/pcie20x1-2-button-rstn`
+  - rockchip,pins: <0x4 0xb 0x4 0x184> → <0x4 0xb 0x4 0x170>
+- `pinctrl/pcie20x1/pcie20x1m0-pins`
+  - rockchip,pins: 000000030000001700000004000001840000000300000019... → 000000030000001700000004000001700000000300000019...
+- `pinctrl/pcie20x1/pcie20x1m1-pins`
+  - rockchip,pins: 000000040000000f00000004000001840000000400000011... → 000000040000000f00000004000001700000000400000011...
+- `pinctrl/pcie30phy/pcie30phy-pins`
+  - rockchip,pins: 000000010000001400000004000001840000000100000019... → 000000010000001400000004000001700000000100000019...
+- `pinctrl/pcie30x1/pcie30x1-0-button-rstn`
+  - rockchip,pins: <0x4 0x9 0x4 0x184> → <0x4 0x9 0x4 0x170>
+- `pinctrl/pcie30x1/pcie30x1-1-button-rstn`
+  - rockchip,pins: <0x4 0xa 0x4 0x184> → <0x4 0xa 0x4 0x170>
+- `pinctrl/pcie30x1/pcie30x1m0-pins`
+  - rockchip,pins: 00000000000000100000000c000001840000000000000015... → 00000000000000100000000c000001700000000000000015...
+- `pinctrl/pcie30x1/pcie30x1m1-pins`
+  - rockchip,pins: 000000040000000300000004000001840000000400000005... → 000000040000000300000004000001700000000400000005...
+- `pinctrl/pcie30x1/pcie30x1m2-pins`
+  - rockchip,pins: 000000010000000d0000000400000184000000010000000c... → 000000010000000d0000000400000170000000010000000c...
+- `pinctrl/pcie30x2/pcie30x2-button-rstn`
+  - rockchip,pins: <0x3 0x11 0x4 0x184> → <0x3 0x11 0x4 0x170>
+- `pinctrl/pcie30x2/pcie30x2m0-pins`
+  - rockchip,pins: 00000000000000190000000c00000184000000000000001c... → 00000000000000190000000c00000170000000000000001c...
+- `pinctrl/pcie30x2/pcie30x2m1-pins`
+  - rockchip,pins: 000000040000000600000004000001840000000400000008... → 000000040000000600000004000001700000000400000008...
+- `pinctrl/pcie30x2/pcie30x2m2-pins`
+  - rockchip,pins: 000000030000001a0000000400000184000000030000001c... → 000000030000001a0000000400000170000000030000001c...
+- `pinctrl/pcie30x2/pcie30x2m3-pins`
+  - rockchip,pins: 000000010000001f0000000400000184000000010000000f... → 000000010000001f0000000400000170000000010000000f...
+- `pinctrl/pcie30x4/pcie30x4-button-rstn`
+  - rockchip,pins: <0x3 0x1d 0x4 0x184> → <0x3 0x1d 0x4 0x170>
+- `pinctrl/pcie30x4/pcie30x4m0-pins`
+  - rockchip,pins: 00000000000000160000000c000001840000000000000018... → 00000000000000160000000c000001700000000000000018...
+- `pinctrl/pcie30x4/pcie30x4m1-pins`
+  - rockchip,pins: 000000040000000c0000000400000184000000040000000e... → 000000040000000c0000000400000170000000040000000e...
+- `pinctrl/pcie30x4/pcie30x4m2-pins`
+  - rockchip,pins: 000000030000001400000004000001840000000300000016... → 000000030000001400000004000001700000000300000016...
+- `pinctrl/pcie30x4/pcie30x4m3-pins`
+  - rockchip,pins: 00000001000000080000000400000184000000010000000a... → 00000001000000080000000400000170000000010000000a...
+- `pinctrl/pdm0/pdm0m0-clk`
+  - rockchip,pins: <0x1 0x16 0x3 0x184> → <0x1 0x16 0x3 0x170>
+- `pinctrl/pdm0/pdm0m0-clk1`
+  - rockchip,pins: <0x1 0x14 0x3 0x184> → <0x1 0x14 0x3 0x170>
+- `pinctrl/pdm0/pdm0m0-sdi0`
+  - rockchip,pins: <0x1 0x1d 0x3 0x184> → <0x1 0x1d 0x3 0x170>
+- `pinctrl/pdm0/pdm0m0-sdi1`
+  - rockchip,pins: <0x1 0x19 0x3 0x184> → <0x1 0x19 0x3 0x170>
+- `pinctrl/pdm0/pdm0m0-sdi2`
+  - rockchip,pins: <0x1 0x1a 0x3 0x184> → <0x1 0x1a 0x3 0x170>
+- `pinctrl/pdm0/pdm0m0-sdi3`
+  - rockchip,pins: <0x1 0x1b 0x3 0x184> → <0x1 0x1b 0x3 0x170>
+- `pinctrl/pdm0/pdm0m1-clk`
+  - rockchip,pins: <0x0 0x10 0x2 0x184> → <0x0 0x10 0x2 0x170>
+- `pinctrl/pdm0/pdm0m1-clk1`
+  - rockchip,pins: <0x0 0x14 0x2 0x184> → <0x0 0x14 0x2 0x170>
+- `pinctrl/pdm0/pdm0m1-sdi0`
+  - rockchip,pins: <0x0 0x17 0x2 0x184> → <0x0 0x17 0x2 0x170>
+- `pinctrl/pdm0/pdm0m1-sdi1`
+  - rockchip,pins: <0x0 0x18 0x2 0x184> → <0x0 0x18 0x2 0x170>
+- `pinctrl/pdm0/pdm0m1-sdi2`
+  - rockchip,pins: <0x0 0x1c 0x2 0x184> → <0x0 0x1c 0x2 0x170>
+- `pinctrl/pdm0/pdm0m1-sdi3`
+  - rockchip,pins: <0x0 0x1e 0x2 0x184> → <0x0 0x1e 0x2 0x170>
+- `pinctrl/pdm1/pdm1m0-clk`
+  - rockchip,pins: <0x4 0x1d 0x2 0x184> → <0x4 0x1d 0x2 0x170>
+- `pinctrl/pdm1/pdm1m0-clk1`
+  - rockchip,pins: <0x4 0x1c 0x2 0x184> → <0x4 0x1c 0x2 0x170>
+- `pinctrl/pdm1/pdm1m0-sdi0`
+  - rockchip,pins: <0x4 0x1b 0x2 0x184> → <0x4 0x1b 0x2 0x170>
+- `pinctrl/pdm1/pdm1m0-sdi1`
+  - rockchip,pins: <0x4 0x1a 0x2 0x184> → <0x4 0x1a 0x2 0x170>
+- `pinctrl/pdm1/pdm1m0-sdi2`
+  - rockchip,pins: <0x4 0x19 0x2 0x184> → <0x4 0x19 0x2 0x170>
+- `pinctrl/pdm1/pdm1m0-sdi3`
+  - rockchip,pins: <0x4 0x18 0x2 0x184> → <0x4 0x18 0x2 0x170>
+- `pinctrl/pdm1/pdm1m1-clk`
+  - rockchip,pins: <0x1 0xc 0x2 0x184> → <0x1 0xc 0x2 0x170>
+- `pinctrl/pdm1/pdm1m1-clk1`
+  - rockchip,pins: <0x1 0xb 0x2 0x184> → <0x1 0xb 0x2 0x170>
+- `pinctrl/pdm1/pdm1m1-sdi0`
+  - rockchip,pins: <0x1 0x7 0x2 0x184> → <0x1 0x7 0x2 0x170>
+- `pinctrl/pdm1/pdm1m1-sdi1`
+  - rockchip,pins: <0x1 0x8 0x2 0x184> → <0x1 0x8 0x2 0x170>
+- `pinctrl/pdm1/pdm1m1-sdi2`
+  - rockchip,pins: <0x1 0x9 0x2 0x184> → <0x1 0x9 0x2 0x170>
+- `pinctrl/pdm1/pdm1m1-sdi3`
+  - rockchip,pins: <0x1 0xa 0x2 0x184> → <0x1 0xa 0x2 0x170>
+- `pinctrl/pmic/pmic-pins`
+  - rockchip,pins: 000000000000000700000000000001890000000000000002... → 000000000000000700000000000001750000000000000002...
+- `pinctrl/pmu/pmu-pins`
+  - rockchip,pins: <0x0 0x5 0x3 0x184> → <0x0 0x5 0x3 0x170>
+- `pinctrl/pwm0/pwm0m0-pins`
+  - rockchip,pins: <0x0 0xf 0x3 0x184> → <0x0 0xf 0x3 0x170>
+- `pinctrl/pwm0/pwm0m1-pins`
+  - rockchip,pins: <0x1 0x1a 0xb 0x184> → <0x1 0x1a 0xb 0x170>
+- `pinctrl/pwm0/pwm0m2-pins`
+  - rockchip,pins: <0x1 0x2 0xb 0x184> → <0x1 0x2 0xb 0x170>
+- `pinctrl/pwm1/pwm1m0-pins`
+  - rockchip,pins: <0x0 0x10 0x3 0x184> → <0x0 0x10 0x3 0x170>
+- `pinctrl/pwm1/pwm1m1-pins`
+  - rockchip,pins: <0x1 0x1b 0xb 0x184> → <0x1 0x1b 0xb 0x170>
+- `pinctrl/pwm1/pwm1m2-pins`
+  - rockchip,pins: <0x1 0x3 0xb 0x184> → <0x1 0x3 0xb 0x170>
+- `pinctrl/pwm10/pwm10m0-pins`
+  - rockchip,pins: <0x3 0x0 0xb 0x184> → <0x3 0x0 0xb 0x170>
+- `pinctrl/pwm10/pwm10m1-pins`
+  - rockchip,pins: <0x4 0x1b 0xb 0x184> → <0x4 0x1b 0xb 0x170>
+- `pinctrl/pwm10/pwm10m2-pins`
+  - rockchip,pins: <0x3 0x1b 0xb 0x184> → <0x3 0x1b 0xb 0x170>
+- `pinctrl/pwm11/pwm11m0-pins`
+  - rockchip,pins: <0x3 0x1 0xb 0x184> → <0x3 0x1 0xb 0x170>
+- `pinctrl/pwm11/pwm11m1-pins`
+  - rockchip,pins: <0x4 0xc 0xb 0x184> → <0x4 0xc 0xb 0x170>
+- `pinctrl/pwm11/pwm11m2-pins`
+  - rockchip,pins: <0x1 0x14 0xb 0x184> → <0x1 0x14 0xb 0x170>
+- `pinctrl/pwm11/pwm11m3-pins`
+  - rockchip,pins: <0x3 0x1d 0xb 0x184> → <0x3 0x1d 0xb 0x170>
+- `pinctrl/pwm12/pwm12m0-pins`
+  - rockchip,pins: <0x3 0xd 0xb 0x184> → <0x3 0xd 0xb 0x170>
+- `pinctrl/pwm12/pwm12m1-pins`
+  - rockchip,pins: <0x4 0xd 0xb 0x184> → <0x4 0xd 0xb 0x170>
+- `pinctrl/pwm13/pwm13m0-pins`
+  - rockchip,pins: <0x3 0xe 0xb 0x184> → <0x3 0xe 0xb 0x170>
+- `pinctrl/pwm13/pwm13m1-pins`
+  - rockchip,pins: <0x4 0xe 0xb 0x184> → <0x4 0xe 0xb 0x170>
+- `pinctrl/pwm13/pwm13m2-pins`
+  - rockchip,pins: <0x1 0xf 0xb 0x184> → <0x1 0xf 0xb 0x170>
+- `pinctrl/pwm14/pwm14m0-pins`
+  - rockchip,pins: <0x3 0x12 0xb 0x184> → <0x3 0x12 0xb 0x170>
+- `pinctrl/pwm14/pwm14m1-pins`
+  - rockchip,pins: <0x4 0xa 0xb 0x184> → <0x4 0xa 0xb 0x170>
+- `pinctrl/pwm14/pwm14m2-pins`
+  - rockchip,pins: <0x1 0x1e 0xb 0x184> → <0x1 0x1e 0xb 0x170>
+- `pinctrl/pwm15/pwm15m0-pins`
+  - rockchip,pins: <0x3 0x13 0xb 0x184> → <0x3 0x13 0xb 0x170>
+- `pinctrl/pwm15/pwm15m1-pins`
+  - rockchip,pins: <0x4 0xb 0xb 0x184> → <0x4 0xb 0xb 0x170>
+- `pinctrl/pwm15/pwm15m2-pins`
+  - rockchip,pins: <0x1 0x16 0xb 0x184> → <0x1 0x16 0xb 0x170>
+- `pinctrl/pwm15/pwm15m3-pins`
+  - rockchip,pins: <0x1 0x1f 0xb 0x184> → <0x1 0x1f 0xb 0x170>
+- `pinctrl/pwm2/pwm2m0-pins`
+  - rockchip,pins: <0x0 0x14 0x3 0x184> → <0x0 0x14 0x3 0x170>
+- `pinctrl/pwm2/pwm2m1-pins`
+  - rockchip,pins: <0x3 0x9 0xb 0x184> → <0x3 0x9 0xb 0x170>
+- `pinctrl/pwm2/pwm2m2-pins`
+  - rockchip,pins: <0x4 0x12 0xb 0x184> → <0x4 0x12 0xb 0x170>
+- `pinctrl/pwm3/pwm3m0-pins`
+  - rockchip,pins: <0x0 0x1c 0x3 0x184> → <0x0 0x1c 0x3 0x170>
+- `pinctrl/pwm3/pwm3m1-pins`
+  - rockchip,pins: <0x3 0xa 0xb 0x184> → <0x3 0xa 0xb 0x170>
+- `pinctrl/pwm3/pwm3m2-pins`
+  - rockchip,pins: <0x1 0x12 0xb 0x184> → <0x1 0x12 0xb 0x170>
+- `pinctrl/pwm3/pwm3m3-pins`
+  - rockchip,pins: <0x1 0x7 0xb 0x184> → <0x1 0x7 0xb 0x170>
+- `pinctrl/pwm4/pwm4m0-pins`
+  - rockchip,pins: <0x0 0x15 0xb 0x184> → <0x0 0x15 0xb 0x170>
+- `pinctrl/pwm4/pwm4m1-pins`
+  - rockchip,pins: <0x4 0x13 0xb 0x184> → <0x4 0x13 0xb 0x170>
+- `pinctrl/pwm5/pwm5m0-pins`
+  - rockchip,pins: <0x0 0x9 0x3 0x184> → <0x0 0x9 0x3 0x170>
+- `pinctrl/pwm5/pwm5m1-pins`
+  - rockchip,pins: <0x0 0x16 0xb 0x184> → <0x0 0x16 0xb 0x170>
+- `pinctrl/pwm5/pwm5m2-pins`
+  - rockchip,pins: <0x4 0x14 0xb 0x184> → <0x4 0x14 0xb 0x170>
+- `pinctrl/pwm6/pwm6m0-pins`
+  - rockchip,pins: <0x0 0x17 0xb 0x184> → <0x0 0x17 0xb 0x170>
+- `pinctrl/pwm6/pwm6m1-pins`
+  - rockchip,pins: <0x4 0x11 0xb 0x184> → <0x4 0x11 0xb 0x170>
+- `pinctrl/pwm6/pwm6m2-pins`
+  - rockchip,pins: <0x4 0x15 0xb 0x184> → <0x4 0x15 0xb 0x170>
+- `pinctrl/pwm7/pwm7m0-pins`
+  - rockchip,pins: <0x0 0x18 0xb 0x184> → <0x0 0x18 0xb 0x170>
+- `pinctrl/pwm7/pwm7m1-pins`
+  - rockchip,pins: <0x4 0x1c 0xb 0x184> → <0x4 0x1c 0xb 0x170>
+- `pinctrl/pwm7/pwm7m2-pins`
+  - rockchip,pins: <0x1 0x13 0xb 0x184> → <0x1 0x13 0xb 0x170>
+- `pinctrl/pwm7/pwm7m3-pins`
+  - rockchip,pins: <0x4 0x16 0xb 0x184> → <0x4 0x16 0xb 0x170>
+- `pinctrl/pwm8/pwm8m0-pins`
+  - rockchip,pins: <0x3 0x7 0xb 0x184> → <0x3 0x7 0xb 0x170>
+- `pinctrl/pwm8/pwm8m1-pins`
+  - rockchip,pins: <0x4 0x18 0xb 0x184> → <0x4 0x18 0xb 0x170>
+- `pinctrl/pwm8/pwm8m2-pins`
+  - rockchip,pins: <0x3 0x18 0xb 0x184> → <0x3 0x18 0xb 0x170>
+- `pinctrl/pwm9/pwm9m0-pins`
+  - rockchip,pins: <0x3 0x8 0xb 0x184> → <0x3 0x8 0xb 0x170>
+- `pinctrl/pwm9/pwm9m1-pins`
+  - rockchip,pins: <0x4 0x19 0xb 0x184> → <0x4 0x19 0xb 0x170>
+- `pinctrl/pwm9/pwm9m2-pins`
+  - rockchip,pins: <0x3 0x19 0xb 0x184> → <0x3 0x19 0xb 0x170>
+- `pinctrl/refclk/refclk-pins`
+  - rockchip,pins: <0x0 0x0 0x1 0x184> → <0x0 0x0 0x1 0x170>
+- `pinctrl/sata/sata-pins`
+  - rockchip,pins: 00000000000000160000000d00000184000000000000001c... → 00000000000000160000000d00000170000000000000001c...
+- `pinctrl/sata0/sata0m0-pins`
+  - rockchip,pins: <0x4 0xe 0x6 0x184> → <0x4 0xe 0x6 0x170>
+- `pinctrl/sata0/sata0m1-pins`
+  - rockchip,pins: <0x1 0xb 0x6 0x184> → <0x1 0xb 0x6 0x170>
+- `pinctrl/sata1/sata1m0-pins`
+  - rockchip,pins: <0x4 0xd 0x6 0x184> → <0x4 0xd 0x6 0x170>
+- `pinctrl/sata1/sata1m1-pins`
+  - rockchip,pins: <0x1 0x1 0x6 0x184> → <0x1 0x1 0x6 0x170>
+- `pinctrl/sata2/sata2m0-pins`
+  - rockchip,pins: <0x4 0x9 0x6 0x184> → <0x4 0x9 0x6 0x170>
+- `pinctrl/sata2/sata2m1-pins`
+  - rockchip,pins: <0x1 0xf 0x6 0x184> → <0x1 0xf 0x6 0x170>
+- `pinctrl/sdio-pwrseq/wifi-enable-h`
+  - rockchip,pins: <0x4 0x12 0x0 0x189> → <0x4 0x12 0x0 0x175>
+- `pinctrl/sdio/sdiom0-pins`
+  - rockchip,pins: 000000020000000b0000000200000184000000020000000a... → 000000020000000b0000000200000170000000020000000a...
+- `pinctrl/sdio/sdiom1-pins`
+  - rockchip,pins: 000000030000000500000002000001840000000300000004... → 000000030000000500000002000001700000000300000004...
+- `pinctrl/sdmmc/sd-s0-pwr`
+  - rockchip,pins: <0x0 0x12 0x0 0x189> → <0x0 0x12 0x0 0x175>
+- `pinctrl/sdmmc/sdmmc-bus4`
+  - rockchip,pins: 000000040000001800000001000001850000000400000019... → 000000040000001800000001000001710000000400000019...
+- `pinctrl/sdmmc/sdmmc-clk`
+  - rockchip,pins: <0x4 0x1d 0x1 0x185> → <0x4 0x1d 0x1 0x171>
+- `pinctrl/sdmmc/sdmmc-cmd`
+  - rockchip,pins: <0x4 0x1c 0x1 0x185> → <0x4 0x1c 0x1 0x171>
+- `pinctrl/sdmmc/sdmmc-det`
+  - rockchip,pins: <0x0 0x4 0x1 0x189> → <0x0 0x4 0x1 0x175>
+- `pinctrl/sdmmc/sdmmc-pwren`
+  - rockchip,pins: <0x0 0x5 0x2 0x184> → <0x0 0x5 0x2 0x170>
+- `pinctrl/spdif0/spdif0m0-tx`
+  - rockchip,pins: <0x1 0xe 0x3 0x184> → <0x1 0xe 0x3 0x170>
+- `pinctrl/spdif0/spdif0m1-tx`
+  - rockchip,pins: <0x4 0xc 0x6 0x184> → <0x4 0xc 0x6 0x170>
+- `pinctrl/spdif1/spdif1m0-tx`
+  - rockchip,pins: <0x1 0xf 0x3 0x184> → <0x1 0xf 0x3 0x170>
+- `pinctrl/spdif1/spdif1m1-tx`
+  - rockchip,pins: <0x4 0x9 0x2 0x184> → <0x4 0x9 0x2 0x170>
+- `pinctrl/spdif1/spdif1m2-tx`
+  - rockchip,pins: <0x4 0x11 0x3 0x184> → <0x4 0x11 0x3 0x170>
+- `pinctrl/spi0/spi0m0-cs0`
+  - rockchip,pins: <0x0 0x19 0x8 0x18a> → <0x0 0x19 0x8 0x176>
+- `pinctrl/spi0/spi0m0-cs1`
+  - rockchip,pins: <0x0 0xf 0x8 0x18a> → <0x0 0xf 0x8 0x176>
+- `pinctrl/spi0/spi0m0-pins`
+  - rockchip,pins: 0000000000000016000000080000018a0000000000000017... → 000000000000001600000008000001760000000000000017...
+- `pinctrl/spi0/spi0m1-cs0`
+  - rockchip,pins: <0x4 0xa 0x8 0x18a> → <0x4 0xa 0x8 0x176>
+- `pinctrl/spi0/spi0m1-cs1`
+  - rockchip,pins: <0x4 0x9 0x8 0x18a> → <0x4 0x9 0x8 0x176>
+- `pinctrl/spi0/spi0m1-pins`
+  - rockchip,pins: 0000000400000002000000080000018a0000000400000000... → 000000040000000200000008000001760000000400000000...
+- `pinctrl/spi0/spi0m2-cs0`
+  - rockchip,pins: <0x1 0xc 0x8 0x18a> → <0x1 0xc 0x8 0x176>
+- `pinctrl/spi0/spi0m2-cs1`
+  - rockchip,pins: <0x1 0xd 0x8 0x18a> → <0x1 0xd 0x8 0x176>
+- `pinctrl/spi0/spi0m2-pins`
+  - rockchip,pins: 000000010000000b000000080000018a0000000100000009... → 000000010000000b00000008000001760000000100000009...
+- `pinctrl/spi0/spi0m3-cs0`
+  - rockchip,pins: <0x3 0x1c 0x8 0x18a> → <0x3 0x1c 0x8 0x176>
+- `pinctrl/spi0/spi0m3-cs1`
+  - rockchip,pins: <0x3 0x1d 0x8 0x18a> → <0x3 0x1d 0x8 0x176>
+- `pinctrl/spi0/spi0m3-pins`
+  - rockchip,pins: 000000030000001b000000080000018a0000000300000019... → 000000030000001b00000008000001760000000300000019...
+- `pinctrl/spi1/spi1m0-cs0`
+  - rockchip,pins: <0x2 0x13 0x8 0x18b> → <0x2 0x13 0x8 0x177>
+- `pinctrl/spi1/spi1m0-cs1`
+  - rockchip,pins: <0x2 0x14 0x8 0x18b> → <0x2 0x14 0x8 0x177>
+- `pinctrl/spi1/spi1m0-pins`
+  - rockchip,pins: 0000000200000010000000080000018b0000000200000011... → 000000020000001000000008000001770000000200000011...
+- `pinctrl/spi1/spi1m1-cs0`
+  - rockchip,pins: <0x3 0x12 0x8 0x18a> → <0x3 0x12 0x8 0x176>
+- `pinctrl/spi1/spi1m1-cs1`
+  - rockchip,pins: <0x3 0x13 0x8 0x18a> → <0x3 0x13 0x8 0x176>
+- `pinctrl/spi1/spi1m1-pins`
+  - rockchip,pins: 0000000300000011000000080000018a0000000300000010... → 000000030000001100000008000001760000000300000010...
+- `pinctrl/spi1/spi1m2-cs0`
+  - rockchip,pins: <0x1 0x1b 0x8 0x18a> → <0x1 0x1b 0x8 0x176>
+- `pinctrl/spi1/spi1m2-cs1`
+  - rockchip,pins: <0x1 0x1d 0x8 0x18a> → <0x1 0x1d 0x8 0x176>
+- `pinctrl/spi1/spi1m2-pins`
+  - rockchip,pins: 000000010000001a000000080000018a0000000100000018... → 000000010000001a00000008000001760000000100000018...
+- `pinctrl/spi2/spi2m0-cs0`
+  - rockchip,pins: <0x1 0x7 0x8 0x18a> → <0x1 0x7 0x8 0x176>
+- `pinctrl/spi2/spi2m0-cs1`
+  - rockchip,pins: <0x1 0x8 0x8 0x18a> → <0x1 0x8 0x8 0x176>
+- `pinctrl/spi2/spi2m0-pins`
+  - rockchip,pins: 0000000100000006000000080000018a0000000100000004... → 000000010000000600000008000001760000000100000004...
+- `pinctrl/spi2/spi2m1-cs0`
+  - rockchip,pins: <0x4 0x7 0x8 0x18a> → <0x4 0x7 0x8 0x176>
+- `pinctrl/spi2/spi2m1-cs1`
+  - rockchip,pins: <0x4 0x8 0x8 0x18a> → <0x4 0x8 0x8 0x176>
+- `pinctrl/spi2/spi2m1-pins`
+  - rockchip,pins: 0000000400000006000000080000018a0000000400000004... → 000000040000000600000008000001760000000400000004...
+- `pinctrl/spi2/spi2m2-cs0`
+  - rockchip,pins: <0x0 0x9 0x1 0x18b> → <0x0 0x9 0x1 0x177>
+- `pinctrl/spi2/spi2m2-cs1`
+  - rockchip,pins: <0x0 0x8 0x1 0x18b> → <0x0 0x8 0x1 0x177>
+- `pinctrl/spi2/spi2m2-pins`
+  - rockchip,pins: 0000000000000005000000010000018b000000000000000b... → 00000000000000050000000100000177000000000000000b...
+- `pinctrl/spi3/spi3m0-cs0`
+  - rockchip,pins: <0x4 0x12 0x8 0x18b> → <0x4 0x12 0x8 0x177>
+- `pinctrl/spi3/spi3m0-cs1`
+  - rockchip,pins: <0x4 0x13 0x8 0x18b> → <0x4 0x13 0x8 0x177>
+- `pinctrl/spi3/spi3m0-pins`
+  - rockchip,pins: 0000000400000016000000080000018b0000000400000014... → 000000040000001600000008000001770000000400000014...
+- `pinctrl/spi3/spi3m1-cs0`
+  - rockchip,pins: <0x4 0x10 0x8 0x18a> → <0x4 0x10 0x8 0x176>
+- `pinctrl/spi3/spi3m1-cs1`
+  - rockchip,pins: <0x4 0x11 0x8 0x18a> → <0x4 0x11 0x8 0x176>
+- `pinctrl/spi3/spi3m1-pins`
+  - rockchip,pins: 000000040000000f000000080000018a000000040000000d... → 000000040000000f0000000800000176000000040000000d...
+- `pinctrl/spi3/spi3m2-cs0`
+  - rockchip,pins: <0x0 0x1c 0x8 0x18a> → <0x0 0x1c 0x8 0x176>
+- `pinctrl/spi3/spi3m2-cs1`
+  - rockchip,pins: <0x0 0x1d 0x8 0x18a> → <0x0 0x1d 0x8 0x176>
+- `pinctrl/spi3/spi3m2-pins`
+  - rockchip,pins: 000000000000001b000000080000018a0000000000000018... → 000000000000001b00000008000001760000000000000018...
+- `pinctrl/spi3/spi3m3-cs0`
+  - rockchip,pins: <0x3 0x14 0x8 0x18a> → <0x3 0x14 0x8 0x176>
+- `pinctrl/spi3/spi3m3-cs1`
+  - rockchip,pins: <0x3 0x15 0x8 0x18a> → <0x3 0x15 0x8 0x176>
+- `pinctrl/spi3/spi3m3-pins`
+  - rockchip,pins: 0000000300000018000000080000018a0000000300000016... → 000000030000001800000008000001760000000300000016...
+- `pinctrl/spi4/spi4m0-cs0`
+  - rockchip,pins: <0x1 0x13 0x8 0x18a> → <0x1 0x13 0x8 0x176>
+- `pinctrl/spi4/spi4m0-cs1`
+  - rockchip,pins: <0x1 0x14 0x8 0x18a> → <0x1 0x14 0x8 0x176>
+- `pinctrl/spi4/spi4m0-pins`
+  - rockchip,pins: 0000000100000012000000080000018a0000000100000010... → 000000010000001200000008000001760000000100000010...
+- `pinctrl/spi4/spi4m1-cs0`
+  - rockchip,pins: <0x3 0x3 0x8 0x18a> → <0x3 0x3 0x8 0x176>
+- `pinctrl/spi4/spi4m1-cs1`
+  - rockchip,pins: <0x3 0x4 0x8 0x18a> → <0x3 0x4 0x8 0x176>
+- `pinctrl/spi4/spi4m1-pins`
+  - rockchip,pins: 0000000300000002000000080000018a0000000300000000... → 000000030000000200000008000001760000000300000000...
+- `pinctrl/spi4/spi4m2-cs0`
+  - rockchip,pins: <0x1 0x3 0x8 0x18a> → <0x1 0x3 0x8 0x176>
+- `pinctrl/spi4/spi4m2-pins`
+  - rockchip,pins: 0000000100000002000000080000018a0000000100000000... → 000000010000000200000008000001760000000100000000...
+- `pinctrl/touch/touch-gpio`
+  - rockchip,pins: 0000000000000016000000000000018d000000000000001b... → 0000000000000016000000000000017a000000000000001b...
+- `pinctrl/tsadc/tsadc-shut`
+  - rockchip,pins: <0x0 0x1 0x2 0x184> → <0x0 0x1 0x2 0x170>
+- `pinctrl/tsadc/tsadc-shut-org`
+  - rockchip,pins: <0x0 0x1 0x1 0x184> → <0x0 0x1 0x1 0x170>
+- `pinctrl/tsadc/tsadcm1-shut`
+  - rockchip,pins: <0x0 0x2 0x2 0x184> → <0x0 0x2 0x2 0x170>
+- `pinctrl/uart0/uart0-ctsn`
+  - rockchip,pins: <0x0 0x19 0x4 0x184> → <0x0 0x19 0x4 0x170>
+- `pinctrl/uart0/uart0-rtsn`
+  - rockchip,pins: <0x0 0x16 0x4 0x184> → <0x0 0x16 0x4 0x170>
+- `pinctrl/uart0/uart0m0-xfer`
+  - rockchip,pins: 000000000000001400000004000001890000000000000015... → 000000000000001400000004000001750000000000000015...
+- `pinctrl/uart0/uart0m1-xfer`
+  - rockchip,pins: 000000000000000800000004000001890000000000000009... → 000000000000000800000004000001750000000000000009...
+- `pinctrl/uart0/uart0m2-xfer`
+  - rockchip,pins: 00000004000000040000000a000001890000000400000003... → 00000004000000040000000a000001750000000400000003...
+- `pinctrl/uart1/uart1m0-ctsn`
+  - rockchip,pins: <0x2 0x11 0xa 0x184> → <0x2 0x11 0xa 0x170>
+- `pinctrl/uart1/uart1m0-rtsn`
+  - rockchip,pins: <0x2 0x10 0xa 0x184> → <0x2 0x10 0xa 0x170>
+- `pinctrl/uart1/uart1m0-xfer`
+  - rockchip,pins: 000000020000000e0000000a00000189000000020000000f... → 000000020000000e0000000a00000175000000020000000f...
+- `pinctrl/uart1/uart1m1-ctsn`
+  - rockchip,pins: <0x1 0x1f 0xa 0x184> → <0x1 0x1f 0xa 0x170>
+- `pinctrl/uart1/uart1m1-rtsn`
+  - rockchip,pins: <0x1 0x1e 0xa 0x184> → <0x1 0x1e 0xa 0x170>
+- `pinctrl/uart1/uart1m1-xfer`
+  - rockchip,pins: 000000010000000f0000000a00000189000000010000000e... → 000000010000000f0000000a00000175000000010000000e...
+- `pinctrl/uart1/uart1m2-ctsn`
+  - rockchip,pins: <0x0 0x18 0xa 0x184> → <0x0 0x18 0xa 0x170>
+- `pinctrl/uart1/uart1m2-rtsn`
+  - rockchip,pins: <0x0 0x17 0xa 0x184> → <0x0 0x17 0xa 0x170>
+- `pinctrl/uart1/uart1m2-xfer`
+  - rockchip,pins: 000000000000001a0000000a000001890000000000000019... → 000000000000001a0000000a000001750000000000000019...
+- `pinctrl/uart2/uart2-ctsn`
+  - rockchip,pins: <0x3 0xc 0xa 0x184> → <0x3 0xc 0xa 0x170>
+- `pinctrl/uart2/uart2-rtsn`
+  - rockchip,pins: <0x3 0xb 0xa 0x184> → <0x3 0xb 0xa 0x170>
+- `pinctrl/uart2/uart2m0-xfer`
+  - rockchip,pins: 000000000000000e0000000a00000189000000000000000d... → 000000000000000e0000000a00000175000000000000000d...
+- `pinctrl/uart2/uart2m1-xfer`
+  - rockchip,pins: 00000004000000190000000a000001890000000400000018... → 00000004000000190000000a000001750000000400000018...
+- `pinctrl/uart2/uart2m2-xfer`
+  - rockchip,pins: 000000030000000a0000000a000001890000000300000009... → 000000030000000a0000000a000001750000000300000009...
+- `pinctrl/uart3/uart3-ctsn`
+  - rockchip,pins: <0x1 0x13 0xa 0x184> → <0x1 0x13 0xa 0x170>
+- `pinctrl/uart3/uart3-rtsn`
+  - rockchip,pins: <0x1 0x12 0xa 0x184> → <0x1 0x12 0xa 0x170>
+- `pinctrl/uart3/uart3m0-xfer`
+  - rockchip,pins: 00000001000000100000000a000001890000000100000011... → 00000001000000100000000a000001750000000100000011...
+- `pinctrl/uart3/uart3m1-xfer`
+  - rockchip,pins: 000000030000000e0000000a00000189000000030000000d... → 000000030000000e0000000a00000175000000030000000d...
+- `pinctrl/uart3/uart3m2-xfer`
+  - rockchip,pins: 00000004000000060000000a000001890000000400000005... → 00000004000000060000000a000001750000000400000005...
+- `pinctrl/uart4/uart4-ctsn`
+  - rockchip,pins: <0x1 0x17 0xa 0x184> → <0x1 0x17 0xa 0x170>
+- `pinctrl/uart4/uart4-rtsn`
+  - rockchip,pins: <0x1 0x15 0xa 0x184> → <0x1 0x15 0xa 0x170>
+- `pinctrl/uart4/uart4m0-xfer`
+  - rockchip,pins: 000000010000001b0000000a00000189000000010000001a... → 000000010000001b0000000a00000175000000010000001a...
+- `pinctrl/uart4/uart4m1-xfer`
+  - rockchip,pins: 00000003000000180000000a000001890000000300000019... → 00000003000000180000000a000001750000000300000019...
+- `pinctrl/uart4/uart4m2-xfer`
+  - rockchip,pins: 000000010000000a0000000a00000189000000010000000b... → 000000010000000a0000000a00000175000000010000000b...
+- `pinctrl/uart5/uart5m0-ctsn`
+  - rockchip,pins: <0x4 0x1a 0xa 0x184> → <0x4 0x1a 0xa 0x170>
+- `pinctrl/uart5/uart5m0-rtsn`
+  - rockchip,pins: <0x4 0x1b 0xa 0x184> → <0x4 0x1b 0xa 0x170>
+- `pinctrl/uart5/uart5m0-xfer`
+  - rockchip,pins: 000000040000001c0000000a00000189000000040000001d... → 000000040000001c0000000a00000175000000040000001d...
+- `pinctrl/uart5/uart5m1-ctsn`
+  - rockchip,pins: <0x2 0x2 0xa 0x184> → <0x2 0x2 0xa 0x170>
+- `pinctrl/uart5/uart5m1-rtsn`
+  - rockchip,pins: <0x2 0x3 0xa 0x184> → <0x2 0x3 0xa 0x170>
+- `pinctrl/uart5/uart5m1-xfer`
+  - rockchip,pins: 00000003000000150000000a000001890000000300000014... → 00000003000000150000000a000001750000000300000014...
+- `pinctrl/uart5/uart5m2-xfer`
+  - rockchip,pins: 000000020000001c0000000a00000189000000020000001d... → 000000020000001c0000000a00000175000000020000001d...
+- `pinctrl/uart6/uart6m0-ctsn`
+  - rockchip,pins: <0x2 0x9 0xa 0x184> → <0x2 0x9 0xa 0x170>
+- `pinctrl/uart6/uart6m0-rtsn`
+  - rockchip,pins: <0x2 0x8 0xa 0x184> → <0x2 0x8 0xa 0x170>
+- `pinctrl/uart6/uart6m0-xfer`
+  - rockchip,pins: 00000002000000060000000a000001890000000200000007... → 00000002000000060000000a000001750000000200000007...
+- `pinctrl/uart6/uart6m1-ctsn`
+  - rockchip,pins: <0x1 0x3 0xa 0x184> → <0x1 0x3 0xa 0x170>
+- `pinctrl/uart6/uart6m1-rtsn`
+  - rockchip,pins: <0x1 0x2 0xa 0x184> → <0x1 0x2 0xa 0x170>
+- `pinctrl/uart6/uart6m1-xfer`
+  - rockchip,pins: 00000001000000000000000a000001890000000100000001... → 00000001000000000000000a000001750000000100000001...
+- `pinctrl/uart6/uart6m2-xfer`
+  - rockchip,pins: 00000001000000190000000a000001890000000100000018... → 00000001000000190000000a000001750000000100000018...
+- `pinctrl/uart7/uart7m0-ctsn`
+  - rockchip,pins: <0x4 0x16 0xa 0x184> → <0x4 0x16 0xa 0x170>
+- `pinctrl/uart7/uart7m0-rtsn`
+  - rockchip,pins: <0x4 0x12 0xa 0x184> → <0x4 0x12 0xa 0x170>
+- `pinctrl/uart7/uart7m0-xfer`
+  - rockchip,pins: 000000020000000c0000000a00000189000000020000000d... → 000000020000000c0000000a00000175000000020000000d...
+- `pinctrl/uart7/uart7m1-ctsn`
+  - rockchip,pins: <0x3 0x13 0xa 0x184> → <0x3 0x13 0xa 0x170>
+- `pinctrl/uart7/uart7m1-rtsn`
+  - rockchip,pins: <0x3 0x12 0xa 0x184> → <0x3 0x12 0xa 0x170>
+- `pinctrl/uart7/uart7m1-xfer`
+  - rockchip,pins: 00000003000000110000000a000001890000000300000010... → 00000003000000110000000a000001750000000300000010...
+- `pinctrl/uart7/uart7m2-xfer`
+  - rockchip,pins: 000000010000000c0000000a00000189000000010000000d... → 000000010000000c0000000a00000175000000010000000d...
+- `pinctrl/uart8/uart8-xfer`
+  - rockchip,pins: <0x4 0x9 0xa 0x189> → <0x4 0x9 0xa 0x175>
+- `pinctrl/uart8/uart8m0-ctsn`
+  - rockchip,pins: <0x4 0xb 0xa 0x184> → <0x4 0xb 0xa 0x170>
+- `pinctrl/uart8/uart8m0-rtsn`
+  - rockchip,pins: <0x4 0xa 0xa 0x184> → <0x4 0xa 0xa 0x170>
+- `pinctrl/uart8/uart8m0-xfer`
+  - rockchip,pins: 00000004000000090000000a000001890000000400000008... → 00000004000000090000000a000001750000000400000008...
+- `pinctrl/uart8/uart8m1-ctsn`
+  - rockchip,pins: <0x3 0x5 0xa 0x184> → <0x3 0x5 0xa 0x170>
+- `pinctrl/uart8/uart8m1-rtsn`
+  - rockchip,pins: <0x3 0x4 0xa 0x184> → <0x3 0x4 0xa 0x170>
+- `pinctrl/uart8/uart8m1-xfer`
+  - rockchip,pins: 00000003000000030000000a000001890000000300000002... → 00000003000000030000000a000001750000000300000002...
+- `pinctrl/uart9/uart9m0-ctsn`
+  - rockchip,pins: <0x4 0x15 0xa 0x184> → <0x4 0x15 0xa 0x170>
+- `pinctrl/uart9/uart9m0-rtsn`
+  - rockchip,pins: <0x4 0x14 0xa 0x184> → <0x4 0x14 0xa 0x170>
+- `pinctrl/uart9/uart9m0-xfer`
+  - rockchip,pins: 00000002000000140000000a000001890000000200000012... → 00000002000000140000000a000001750000000200000012...
+- `pinctrl/uart9/uart9m1-ctsn`
+  - rockchip,pins: <0x4 0x1 0xa 0x184> → <0x4 0x1 0xa 0x170>
+- `pinctrl/uart9/uart9m1-rtsn`
+  - rockchip,pins: <0x4 0x0 0xa 0x184> → <0x4 0x0 0xa 0x170>
+- `pinctrl/uart9/uart9m1-xfer`
+  - rockchip,pins: 000000040000000d0000000a00000189000000040000000c... → 000000040000000d0000000a00000175000000040000000c...
+- `pinctrl/uart9/uart9m2-ctsn`
+  - rockchip,pins: <0x3 0x1b 0xa 0x184> → <0x3 0x1b 0xa 0x170>
+- `pinctrl/uart9/uart9m2-rtsn`
+  - rockchip,pins: <0x3 0x1a 0xa 0x184> → <0x3 0x1a 0xa 0x170>
+- `pinctrl/uart9/uart9m2-xfer`
+  - rockchip,pins: 000000030000001c0000000a00000189000000030000001d... → 000000030000001c0000000a00000175000000030000001d...
+- `pinctrl/usb/vcc5v0-host-en`
+  - rockchip,pins: <0x4 0x5 0x0 0x184> → <0x4 0x5 0x0 0x170>
+- `pinctrl/vga/vga-hpdin-l`
+  - rockchip,pins: <0x3 0x8 0x0 0x184> → <0x3 0x8 0x0 0x170>
+- `pinctrl/vop/vop-pins`
+  - rockchip,pins: <0x1 0x2 0x1 0x184> → <0x1 0x2 0x1 0x170>
+- `pinctrl/wireless-bluetooth/bt-irq-gpio`
+  - rockchip,pins: <0x0 0x0 0x0 0x184> → <0x0 0x0 0x0 0x170>
+- `pinctrl/wireless-bluetooth/bt-reset-gpio`
+  - rockchip,pins: <0x2 0x11 0x0 0x184> → <0x2 0x11 0x0 0x170>
+- `pinctrl/wireless-bluetooth/bt-wake-gpio`
+  - rockchip,pins: <0x4 0x16 0x0 0x184> → <0x4 0x16 0x0 0x170>
+- `pinctrl/wireless-bluetooth/uart9-gpios`
+  - rockchip,pins: <0x4 0x14 0x0 0x184> → <0x4 0x14 0x0 0x170>
+- `pinctrl/wireless-wlan/wifi-host-wake-irq`
+  - rockchip,pins: <0x0 0xa 0x0 0x18d> → <0x0 0xa 0x0 0x17a>
+- `power-management@fd8d8000/power-controller/power-domain@12`
+  - pm_qos: <0x78 0x79 0x7a 0x7b> → <0x6d 0x6e 0x6f 0x70>
+- `power-management@fd8d8000/power-controller/power-domain@13/power-domain@14`
+  - pm_qos: <0x7c> → <0x71>
+- `power-management@fd8d8000/power-controller/power-domain@13/power-domain@15`
+  - pm_qos: <0x7d> → <0x72>
+- `power-management@fd8d8000/power-controller/power-domain@13/power-domain@16`
+  - pm_qos: <0x7e 0x7f 0x80> → <0x73 0x74 0x75>
+- `power-management@fd8d8000/power-controller/power-domain@13/power-domain@16/power-domain@17`
+  - pm_qos: <0x81 0x82 0x83> → <0x76 0x77 0x78>
+- `power-management@fd8d8000/power-controller/power-domain@21`
+  - pm_qos: 000000840000008500000086000000870000008800000089... → 000000790000007a0000007b0000007c0000007d0000007e...
+- `power-management@fd8d8000/power-controller/power-domain@21/power-domain@14`
+  - pm_qos: <0x7c> → <0x71>
+- `power-management@fd8d8000/power-controller/power-domain@21/power-domain@15`
+  - pm_qos: <0x7d> → <0x72>
+- `power-management@fd8d8000/power-controller/power-domain@21/power-domain@22`
+  - pm_qos: <0x8d> → <0x82>
+- `power-management@fd8d8000/power-controller/power-domain@21/power-domain@23`
+  - pm_qos: <0x8c> → <0x81>
+- `power-management@fd8d8000/power-controller/power-domain@24`
+  - pm_qos: <0x8e 0x8f> → <0x83 0x84>
+- `power-management@fd8d8000/power-controller/power-domain@24/power-domain@25`
+  - pm_qos: <0x90> → <0x85>
+- `power-management@fd8d8000/power-controller/power-domain@26`
+  - pm_qos: <0x91 0x92> → <0x86 0x87>
+- `power-management@fd8d8000/power-controller/power-domain@27`
+  - pm_qos: <0x93 0x94 0x95 0x96> → <0x88 0x89 0x8a 0x8b>
+- `power-management@fd8d8000/power-controller/power-domain@27/power-domain@28`
+  - pm_qos: <0x97 0x98> → <0x8c 0x8d>
+- `power-management@fd8d8000/power-controller/power-domain@27/power-domain@29`
+  - pm_qos: <0x99 0x9a> → <0x8e 0x8f>
+- `power-management@fd8d8000/power-controller/power-domain@30`
+  - pm_qos: <0x9b> → <0x90>
+- `power-management@fd8d8000/power-controller/power-domain@31`
+  - pm_qos: <0x9c 0x9d 0x9e 0x9f> → <0x91 0x92 0x93 0x94>
+- `power-management@fd8d8000/power-controller/power-domain@37`
+  - pm_qos: <0xa0> → <0x95>
+- `power-management@fd8d8000/power-controller/power-domain@40`
+  - pm_qos: <0xa1> → <0x96>
+- `power-management@fd8d8000/power-controller/power-domain@8/power-domain@9`
+  - pm_qos: <0x73 0x74 0x75> → <0x68 0x69 0x6a>
+- `power-management@fd8d8000/power-controller/power-domain@8/power-domain@9/power-domain@10`
+  - pm_qos: <0x76> → <0x6b>
+- `power-management@fd8d8000/power-controller/power-domain@8/power-domain@9/power-domain@11`
+  - pm_qos: <0x77> → <0x6c>
+- `pwm-fan`
+  - pwms: <0x1d5 0x0 0xc350 0x0> → <0x1c2 0x0 0xc350 0x0>
+- `pwm@fd8b0000`
+  - pinctrl-0: <0x6f> → <0x64>
+- `pwm@fd8b0010`
+  - pinctrl-0: <0x70> → <0x65>
+- `pwm@fd8b0020`
+  - pinctrl-0: <0x71> → <0x66>
+- `pwm@fd8b0030`
+  - pinctrl-0: <0x72> → <0x67>
+- `pwm@febd0000`
+  - pinctrl-0: <0x164> → <0x150>
+- `pwm@febd0010`
+  - pinctrl-0: <0x165> → <0x151>
+- `pwm@febd0020`
+  - pinctrl-0: <0x166> → <0x152>
+- `pwm@febd0030`
+  - pinctrl-0: <0x167> → <0x153>
+- `pwm@febe0000`
+  - pinctrl-0: <0x168> → <0x154>
+- `pwm@febe0010`
+  - pinctrl-0: <0x169> → <0x155>
+- `pwm@febe0020`
+  - pinctrl-0: <0x16a> → <0x156>
+- `pwm@febe0030`
+  - pinctrl-0: <0x16b> → <0x157>
+- `pwm@febf0000`
+  - pinctrl-0: <0x16c> → <0x158>
+- `pwm@febf0010`
+  - pinctrl-0: <0x16d> → <0x159>
+- `pwm@febf0020`
+  - pinctrl-0: <0x16e> → <0x15a>
+- `pwm@febf0030`
+  - pinctrl-0: <0x16f> → <0x15b>
+- `rga@fdb60000`
+  - iommus: <0xa9> → <0x9e>
+  - power-domains: <0x56 0x16> → <0x4b 0x16>
+- `rga@fdb70000`
+  - iommus: <0xaa> → <0x9f>
+  - power-domains: <0x56 0x1e> → <0x4b 0x1e>
+- `rga@fdb80000`
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+- `rk-headset`
+  - headset_gpio: <0xe8 0x1d 0x1> → <0xd9 0x1d 0x1>
+  - io-channels: <0x1b9 0x3> → <0x1a5 0x3>
+  - pinctrl-0: <0x1d4> → <0x1c1>
+- `rkcif-dvp`
+  - iommus: <0x43> → <0x3e>
+  - rockchip,hw: <0x42> → <0x3d>
+- `rkcif-dvp-sditf`
+  - rockchip,cif: <0x44> → <0x3f>
+- `rkcif-mipi-lvds`
+  - iommus: <0x43> → <0x3e>
+  - rockchip,hw: <0x42> → <0x3d>
+- `rkcif-mipi-lvds-sditf`
+  - rockchip,cif: <0x45> → <0x40>
+- `rkcif-mipi-lvds-sditf-vir1`
+  - rockchip,cif: <0x45> → <0x40>
+- `rkcif-mipi-lvds-sditf-vir2`
+  - rockchip,cif: <0x45> → <0x40>
+- `rkcif-mipi-lvds-sditf-vir3`
+  - rockchip,cif: <0x45> → <0x40>
+- `rkcif-mipi-lvds1`
+  - iommus: <0x43> → <0x3e>
+  - rockchip,hw: <0x42> → <0x3d>
+- `rkcif-mipi-lvds1-sditf`
+  - rockchip,cif: <0x46> → <0x41>
+- `rkcif-mipi-lvds1-sditf-vir1`
+  - rockchip,cif: <0x46> → <0x41>
+- `rkcif-mipi-lvds1-sditf-vir2`
+  - rockchip,cif: <0x46> → <0x41>
+- `rkcif-mipi-lvds1-sditf-vir3`
+  - rockchip,cif: <0x46> → <0x41>
+- `rkcif-mipi-lvds2`
+  - iommus: <0x43> → <0x3e>
+  - rockchip,hw: <0x42> → <0x3d>
+  - status: okay → disabled
+- `rkcif-mipi-lvds2-sditf`
+  - rockchip,cif: <0x48> → <0x42>
+  - status: okay → disabled
+- `rkcif-mipi-lvds2-sditf-vir1`
+  - rockchip,cif: <0x48> → <0x42>
+- `rkcif-mipi-lvds2-sditf-vir2`
+  - rockchip,cif: <0x48> → <0x42>
+- `rkcif-mipi-lvds2-sditf-vir3`
+  - rockchip,cif: <0x48> → <0x42>
+- `rkcif-mipi-lvds3`
+  - iommus: <0x43> → <0x3e>
+  - rockchip,hw: <0x42> → <0x3d>
+  - status: okay → disabled
+- `rkcif-mipi-lvds3-sditf`
+  - rockchip,cif: <0x4b> → <0x43>
+  - status: okay → disabled
+- `rkcif-mipi-lvds3-sditf-vir1`
+  - rockchip,cif: <0x4b> → <0x43>
+- `rkcif-mipi-lvds3-sditf-vir2`
+  - rockchip,cif: <0x4b> → <0x43>
+- `rkcif-mipi-lvds3-sditf-vir3`
+  - rockchip,cif: <0x4b> → <0x43>
+- `rkcif-mipi-lvds4`
+  - iommus: <0x43> → <0x3e>
+  - rockchip,hw: <0x42> → <0x3d>
+- `rkcif-mipi-lvds4-sditf`
+  - rockchip,cif: <0x190> → <0x17c>
+- `rkcif-mipi-lvds4-sditf-vir1`
+  - rockchip,cif: <0x190> → <0x17c>
+- `rkcif-mipi-lvds4-sditf-vir2`
+  - rockchip,cif: <0x190> → <0x17c>
+- `rkcif-mipi-lvds4-sditf-vir3`
+  - rockchip,cif: <0x190> → <0x17c>
+- `rkcif-mipi-lvds5`
+  - iommus: <0x43> → <0x3e>
+  - rockchip,hw: <0x42> → <0x3d>
+- `rkcif-mipi-lvds5-sditf`
+  - rockchip,cif: <0x191> → <0x17d>
+- `rkcif-mipi-lvds5-sditf-vir1`
+  - rockchip,cif: <0x191> → <0x17d>
+- `rkcif-mipi-lvds5-sditf-vir2`
+  - rockchip,cif: <0x191> → <0x17d>
+- `rkcif-mipi-lvds5-sditf-vir3`
+  - rockchip,cif: <0x191> → <0x17d>
+- `rkcif@fdce0000`
+  - iommus: <0x43> → <0x3e>
+  - power-domains: <0x56 0x1b> → <0x4b 0x1b>
+  - rockchip,grf: <0xb8> → <0xad>
+  - status: okay → disabled
+- `rkisp-unite-mmu@fdcb7f00`
+  - power-domains: <0x56 0x1c> → <0x4b 0x1c>
+- `rkisp-unite@fdcb0000`
+  - iommus: <0xbf> → <0xb4>
+  - power-domains: <0x56 0x1c> → <0x4b 0x1c>
+- `rkisp0-vir0`
+  - rockchip,hw: <0x4d> → <0x44>
+- `rkisp0-vir1`
+  - rockchip,hw: <0x4d> → <0x44>
+- `rkisp0-vir2`
+  - rockchip,hw: <0x4d> → <0x44>
+  - status: okay → disabled
+- `rkisp0-vir3`
+  - rockchip,hw: <0x4d> → <0x44>
+- `rkisp1-vir0`
+  - rockchip,hw: <0x4f> → <0x45>
+  - status: okay → disabled
+- `rkisp1-vir1`
+  - rockchip,hw: <0x4f> → <0x45>
+- `rkisp1-vir2`
+  - rockchip,hw: <0x4f> → <0x45>
+- `rkisp1-vir3`
+  - rockchip,hw: <0x4f> → <0x45>
+- `rkisp@fdcb0000`
+  - iommus: <0xc0> → <0xb5>
+  - power-domains: <0x56 0x1b> → <0x4b 0x1b>
+  - status: okay → disabled
+- `rkisp@fdcc0000`
+  - iommus: <0xc1> → <0xb6>
+  - power-domains: <0x56 0x1c> → <0x4b 0x1c>
+  - status: okay → disabled
+- `rkispp0-vir0`
+  - rockchip,hw: <0x51> → <0x46>
+- `rkispp1-vir0`
+  - rockchip,hw: <0x52> → <0x47>
+- `rkispp@fdcd0000`
+  - iommus: <0xc2> → <0xb7>
+  - power-domains: <0x56 0x1d> → <0x4b 0x1d>
+- `rkispp@fdcd8000`
+  - iommus: <0xc3> → <0xb8>
+  - power-domains: <0x56 0x1d> → <0x4b 0x1d>
+- `rkvdec-ccu@fdc30000`
+  - power-domains: <0x56 0xe> → <0x4b 0xe>
+- `rkvdec-core@fdc38000`
+  - iommus: <0xb9> → <0xae>
+  - power-domains: <0x56 0xe> → <0x4b 0xe>
+  - rockchip,ccu: <0xba> → <0xaf>
+  - rockchip,sram: <0xbb> → <0xb0>
+  - rockchip,srv: <0xa8> → <0x9d>
+- `rkvdec-core@fdc48000`
+  - iommus: <0xbc> → <0xb1>
+  - power-domains: <0x56 0xf> → <0x4b 0xf>
+  - rockchip,ccu: <0xba> → <0xaf>
+  - rockchip,sram: <0xbd> → <0xb2>
+  - rockchip,srv: <0xa8> → <0x9d>
+- `rkvenc-core@fdbd0000`
+  - iommus: <0xb2> → <0xa7>
+  - mem-supply: <0xb5> → <0xaa>
+  - operating-points-v2: <0xb4> → <0xa9>
+  - power-domains: <0x56 0x10> → <0x4b 0x10>
+  - rockchip,ccu: <0xb3> → <0xa8>
+  - rockchip,srv: <0xa8> → <0x9d>
+  - venc-supply: <0xb5> → <0xaa>
+- `rkvenc-core@fdbe0000`
+  - iommus: <0xb6> → <0xab>
+  - mem-supply: <0xb5> → <0xaa>
+  - operating-points-v2: <0xb4> → <0xa9>
+  - power-domains: <0x56 0x11> → <0x4b 0x11>
+  - rockchip,ccu: <0xb3> → <0xa8>
+  - rockchip,srv: <0xa8> → <0x9d>
+  - venc-supply: <0xb5> → <0xaa>
+- `rng@fe378000`
+  - resets: <0x114 0x30> → <0x105 0x30>
+- `saradc@fec10000`
+  - vref-supply: <0x172> → <0x15e>
+- `sata@fe210000`
+  - phys: <0x107 0x1> → <0xf8 0x1>
+- `sata@fe220000`
+  - phys: <0x1ad 0x1> → <0x199 0x1>
+- `sata@fe230000`
+  - phys: <0x64 0x1> → <0x59 0x1>
+- `sdio-pwrseq`
+  - clocks: <0x1db> → <0x1c8>
+  - pinctrl-0: <0x1dc> → <0x1c9>
+  - reset-gpios: <0xfc 0x12 0x1> → <0xed 0x12 0x1>
+- `serial@fd890000`
+  - dmas: <0x6d 0x6 0x6d 0x7> → <0x62 0x6 0x62 0x7>
+  - pinctrl-0: <0x6e> → <0x63>
+- `serial@feb40000`
+  - dmas: <0x6d 0x8 0x6d 0x9> → <0x62 0x8 0x62 0x9>
+  - pinctrl-0: <0x15a> → <0x146>
+- `serial@feb50000`
+  - dmas: <0x6d 0xa 0x6d 0xb> → <0x62 0xa 0x62 0xb>
+  - pinctrl-0: <0x15b> → <0x147>
+- `serial@feb60000`
+  - dmas: <0x6d 0xc 0x6d 0xd> → <0x62 0xc 0x62 0xd>
+  - pinctrl-0: <0x15c> → <0x148>
+- `serial@feb70000`
+  - dmas: <0xe3 0x9 0xe3 0xa> → <0xd4 0x9 0xd4 0xa>
+  - pinctrl-0: <0x15d> → <0x149>
+- `serial@feb80000`
+  - dmas: <0xe3 0xb 0xe3 0xc> → <0xd4 0xb 0xd4 0xc>
+  - pinctrl-0: <0x15e> → <0x14a>
+- `serial@feb90000`
+  - dmas: <0xe3 0xd 0xe3 0xe> → <0xd4 0xd 0xd4 0xe>
+  - pinctrl-0: <0x15f> → <0x14b>
+- `serial@feba0000`
+  - dmas: <0xe4 0x7 0xe4 0x8> → <0xd5 0x7 0xd5 0x8>
+  - pinctrl-0: <0x160> → <0x14c>
+- `serial@febb0000`
+  - dmas: <0xe4 0x9 0xe4 0xa> → <0xd5 0x9 0xd5 0xa>
+  - pinctrl-0: <0x161> → <0x14d>
+- `serial@febc0000`
+  - dmas: <0xe4 0xb 0xe4 0xc> → <0xd5 0xb 0xd5 0xc>
+  - pinctrl-0: <0x162 0x163> → <0x14e 0x14f>
+- `spdif-rx@fde08000`
+  - dmas: <0x6d 0x15> → <0x62 0x15>
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+- `spdif-rx@fde10000`
+  - dmas: <0x6d 0x16> → <0x62 0x16>
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+- `spdif-rx@fde18000`
+  - dmas: <0x6d 0x17> → <0x62 0x17>
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+- `spdif-tx0-sound/simple-audio-card,codec`
+  - sound-dai: <0x1c6> → <0x1b2>
+- `spdif-tx0-sound/simple-audio-card,cpu`
+  - sound-dai: <0x1c5> → <0x1b1>
+- `spdif-tx1-sound/simple-audio-card,codec`
+  - sound-dai: <0x1c8> → <0x1b4>
+- `spdif-tx1-sound/simple-audio-card,cpu`
+  - sound-dai: <0x1c7> → <0x1b3>
+- `spdif-tx@fddb0000`
+  - dmas: <0xe3 0x6> → <0xd4 0x6>
+  - power-domains: <0x56 0x19> → <0x4b 0x19>
+- `spdif-tx@fddb8000`
+  - dmas: <0xe3 0x16> → <0xd4 0x16>
+  - power-domains: <0x56 0x19> → <0x4b 0x19>
+- `spdif-tx@fdde0000`
+  - dmas: <0xe3 0x7> → <0xd4 0x7>
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+- `spdif-tx@fdde8000`
+  - dmas: <0xe3 0x8> → <0xd4 0x8>
+  - power-domains: <0x56 0x1a> → <0x4b 0x1a>
+- `spdif-tx@fe4e0000`
+  - dmas: <0x6d 0x5> → <0x62 0x5>
+  - pinctrl-0: <0x137> → <0x128>
+  - power-domains: <0x56 0x26> → <0x4b 0x26>
+- `spdif-tx@fe4f0000`
+  - dmas: <0xe3 0x5> → <0xd4 0x5>
+  - pinctrl-0: <0x138> → <0x129>
+  - power-domains: <0x56 0x26> → <0x4b 0x26>
+- `spi@feb00000`
+  - dmas: <0x6d 0xe 0x6d 0xf> → <0x62 0xe 0x62 0xf>
+  - pinctrl-0: <0x148 0x149 0x14a> → <0x134 0x135 0x136>
+- `spi@feb10000`
+  - dmas: <0x6d 0x10 0x6d 0x11> → <0x62 0x10 0x62 0x11>
+  - pinctrl-0: <0x14b 0x14c 0x14d> → <0x137 0x138 0x139>
+- `spi@feb20000`
+  - dmas: <0xe3 0xf 0xe3 0x10> → <0xd4 0xf 0xd4 0x10>
+  - pinctrl-0: <0x14e 0x14f> → <0x13a 0x13b>
+- `spi@feb20000/rk806single@0`
+  - interrupt-parent: <0x140> → <0x131>
+  - pinctrl-0: <0x150 0x151 0x152 0x153> → <0x13c 0x13d 0x13e 0x13f>
+  - pinctrl-1: <0x154> → <0x140>
+  - vcc1-supply: <0x6c> → <0x61>
+  - vcc10-supply: <0x6c> → <0x61>
+  - vcc11-supply: <0x155> → <0x141>
+  - vcc12-supply: <0x6c> → <0x61>
+  - vcc13-supply: <0x156> → <0x142>
+  - vcc14-supply: <0x156> → <0x142>
+  - vcc2-supply: <0x6c> → <0x61>
+  - vcc3-supply: <0x6c> → <0x61>
+  - vcc4-supply: <0x6c> → <0x61>
+  - vcc5-supply: <0x6c> → <0x61>
+  - vcc6-supply: <0x6c> → <0x61>
+  - vcc7-supply: <0x6c> → <0x61>
+  - vcc8-supply: <0x6c> → <0x61>
+  - vcc9-supply: <0x6c> → <0x61>
+  - vcca-supply: <0x6c> → <0x61>
+- `spi@feb30000`
+  - dmas: <0xe3 0x11 0xe3 0x12> → <0xd4 0x11 0xd4 0x12>
+  - pinctrl-0: <0x157 0x158 0x159> → <0x143 0x144 0x145>
+- `spi@fecb0000`
+  - dmas: <0xe4 0xd 0xe4 0xe> → <0xd5 0xd 0xd5 0xe>
+  - pinctrl-0: <0x177 0x178 0x179> → <0x163 0x164 0x165>
+- `syscon@fd58c000/rgb`
+  - pinctrl-0: <0x65> → <0x5a>
+- `syscon@fd58c000/rgb/ports/port@0/endpoint@2`
+  - remote-endpoint: <0x39> → <0x34>
+- `syscon@fd5a6000`
+  - clocks: <0x66> → <0x5b>
+- `syscon@fd5a8000`
+  - clocks: <0x67> → <0x5c>
+- `syscon@fd5d0000/usb2-phy@0`
+  - rockchip,usbctrl-grf: <0x68> → <0x5d>
+- `syscon@fd5d4000/usb2-phy@4000`
+  - rockchip,usbctrl-grf: <0x68> → <0x5d>
+- `syscon@fd5d4000/usb2-phy@4000/otg-port`
+  - phy-supply: <0x69> → <0x5e>
+- `syscon@fd5d8000/usb2-phy@8000/host-port`
+  - phy-supply: <0x69> → <0x5e>
+- `syscon@fd5dc000/usb2-phy@c000/host-port`
+  - phy-supply: <0x69> → <0x5e>
+- `thermal-zones/bigcore0-thermal`
+  - thermal-sensors: <0x53 0x1> → <0x48 0x1>
+- `thermal-zones/bigcore1-thermal`
+  - thermal-sensors: <0x53 0x2> → <0x48 0x2>
+- `thermal-zones/center-thermal`
+  - thermal-sensors: <0x53 0x4> → <0x48 0x4>
+- `thermal-zones/gpu-thermal`
+  - thermal-sensors: <0x53 0x5> → <0x48 0x5>
+- `thermal-zones/littlecore-thermal`
+  - thermal-sensors: <0x53 0x3> → <0x48 0x3>
+- `thermal-zones/npu-thermal`
+  - thermal-sensors: <0x53 0x6> → <0x48 0x6>
+- `thermal-zones/soc-thermal`
+  - thermal-sensors: <0x53 0x0> → <0x48 0x0>
+- `thermal-zones/soc-thermal/cooling-maps/map0`
+  - trip: <0x54> → <0x49>
+- `thermal-zones/soc-thermal/cooling-maps/map1`
+  - trip: <0x54> → <0x49>
+- `thermal-zones/soc-thermal/cooling-maps/map2`
+  - trip: <0x54> → <0x49>
+- `thermal-zones/soc-thermal/cooling-maps/map3`
+  - cooling-device: <0x55 0xffffffff 0xffffffff> → <0x4a 0xffffffff 0xffffffff>
+  - trip: <0x54> → <0x49>
+- `tsadc@fec00000`
+  - pinctrl-0: <0x170> → <0x15c>
+  - pinctrl-1: <0x171> → <0x15d>
+- `uio@fe1b0000`
+  - rockchip,ethernet: <0x1ae> → <0x19a>
+- `uio@fe1c0000`
+  - rockchip,ethernet: <0x108> → <0xf9>
+- `usb@fc800000`
+  - clocks: 000000020000019d000000020000019e0000005e → 000000020000019d000000020000019e00000053
+  - companion: <0x5f> → <0x54>
+  - phys: <0x60> → <0x55>
+  - power-domains: <0x56 0x1f> → <0x4b 0x1f>
+- `usb@fc840000`
+  - clocks: 000000020000019d000000020000019e0000005e → 000000020000019d000000020000019e00000053
+  - phys: <0x60> → <0x55>
+  - power-domains: <0x56 0x1f> → <0x4b 0x1f>
+- `usb@fc880000`
+  - clocks: 000000020000019f00000002000001a000000061 → 000000020000019f00000002000001a000000056
+  - companion: <0x62> → <0x57>
+  - phys: <0x63> → <0x58>
+  - power-domains: <0x56 0x1f> → <0x4b 0x1f>
+- `usb@fc8c0000`
+  - clocks: 000000020000019f00000002000001a000000061 → 000000020000019f00000002000001a000000056
+  - phys: <0x63> → <0x58>
+  - power-domains: <0x56 0x1f> → <0x4b 0x1f>
+- `usbdrd3_0/usb@fc000000`
+  - extcon: <0x5d> → <0x52>
+  - phys: <0x5b 0x5c> → <0x50 0x51>
+  - power-domains: <0x56 0x1f> → <0x4b 0x1f>
+- `usbdrd3_1/usb@fc400000`
+  - maximum-speed: - → high-speed
+  - phys: <0x192 0x193> → <0x17e 0x17f>
+  - power-domains: <0x56 0x1f> → <0x4b 0x1f>
+- `usbhost3_0/usb@fcd00000`
+  - phys: <0x64 0x4> → <0x59 0x4>
+- `vcc-1v1-nldo-s3`
+  - vin-supply: <0x6c> → <0x61>
+- `vcc-3v3-sd-s0-regulator`
+  - gpio: <0x140 0x12 0x0> → <0x131 0x12 0x0>
+  - pinctrl-0: <0x1df> → <0x1cc>
+- `vcc3v3-lcd0-n`
+  - vin-supply: <0x172> → <0x15e>
+- `vcc3v3-pcie30`
+  - gpios: <0xe9 0x4 0x0> → <0xda 0x4 0x0>
+  - vin-supply: <0x1c9> → <0x1b5>
+- `vcc5v0-host`
+  - gpio: <0xfc 0x5 0x0> → <0xed 0x5 0x0>
+  - pinctrl-0: <0x1de> → <0x1cb>
+  - vin-supply: <0x1dd> → <0x1ca>
+- `vcc5v0-sys`
+  - vin-supply: <0x1c9> → <0x1b5>
+- `vcc5v0-usb`
+  - vin-supply: <0x1ca> → <0x1b6>
+- `vcc5v0-usbdcin`
+  - vin-supply: <0x1c9> → <0x1b5>
+- `vdpu@fdb50400`
+  - iommus: <0xa7> → <0x9c>
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+  - rockchip,srv: <0xa8> → <0x9d>
+- `venc-opp-table`
+  - nvmem-cells: <0xb7> → <0xac>
+  - rockchip,grf: <0xb8> → <0xad>
+- `vendor-storage`
+  - memory-region: <0x1e7> → <0x1d4>
+- `vepu@fdb50000`
+  - iommus: <0xa7> → <0x9c>
+  - power-domains: <0x56 0x15> → <0x4b 0x15>
+  - rockchip,srv: <0xa8> → <0x9d>
+- `vop@fdd90000`
+  - iommus: <0xc8> → <0xb9>
+  - power-domains: <0x56 0x18> → <0x4b 0x18>
+  - rockchip,grf: <0xb8> → <0xad>
+  - rockchip,pmu: <0xcb> → <0xbc>
+  - rockchip,vo1-grf: <0xca> → <0xbb>
+  - rockchip,vop-grf: <0xc9> → <0xba>
+- `vop@fdd90000/ports/port@0/endpoint@0`
+  - remote-endpoint: <0xcc> → <0xbd>
+- `vop@fdd90000/ports/port@0/endpoint@1`
+  - remote-endpoint: <0xcd> → <0xbe>
+- `vop@fdd90000/ports/port@0/endpoint@2`
+  - remote-endpoint: <0xce> → <0xbf>
+- `vop@fdd90000/ports/port@0/endpoint@3`
+  - remote-endpoint: <0xcf> → <0xc0>
+- `vop@fdd90000/ports/port@0/endpoint@4`
+  - remote-endpoint: <0xd0> → <0xc1>
+- `vop@fdd90000/ports/port@0/endpoint@5`
+  - remote-endpoint: <0xd1> → <0xc2>
+- `vop@fdd90000/ports/port@1/endpoint@0`
+  - remote-endpoint: <0xd2> → <0xc3>
+- `vop@fdd90000/ports/port@1/endpoint@1`
+  - remote-endpoint: <0xd3> → <0xc4>
+- `vop@fdd90000/ports/port@1/endpoint@2`
+  - remote-endpoint: <0xd4> → <0xc5>
+- `vop@fdd90000/ports/port@1/endpoint@3`
+  - remote-endpoint: <0xd5> → <0xc6>
+- `vop@fdd90000/ports/port@1/endpoint@4`
+  - remote-endpoint: <0xd6> → <0xc7>
+- `vop@fdd90000/ports/port@1/endpoint@5`
+  - remote-endpoint: <0xd7> → <0xc8>
+- `vop@fdd90000/ports/port@2/endpoint@0`
+  - remote-endpoint: <0xd8> → <0xc9>
+- `vop@fdd90000/ports/port@2/endpoint@1`
+  - remote-endpoint: <0xd9> → <0xca>
+- `vop@fdd90000/ports/port@2/endpoint@2`
+  - remote-endpoint: <0xda> → <0xcb>
+- `vop@fdd90000/ports/port@2/endpoint@3`
+  - remote-endpoint: <0xdb> → <0xcc>
+- `vop@fdd90000/ports/port@2/endpoint@4`
+  - remote-endpoint: <0xdc> → <0xcd>
+- `vop@fdd90000/ports/port@2/endpoint@5`
+  - remote-endpoint: <0xdd> → <0xce>
+- `vop@fdd90000/ports/port@2/endpoint@6`
+  - remote-endpoint: <0xde> → <0xcf>
+- `vop@fdd90000/ports/port@2/endpoint@7`
+  - remote-endpoint: <0xdf> → <0xd0>
+- `vop@fdd90000/ports/port@3/endpoint@0`
+  - remote-endpoint: <0xe0> → <0xd1>
+- `vop@fdd90000/ports/port@3/endpoint@1`
+  - remote-endpoint: <0xe1> → <0xd2>
+- `vop@fdd90000/ports/port@3/endpoint@2`
+  - remote-endpoint: <0xe2> → <0xd3>
+- `wireless-bluetooth`
+  - BT,reset_gpio: <0x1c4 0x11 0x0> → <0x1b0 0x11 0x0>
+  - BT,wake_gpio: <0xfc 0x16 0x0> → <0xed 0x16 0x0>
+  - BT,wake_host_irq: <0x140 0x0 0x0> → <0x131 0x0 0x0>
+  - clocks: <0x1db> → <0x1c8>
+  - pinctrl-0: <0x1e0 0x1e1 0x1e2 0x1e3> → <0x1cd 0x1ce 0x1cf 0x1d0>
+  - pinctrl-1: <0x1e4> → <0x1d1>
+  - uart_rts_gpios: <0xfc 0x14 0x1> → <0xed 0x14 0x1>
+- `wireless-wlan`
+  - WIFI,host_wake_irq: <0x140 0xa 0x0> → <0x131 0xa 0x0>
+  - pinctrl-0: <0x1e5> → <0x1d2>
+
+## rk-kernel/evb7 vs ynh733
+
+### 仅 rk-kernel/evb7 有的节点 (1)
+- `gpio-innohi/GPIO4`  compatible=-
+
+### 仅 ynh733 有的节点 (0)
+
+### 共有节点中属性不同
+- `gpio-innohi/GPIO1`
+  - gpios: <0xe8 0x16 0x0> → <0xfc 0x10 0x0>
+- `gpio-innohi/GPIO2`
+  - gpios: <0xfc 0xc 0x0> → <0xfc 0xf 0x0>
+- `gpio-innohi/GPIO3`
+  - gpios: <0x140 0x8 0x0> → <0xe8 0x0 0x0>
+- `pinctrl/own_gpio/own-gpio-pins`
+  - rockchip,pins: 0000000400000011000000000000018e0000000200000013... → 0000000200000013000000000000018e0000000000000015...
+- `serial@feb90000`
+  - status: okay → disabled

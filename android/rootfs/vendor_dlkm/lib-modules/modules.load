@@ -1,0 +1,7 @@
+r8168_1.ko
+r8168.ko
+bcmdhd.ko
+dhd_static_buf.ko
+aic8800_bsp.ko
+aic8800_fdrv.ko
+aic8800_btlpm.ko

@@ -1,0 +1,2 @@
+/dev/block/by-name/private1 /mnt/private1
+/dev/block/nvme0n1 

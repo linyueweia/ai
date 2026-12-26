@@ -1,0 +1,84 @@
+###lcd_param_start###
+###lcd_param_start###
+####RK3588 M.2接口支持，需要在board 加上 _m.2 , 例如 ynh732_m.2 才能使用 M.2接口的固态硬盘##########################
+board=ynh733; //板子型号-用于一个固件区分所有版型,可根据板子丝印填写
+lcd0_type=2;//屏参 1:mipi0 lcd 2:hdmi 3:edp  4:mipi1 5:lvds(单通道) 6:rgb 7: lvds(双通道) 8: mipi0(转接板) 9: vbyone 10: vga 11:hdmi1 12:edp1
+lcd1_type=0;//屏参 1:mipi0 lcd 2:hdmi 3:edp  4:mipi1 5:lvds(单通道) 6:rgb 7: lvds(双通道) 8: mipi0(转接板) 9: vbyone 10: vga 11:hdmi1 12:edp1
+lcd2_type=0;//屏参 1:mipi0 lcd 2:hdmi 3:edp  4:mipi1 5:lvds(单通道) 6:rgb 7: lvds(双通道) 8: mipi0(转接板) 9: vbyone 10: vga 11:hdmi1 12:edp1
+
+lcd0_clk=148; //主屏参数
+lcd0_x=1920; 
+lcd0_y=1080; 
+lcd0_hbp=60;
+lcd0_hfp=480;
+lcd0_hspw=20;
+lcd0_vfp=20;
+lcd0_vbp=40;
+lcd0_vspw=20;
+lcd0_bus_format=0; // 0:vesa-24 1:vesa-18 2:jeida-24 3:jeida-18 
+lcd0_rotation=0;  //旋转配置
+lcd0_lvds_swap=0; // 0:不交换  1:交换奇偶
+lcd0_lvds_channel=0;  // 0:单通道 1:双通道
+lcd0_mipi_lanes=0; // 如为MIPI屏，则此选项可配置MIPI LANES，如果配置的lcd0_type不是MIPI 则此值无效
+lcd0_pwm_pol=1; //背光方向
+lcd0_backlight_min =10;//1~255
+lcd0_backlight_max = 255;  //1~255
+lcd0_test_mode=0; //如主屏接有转换芯片且设为1，则进入转换芯片的测试模式
+
+lcd1_clk=140;
+lcd1_x=1920; 
+lcd1_y=1080; 
+lcd1_hbp=120;
+lcd1_hfp=220;
+lcd1_hspw=40;
+lcd1_vfp=8;
+lcd1_vbp=4;
+lcd1_vspw=4;
+lcd1_bus_format=0; // 0:vesa-24 1:vesa-18 2:jeida-24 3:jeida-18 
+lcd1_rotation=0; //旋转配置
+lcd1_lvds_swap=0; // 0:不交换  1:交换奇偶
+lcd1_lvds_channel=0; // 0:单通道 1:双通道
+lcd1_mipi_lanes=0; // 如为MIPI屏，则此选项可配置MIPI LANES，如果配置的lcd _type不是MIPI 则此值无效
+lcd1_pwm_pol=1; //背光方向
+lcd1_backlight_min =10;//1~255
+lcd1_backlight_max = 255;  //1~255
+lcd1_test_mode=0; //如副屏接有转换芯片且设为1，则进入转换芯片的测试模式
+
+lcd2_clk=148; //主屏参数
+lcd2_x=1920; 
+lcd2_y=1080; 
+lcd2_hbp=60;
+lcd2_hfp=480;
+lcd2_hspw=20;
+lcd2_vfp=20;
+lcd2_vbp=40;
+lcd2_vspw=20;
+lcd2_bus_format=0; // 0:vesa-24 1:vesa-18 2:jeida-24 3:jeida-18 
+lcd2_rotation=0;  //旋转配置
+lcd2_lvds_swap=0; // 0:不交换  1:交换奇偶
+lcd2_lvds_channel=0;  // 0:单通道 1:双通道
+lcd2_mipi_lanes=0; // 如为MIPI屏，则此选项可配置MIPI LANES，如果配置的lcd _type不是MIPI 则此值无效
+lcd2_pwm_pol=1; //背光方向
+lcd2_backlight_min =10;//1~255
+lcd2_backlight_max = 255;  //1~255
+lcd2_test_mode=0; //如主屏接有转换芯片且设为1，则进入转换芯片的测试模式
+
+mipi_lcd_index = 0;
+
+//音量参数
+default_volume=200; //1~255
+max_volume=255; // max_volume > default_volume
+
+//屏幕显示密度
+lcd_density=160;
+lcd1_density=0;
+
+//条形屏参数，条形屏只支持单屏
+lcd_actual_x=0;
+lcd_actual_y=0;//lcd_actual_x和lcd_actual_y都大于0有效
+lcd_h_flip=0;
+lcd_v_flip=0;
+
+###lcd_param_end###
+
+###lcd_param_end###

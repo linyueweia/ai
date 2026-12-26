@@ -1,0 +1,13 @@
+         0  debug_ramdisk
+         0  dev
+      2314  fstab.rk30board
+   2933416  init
+         0  metadata
+         0  mnt
+         0  proc
+         0  second_stage_resources
+         0  sys
+         0  system
+         0  system/etc
+         0  system/etc/ramdisk
+       926  system/etc/ramdisk/build.prop

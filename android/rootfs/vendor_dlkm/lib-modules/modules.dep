@@ -1,0 +1,7 @@
+/vendor/lib/modules/dhd_static_buf.ko:
+/vendor/lib/modules/aic8800_btlpm.ko: /vendor/lib/modules/aic8800_bsp.ko
+/vendor/lib/modules/r8168_1.ko:
+/vendor/lib/modules/aic8800_fdrv.ko: /vendor/lib/modules/aic8800_bsp.ko
+/vendor/lib/modules/aic8800_bsp.ko:
+/vendor/lib/modules/r8168.ko:
+/vendor/lib/modules/bcmdhd.ko: /vendor/lib/modules/dhd_static_buf.ko

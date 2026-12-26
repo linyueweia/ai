@@ -1,0 +1,36 @@
+####################################
+# from generate-common-build-props
+# These properties identify this partition image.
+####################################
+ro.product.product.brand=rockchip
+ro.product.product.device=rk3588_t
+ro.product.product.manufacturer=rockchip
+ro.product.product.model=rk3588_t
+ro.product.product.name=rk3588_t
+ro.product.build.date=Mon Jun 17 16:45:55 CST 2024
+ro.product.build.date.utc=1718613955
+ro.product.build.fingerprint=rockchip/rk3588_t/rk3588_t:12/SQ3A.220705.003.A1/zql06171645:userdebug/release-keys
+ro.product.build.id=SQ3A.220705.003.A1
+ro.product.build.tags=release-keys
+ro.product.build.type=userdebug
+ro.product.build.version.incremental=zql.20240617.164558
+ro.product.build.version.release=12
+ro.product.build.version.release_or_codename=12
+ro.product.build.version.sdk=32
+####################################
+# from variable ADDITIONAL_PRODUCT_PROPERTIES
+####################################
+ro.product.vndk.version=32
+ro.build.characteristics=tablet
+####################################
+# from variable PRODUCT_PRODUCT_PROPERTIES
+####################################
+ro.setupwizard.rotation_locked=true
+setupwizard.theme=glif_v3_light
+ro.opa.eligible_device=true
+ro.com.google.gmsversion=12_202304
+persist.sys.fuse.passthrough.enable=true
+ro.target.product=tablet
+# Auto-added by post_process_props.py
+persist.sys.usb.config=none
+# end of file

@@ -1,0 +1,4 @@
+        75  /etc/NOTICE.xml.gz
+       911  /etc/build.prop
+         0  /etc/fs_config_dirs
+         0  /etc/fs_config_files

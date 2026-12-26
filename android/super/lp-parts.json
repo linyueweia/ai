@@ -1,0 +1,121 @@
+[
+ {
+  "name": "system",
+  "attr": 1,
+  "first_extent": 0,
+  "num_extents": 1,
+  "group": 1,
+  "sectors": 2024936,
+  "bytes": 1036767232,
+  "extents": [
+   [
+    2024936,
+    0,
+    2048,
+    0
+   ]
+  ]
+ },
+ {
+  "name": "system_ext",
+  "attr": 1,
+  "first_extent": 1,
+  "num_extents": 1,
+  "group": 1,
+  "sectors": 316408,
+  "bytes": 162000896,
+  "extents": [
+   [
+    316408,
+    0,
+    2027520,
+    0
+   ]
+  ]
+ },
+ {
+  "name": "vendor",
+  "attr": 1,
+  "first_extent": 2,
+  "num_extents": 1,
+  "group": 1,
+  "sectors": 604008,
+  "bytes": 309252096,
+  "extents": [
+   [
+    604008,
+    0,
+    2344960,
+    0
+   ]
+  ]
+ },
+ {
+  "name": "vendor_dlkm",
+  "attr": 1,
+  "first_extent": 3,
+  "num_extents": 1,
+  "group": 1,
+  "sectors": 13392,
+  "bytes": 6856704,
+  "extents": [
+   [
+    13392,
+    0,
+    2949120,
+    0
+   ]
+  ]
+ },
+ {
+  "name": "odm",
+  "attr": 1,
+  "first_extent": 4,
+  "num_extents": 1,
+  "group": 1,
+  "sectors": 645072,
+  "bytes": 330276864,
+  "extents": [
+   [
+    645072,
+    0,
+    2963456,
+    0
+   ]
+  ]
+ },
+ {
+  "name": "odm_dlkm",
+  "attr": 1,
+  "first_extent": 5,
+  "num_extents": 1,
+  "group": 1,
+  "sectors": 512,
+  "bytes": 262144,
+  "extents": [
+   [
+    512,
+    0,
+    3608576,
+    0
+   ]
+  ]
+ },
+ {
+  "name": "product",
+  "attr": 1,
+  "first_extent": 6,
+  "num_extents": 1,
+  "group": 1,
+  "sectors": 2225296,
+  "bytes": 1139351552,
+  "extents": [
+   [
+    2225296,
+    0,
+    3610624,
+    0
+   ]
+  ]
+ }
+]

@@ -2,7 +2,7 @@
 
 从三台 AI733 固件镜像里，把**设备树（DTS/DTB）**与 **U-Boot（idbloader / u-boot.itb / FIT 各段）**原样取出来，并反编译成可读的 DTS。
 
-三条线：`armbian/`（Armbian 26.11.3）、`vendor/`（原厂 Debian 11）、**`fnos/`（第三方 fnOS，唯一实测能启动本板的 loader）**。
+三条线：`armbian/`（Armbian 26.11.3）、`vendor/`（原厂 Debian 11）、**`fnos/`（第三方 fnOS，唯一实测能启动本板的 loader）**；另有后增的第四条线 `android/`（原厂 Android 12 导出镜像的硬件全部事实提取，见 §8）。
 
 | 项目 | 值 |
 |---|---|
@@ -317,3 +317,31 @@ sha256sum -c meta/SHA256SUMS
   `systemctl` 确认后再启用，不要凭文件存在判断已生效。
 - 厂商 `mcuDaemon.sh` 是死循环喂狗脚本，**不要直接搬进 Armbian**：缺 `misc_power_en` 驱动时会一直刷错，
   行为不符时还可能触发意外断电。
+
+---
+
+## 8. 原厂 Android 12 导出镜像（`android/`，后增）
+
+来源：原厂 RKDevTool 导出的 `ExportImage.img` → 重命名 `AI-733_Android_full_no_userdata_20261226.img`
+（5,515,509,760 B，SHA-256 `ab0ff7796911f93b48314f79641e9d6897a06086ed36942e0b0d2cb0900800fe`）。
+含保护性 MBR + GPT + 分区 1–16，**userdata 分区（起始 LBA `0xA46000`）未导出**，镜像本体不入库。
+本目录只存**提取产物**（含反编译 DTS、U-Boot/FIT 切段、boot/recovery 头、各分区文件清单、关键配置与提取脚本），完整硬件事实见：
+
+- [`android/HARDWARE-FACTS.md`](android/HARDWARE-FACTS.md)（471 行，按“固件身份 / 引导链 / GPT / boot-recovery / super / DTB / 电源 / 显示 / 音频 / 摄像头 / 无线 / 热管理”组织）
+- [`android/README.md`](android/README.md)（目录索引）
+
+关键结论（均取自镜像字节）：
+
+| 项 | 事实 |
+|---|---|
+| 平台 | RK3588（`rockchip,rk3588-evb7-lp4-v10`，产品 `rk3588_t`，`persist.ynh.product=YNH-RK3588`，Android 12 / SDK 32，内核 5.10.160，`userdebug` + permissive） |
+| 引导链 | `idbloader.img`（302,554 B，5 份槽位同内容）+ `u-boot.itb`（2,282,445 B FIT：U-Boot 2017.09 + ATF v2.3-589 + OP-TEE 3.13.0，各段 SHA-256 与 FIT hash 节点逐项一致）+ `dtbo`（reboot-mode 覆盖层 379 B） |
+| 板级 DTB | 出厂主 DTB `ynh733`（1,539 节点）；RSCE 中 `rk-kernel.dtb` 与 `ynh732.dtb` 内容相同（均为通用 EVB7 改），真正 ynh732 专用 DTB 只在 boot/recovery 追加 blob 里；三份 DTB 及 diff 见 `android/dts/` |
+| 分区 | 17 项 GPT：`security/uboot/trust/misc/dtbo/vbmeta/boot/recovery/private/private1/backup/cache/metadata/baseparameter/super/private2/userdata(未导出)`；`super` 为 4 GiB LP v10 动态分区（system/system_ext/vendor/vendor_dlkm/odm/odm_dlkm/product 共 7 个） |
+| 电源 | RK806（SPI2，`interrupts=<7 8>` → GPIO0_A7）21 路 + 2×RK8602/RK8603（A76 大核/NPU 调压）+ 固定稳压；`gpio-innohi` 13 个板级控制点（含 `usb20_host_pwren1/2`、`usb30_host_pwren`、`ext_12V/5V/3V3`、`vbyone_reset`） |
+| WiFi/BT | WiFi 标称 `ap6398s`（SDIO `mmc@fe2d0000`，`sdio-pwrseq` GPIO4_C2，唤醒 GPIO0_B2；驱动 `bcmdhd.ko` 3,065,608 B + `dhd_static_buf.ko`）；BT UART9 `/dev/ttyS9`（GPIO2_C1 复位、GPIO4_C6 唤醒、GPIO0_A0 中断）；`aic8800_*` 为备用套件（`vendor_dlkm` 共 8 个 .ko） |
+| 显示 | `dsi@fde20000/30000`（+GM8775 LVDS 桥）、`hdmi@fde80000/fdea0000`、`dp@fde60000`、HDMI IN；屏参以 `private` 分区文本与 `vendor/etc/lcd_param_rk3588.txt` 为准（两处 `lcd0_type` 不一致：private=3，txt=2，已如实并列），`lcd_density=160` |
+| 音频/摄像头 | ES8388（I²C7 0x11）+ I²S-TDM；仅 ynh733 启用 GC2053（0x37，GPIO1_B0 复位）/GC2093（0x7E，GPIO1_A7 复位）双摄链路（rkisp×2 + rkcif + D-PHY） |
+| 其它 | 触摸 GT9xx（I²C2 0x14，复位 GPIO0_C6 / 中断 GPIO0_D3）、RTC PCF8563（I²C6，供 WiFi/BT/SDIO 外部时钟）、MCU S105（I²C4 0x40，看门狗 60 s、红外编码）、PCIe Gen2 ×2 + SATA（combphy0/1/2）、RTL8168 千兆（`r8168.ko` ×2，GMAC 全 disabled） |
+
+> 与前面 `armbian/`、`vendor/`、`fnos/` 三线的关系：同一 AI733 硬件，Android 出厂镜像的 DTB 名、分区布局、电源/GPIO/显示配置与 Debian 线**不完全相同**，按各自镜像字节为准，不要交叉套用。

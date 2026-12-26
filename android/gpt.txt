@@ -1,0 +1,37 @@
+# AI-733 原厂 Android 12 导出镜像 GPT 分区表（LBA 512B，共 17 项，userdata 仅存在于表中、未导出数据）
+# No  name            first_lba   last_lba      sectors        bytes    start_off
+  1   security             8192      16383         8192      4194304  0x0000400000
+  2   uboot               16384      24575         8192      4194304  0x0000800000
+  3   trust               24576      32767         8192      4194304  0x0000c00000
+  4   misc                32768      40959         8192      4194304  0x0001000000
+  5   dtbo                40960      49151         8192      4194304  0x0001400000
+  6   vbmeta              49152      51199         2048      1048576  0x0001800000
+  7   boot                51200     153599       102400     52428800  0x0001900000
+  8   recovery           153600     374783       221184    113246208  0x0004b00000
+  9   private            374784     382975         8192      4194304  0x000b700000
+  10  private1           382976     587775       204800    104857600  0x000bb00000
+  11  backup             587776    1349631       761856    390070272  0x0011f00000
+  12  cache             1349632    2136063       786432    402653184  0x0029300000
+  13  metadata          2136064    2168831        32768     16777216  0x0041300000
+  14  baseparameter     2168832    2170879         2048      1048576  0x0042300000
+  15  super             2170880   10559487      8388608   4294967296  0x0042400000
+  16  private2         10559488   10772479       212992    109051904  0x0142400000
+  17  userdata         10772480  122126271    111353792  57013141504  0x0148c00000
+
+# 各分区实际非零内容范围（userdata 未导出）
+  security      lba=8192    ..16383     first_nz=0         last_nz=1048572   nz_bytes=141200    magic/head=53534b52020000005500000000000000
+  uboot         lba=16384   ..24575     first_nz=0         last_nz=2282443   nz_bytes=1507313   magic/head=d00dfeed00000a0000000048000007f4
+  trust         lba=24576   ..32767     first_nz=2049      last_nz=2552      nz_bytes=119       magic/head=00000000000000000000000000000000
+  misc          lba=32768   ..40959     first_nz=2049      last_nz=4194303   nz_bytes=3604015   magic/head=00000000000000000000000000000000
+  dtbo          lba=40960   ..49151     first_nz=0         last_nz=4194303   nz_bytes=3739766   magic/head=d7b7ab1e000001bb0000002000000020
+  vbmeta        lba=49152   ..51199     first_nz=0         last_nz=1048575   nz_bytes=926421    magic/head=41564230000000010000000000000000
+  boot          lba=51200   ..153599    first_nz=0         last_nz=16777215  nz_bytes=14890575  magic/head=414e44524f4944210800530200800010
+  recovery      lba=153600  ..374783    first_nz=0         last_nz=16777215  nz_bytes=14890718  magic/head=414e44524f4944210800530200800010
+  private       lba=374784  ..382975    first_nz=0         last_nz=4194303   nz_bytes=2691899   magic/head=626f61726440796e683733333a6c6364
+  private1      lba=382976  ..587775    first_nz=1024      last_nz=8647678   nz_bytes=16039     magic/head=00000000000000000000000000000000
+  backup        lba=587776  ..1349631   first_nz=None      last_nz=None      nz_bytes=0         magic/head=
+  cache         lba=1349632 ..2136063   first_nz=1025      last_nz=4255765   nz_bytes=857       magic/head=00000000000000000000000000000000
+  metadata      lba=2136064 ..2168831   first_nz=1025      last_nz=4857877   nz_bytes=137797    magic/head=00000000000000000000000000000000
+  baseparameter lba=2168832 ..2170879   first_nz=0         last_nz=829095    nz_bytes=479       magic/head=42415350020000000b00000000000000
+  super         lba=2170880 ..10559487  first_nz=None      last_nz=None      nz_bytes=None      magic/head=None
+  private2      lba=10559488..10772479  first_nz=0         last_nz=21        nz_bytes=22        magic/head=696e6e6f68695f707269766174655f72

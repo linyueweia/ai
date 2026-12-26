@@ -1,0 +1,151 @@
+{
+ "security": {
+  "lba": 8192,
+  "end": 16383,
+  "bytes": 4194304,
+  "magic": "53534b52020000005500000000000000",
+  "first_nz": 0,
+  "last_nz": 1048572,
+  "nz_bytes": 141200,
+  "sha256_nonzero_span": "308ad60b26488c8db7ad1bc7da8c3b8715673834eb6ffa5ccf5b9dbcce4a614e"
+ },
+ "uboot": {
+  "lba": 16384,
+  "end": 24575,
+  "bytes": 4194304,
+  "magic": "d00dfeed00000a0000000048000007f4",
+  "first_nz": 0,
+  "last_nz": 2282443,
+  "nz_bytes": 1507313,
+  "sha256_nonzero_span": "01d3351530d359186fd663f251d409d8fef71755985574412289533daf3844f4"
+ },
+ "trust": {
+  "lba": 24576,
+  "end": 32767,
+  "bytes": 4194304,
+  "magic": "00000000000000000000000000000000",
+  "first_nz": 2049,
+  "last_nz": 2552,
+  "nz_bytes": 119,
+  "sha256_nonzero_span": "7e4a51994cb92c8f89fa7dd8d99b0b7d6a70fdb1cee075681e9d0316e6eef3fd"
+ },
+ "misc": {
+  "lba": 32768,
+  "end": 40959,
+  "bytes": 4194304,
+  "magic": "00000000000000000000000000000000",
+  "first_nz": 2049,
+  "last_nz": 4194303,
+  "nz_bytes": 3604015,
+  "sha256_nonzero_span": "a7e43e1c66139ab679a59c40da094ce621e20bc89b526f1e907ed2861fcaefad"
+ },
+ "dtbo": {
+  "lba": 40960,
+  "end": 49151,
+  "bytes": 4194304,
+  "magic": "d7b7ab1e000001bb0000002000000020",
+  "first_nz": 0,
+  "last_nz": 4194303,
+  "nz_bytes": 3739766,
+  "sha256_nonzero_span": "2879b80f4026c98ba375b820c8548bd89f7004542d3220e6b576d34856a8f339"
+ },
+ "vbmeta": {
+  "lba": 49152,
+  "end": 51199,
+  "bytes": 1048576,
+  "magic": "41564230000000010000000000000000",
+  "first_nz": 0,
+  "last_nz": 1048575,
+  "nz_bytes": 926421,
+  "sha256_nonzero_span": "e82494a057bc9302ec5f9f7b4ac5eee24b6d90c9a53b377605bae8133c2456ee"
+ },
+ "boot": {
+  "lba": 51200,
+  "end": 153599,
+  "bytes": 52428800,
+  "magic": "414e44524f4944210800530200800010",
+  "first_nz": 0,
+  "last_nz": 16777215,
+  "nz_bytes": 14890575
+ },
+ "recovery": {
+  "lba": 153600,
+  "end": 374783,
+  "bytes": 113246208,
+  "magic": "414e44524f4944210800530200800010",
+  "first_nz": 0,
+  "last_nz": 16777215,
+  "nz_bytes": 14890718
+ },
+ "private": {
+  "lba": 374784,
+  "end": 382975,
+  "bytes": 4194304,
+  "magic": "626f61726440796e683733333a6c6364",
+  "first_nz": 0,
+  "last_nz": 4194303,
+  "nz_bytes": 2691899,
+  "sha256_nonzero_span": "37aa13ee3074aadfa2fe288e9c9e50dc1ba86bebee8cfb87495a0a823ad0a7b8"
+ },
+ "private1": {
+  "lba": 382976,
+  "end": 587775,
+  "bytes": 104857600,
+  "magic": "00000000000000000000000000000000",
+  "first_nz": 1024,
+  "last_nz": 8647678,
+  "nz_bytes": 16039
+ },
+ "backup": {
+  "lba": 587776,
+  "end": 1349631,
+  "bytes": 390070272,
+  "magic": "",
+  "first_nz": null,
+  "last_nz": null,
+  "nz_bytes": 0
+ },
+ "cache": {
+  "lba": 1349632,
+  "end": 2136063,
+  "bytes": 402653184,
+  "magic": "00000000000000000000000000000000",
+  "first_nz": 1025,
+  "last_nz": 4255765,
+  "nz_bytes": 857
+ },
+ "metadata": {
+  "lba": 2136064,
+  "end": 2168831,
+  "bytes": 16777216,
+  "magic": "00000000000000000000000000000000",
+  "first_nz": 1025,
+  "last_nz": 4857877,
+  "nz_bytes": 137797,
+  "sha256_nonzero_span": "18abf42eccdcabe1bf12fcc3651a8fe72e4be032ef45365c161dd208befa07d4"
+ },
+ "baseparameter": {
+  "lba": 2168832,
+  "end": 2170879,
+  "bytes": 1048576,
+  "magic": "42415350020000000b00000000000000",
+  "first_nz": 0,
+  "last_nz": 829095,
+  "nz_bytes": 479,
+  "sha256_nonzero_span": "fd6b66e327dc19aaf22be338ef63459614a7212dea2ce1a1d54451486e9c5e74"
+ },
+ "super": {
+  "lba": 2170880,
+  "end": 10559487,
+  "bytes": 4294967296
+ },
+ "private2": {
+  "lba": 10559488,
+  "end": 10772479,
+  "bytes": 109051904,
+  "magic": "696e6e6f68695f707269766174655f72",
+  "first_nz": 0,
+  "last_nz": 21,
+  "nz_bytes": 22
+ }
+}

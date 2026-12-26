@@ -1,0 +1,86 @@
+[
+	{
+		"key": "info",
+		"param": ""
+	},
+	{
+		"key": "wifi",
+		"param": "{'ssid': 'test', 'rssi': -30}"
+	},
+	/**
+	{
+		"key": "bt",
+		"param": ""
+	},
+	**/
+	{
+		"key": "eth",
+		"param": ""
+	},
+	{
+		"key": "uart",
+		"param": "[{'device':'/dev/ttyS0', 'baud': 9600, 'send': '7A7A', 'receive': '7A7A', 'state': 0}, {'device':'/dev/ttyS1', 'baud': 9600, 'send': '7A7A', 'receive': '7A7A', 'state': 0}, {'device':'/dev/ttyS3', 'baud': 9600, 'send': '7A7A', 'receive': '7A7A', 'state': 0}, {'device':'/dev/ttyS4', 'baud': 9600, 'send': '7A7A', 'receive': '7A7A', 'state': 0}, {'device':'/dev/ttyS5', 'baud': 9600, 'send': '7A7A', 'receive': '7A7A', 'state': 0},  {'device':'/dev/ttyS7', 'baud': 9600, 'send': '7A7A', 'receive': '7A7A', 'state': 0}, {'device':'/dev/ttyS8', 'baud': 9600, 'send': '7A7A', 'receive': '7A7A', 'state': 0}]"
+	},
+	/**
+	{
+		"key": "display",
+		"param": ""
+	},
+	**/
+	{
+		"key": "spk",
+		"param": ""
+	},
+	{
+		"key": "mic",
+		"param": ""
+	},
+	/**	
+	{
+		"key": "key",
+		"param": ""
+	},
+	{
+		"key": "camera",
+		"param": ""
+	},
+	{
+		"key": "backlight",
+		"param": ""
+	},
+	{
+		"key": "battery",
+		"param": ""
+	},
+	{
+		"key": "usb",
+		"param": ""
+	},
+	**/	
+	{
+		"key": "sd",
+		"param": ""
+	},
+	/**	
+	{
+		"key": "wiegand",
+		"param": ""
+	},
+	{
+		"key": "led",
+		"param": ""
+	}
+	**/
+	{
+		"key": "rtc",
+		"param": ""
+	},
+	{
+		"key": "can",
+		"param": ""
+	},
+	{
+		"key": "gpio",
+		"param": "[{'name':'gpio1', 'code': 0, 'state': 0}, {'name':'gpio2', 'code': 1, 'state': 0}, {'name':'gpio3', 'code': 2, 'state': 0}]"
+	},
+]

@@ -1,0 +1,16 @@
+        75  /etc/NOTICE.xml.gz
+       956  /etc/build.prop
+         0  /etc/fs_config_dirs
+         0  /etc/fs_config_files
+    134088  /lib/modules/aic8800_bsp.ko
+     41392  /lib/modules/aic8800_btlpm.ko
+    669496  /lib/modules/aic8800_fdrv.ko
+   3065608  /lib/modules/bcmdhd.ko
+     20520  /lib/modules/dhd_static_buf.ko
+   1519344  /lib/modules/goodix_gt9xx.ko
+      1160  /lib/modules/modules.alias
+       351  /lib/modules/modules.dep
+        96  /lib/modules/modules.load
+        55  /lib/modules/modules.softdep
+    641448  /lib/modules/r8168.ko
+    641448  /lib/modules/r8168_1.ko

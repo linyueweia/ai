@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modules>
+		<!-- 支持RTC，定时开关机 -->
+		<module_rtc />
+        <!-- 4G模块配置 ，名称，ril库路径，加载参数-->
+        <module_4g name="Fibocom MC66x"  libpath="/vendor/lib64/hw/libreference-ril-fibocom-mc66x.so" libargs=""/>
+        <module_4g name="YUGA CLM920"  libpath="/vendor/lib64/hw/libreference-ril-yuga-clm920.so" libargs="-d /dev/ttyUSB0"/>
+        <module_4g name="Quectel EC200S" libpath="/vendor/lib64/hw/libreference-ril-quectel-ec200s.so" libargs="-d /dev/ttyUSB0"/>
+        <module_4g name="5G Quectel RG200U" libpath="/vendor/lib64/hw/libreference-ril-quectel-rg200u.so" libargs="-d /dev/ttyUSB0"/>
+        <module_4g name="5G Meig SRM821" libpath="/vendor/lib64/hw/libreference-ril-meige-srm821.so" libargs=""/>
+
+        <!-- GPS模块配置 , 名字自动对应 gps 的库，例如 gps.quectel.default.so -->
+        <module_gps name="yuga" />
+        <module_gps name="ublox"/>
+        <module_gps name="quectel"/>
+</modules>

@@ -1,0 +1,31 @@
+####################################
+# from generate-common-build-props
+# These properties identify this partition image.
+####################################
+ro.product.odm.brand=rockchip
+ro.product.odm.device=rk3588_t
+ro.product.odm.manufacturer=rockchip
+ro.product.odm.model=rk3588_t
+ro.product.odm.name=rk3588_t
+ro.odm.product.cpu.abilist=arm64-v8a,armeabi-v7a,armeabi
+ro.odm.product.cpu.abilist32=armeabi-v7a,armeabi
+ro.odm.product.cpu.abilist64=arm64-v8a
+ro.odm.build.date=Mon Jun 17 16:45:55 CST 2024
+ro.odm.build.date.utc=1718613955
+ro.odm.build.fingerprint=rockchip/rk3588_t/rk3588_t:12/SQ3A.220705.003.A1/zql06171645:userdebug/release-keys
+ro.odm.build.id=SQ3A.220705.003.A1
+ro.odm.build.tags=release-keys
+ro.odm.build.type=userdebug
+ro.odm.build.version.incremental=zql.20240617.164558
+ro.odm.build.version.release=12
+ro.odm.build.version.release_or_codename=12
+ro.odm.build.version.sdk=32
+####################################
+# from variable ADDITIONAL_ODM_PROPERTIES
+####################################
+####################################
+# from variable PRODUCT_ODM_PROPERTIES
+####################################
+# Auto-added by post_process_props.py
+persist.sys.usb.config=none
+# end of file
