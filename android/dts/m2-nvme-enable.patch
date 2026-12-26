@@ -1,0 +1,22 @@
+--- a/android/dts/ynh733.dts
++++ b/android/dts/ynh733.dts
+@@ -9170,7 +9170,7 @@
+ 		resets = <0x02 0x20d 0x02 0x21c>;
+ 		reset-names = "pcie", "periph";
+ 		rockchip,pipe-grf = <0x6a>;
+-		status = "disabled";
++		status = "okay";
+ 		reset-gpios = <0xfc 0x0e 0x00>;
+ 		vpcie3v3-supply = <0x1aa>;
+ 		phandle = <0x47f>;
+@@ -9419,8 +9419,8 @@
+ 		reset-names = "phy";
+ 		rockchip,pipe-grf = <0x6a>;
+ 		rockchip,phy-grf = <0x1b8>;
+-		status = "disabled";
+-		rockchip,pcie30-phymode = <0x04>;
++		status = "okay";
++		rockchip,pcie30-phymode = <0x00>;
+ 		phandle = <0x1a9>;
+ 	};
+ 	adc-keys {

@@ -165,7 +165,7 @@ super 分区位于 LBA 0x212000（偏移 0x42400000，4 GiB）：
 - **SD 卡**：`mmc@fe2c0000`（`rockchip,rk3588-dw-mshc`，4 bit，`sd-uhs-sdr104`，`max-frequency=150 MHz`，`no-sdio,no-mmc`，`vqmmc/vmmc` 由 `PLDO_REG5`(1.8/3.3V) 与 `vcc_3v3_sd_s0` 供电；fstab 挂 `/devices/platform/fe2c0000.mmc/…`）。
 - **SDIO (WiFi)**：`mmc@fe2d0000`（4 bit，`sd-uhs-sdr104`，`non-removable`，`mmc-pwrseq=<sdio-pwrseq>`，`keep-power-in-suspend`，`cap-sdio-irq`，`max-frequency=150 MHz`）。
 - **SATA**：`sata@fe210000`（`rockchip,rk-ahci`，`phys=<combphy0_ps(phy@fee00000) 1>`，**okay**）；`sata@fe230000` disabled。
-- **PCIe**：`pcie@fe170000`（Gen2 `max-link-speed=2`，1 lane，`phys=<combphy1_ps(phy@fee10000) 2>`，**okay**）、`pcie@fe180000`（Gen2，1 lane，`phys=<combphy2_psu(phy@fee20000) 2>`，**okay**），二者供电 `pcie20-avdd0v85/1v8`；`pcie@fe150000`（Gen3 x4，`phys=<pcie30phy(phy@fee80000)>`，ynh733 **disabled**，ynh732 **okay**，供电 `pcie30-avdd0v75/1v8` + `vcc3v3-pcie30` 开关 GPIO3_A4）；`pcie@fe160000`、`pcie@fe190000` disabled。
+- **PCIe**：`pcie@fe170000`（Gen2 `max-link-speed=2`，1 lane，`phys=<combphy1_ps(phy@fee10000) 2>`，**okay**）、`pcie@fe180000`（Gen2，1 lane，`phys=<combphy2_psu(phy@fee20000) 2>`，**okay**），二者供电 `pcie20-avdd0v85/1v8`；`pcie@fe150000`（Gen3 x4，`phys=<pcie30phy(phy@fee80000)>`，ynh733 **disabled**，ynh732 **okay**，供电 `pcie30-avdd0v75/1v8` + `vcc3v3-pcie30` 开关 GPIO3_A4）；`pcie@fe160000`、`pcie@fe190000` disabled（M.2 插槽节点与启用条件见 §17）。
 - **USB**：`usbdrd3_0`（`usb@fc000000` dwc3，USB3 OTG0，`usbdp0` phy@fed80000）、`usbdrd3_1`（`usb@fc400000` dwc3，`usbdp1` phy@fed90000）、`usbhost3_0`（`usb@fcd00000` dwc3）、EHCI/OHCI 两对 `usb@fc800000/fc840000`、`usb@fc880000/fc8c0000`，USB2 PHY 4 个（`syscon@fd5d0000/…8000/…c000` + `…4000`）；供电 `vcc5v0_usbdcin→vcc5v0_usb→vcc5v0_host` 及 `gpio-innohi` 的 `usb20_host_pwren1/2`、`usb30_host_pwren`。
 - **以太网**：SoC 内置 GMAC `ethernet@fe1b0000`、`ethernet@fe1c0000` 均 **disabled**；Android 通过 PCIe RTL8168（`vendor_dlkm` 的 `r8168.ko` + `r8168_1.ko`，各 641,448 B）扩展有线网卡（`ro.rk.ethernet_settings=true`）。
 - **CAN**：`can@fea50000` disabled、`can@fea60000` **okay**、`can@fea70000` disabled（`rockchip,can-2.0`）。
@@ -468,3 +468,81 @@ GPIO 控制器（`gpio-controller`，2 cells：pin + flags）：
 - DTB（ynh733）：1,539 个节点；`/` 下顶层节点 398 个；`pinctrl/` 下 178 个引脚组；DTB 启用（status=okay）带 compatible 的设备 350 个；i2c 总线 9（8 启用）、SPI 6（1 启用）、UART 10（9 启用）、GPIO 控制器 5（GPIO0–4）。
 - 40 个 regulator、37 个 supply 消费引用（另有 51 条原始 supply 引用）、13 个 gpio-innohi 控制点、5 个保留内存区、71 个 aliases。
 - vendor/etc/firmware 291 个文件（36.8 MB）；vendor/etc/usb_modeswitch.d 476 个规则；vendor/etc/init 45 个 rc + 底层 `init/hw`；vendor/etc/camera 99 个文件；vendor/etc/permissions 30 个；vendor/etc/vintf 22 个。
+
+## 17. M.2 插槽 / NVMe（PCIe 3.0 x4）节点定义与启用条件
+
+> 本节全部结论来自镜像字节：三份 DTB、boot 内核内嵌 IKCONFIG、`u-boot.itb` 字符串、`vendor/build.prop`、`vendor/etc/fstab*`。镜像内**没有**任何实际 NVMe 盘体信息（型号/容量/序列号/SMART/命名空间/分区），boot ramdisk 中 `nvme` 出现 0 次（`pcie` 3 处，来自 fstab）。
+
+**（1）DTB 节点（三份 DTB 都有，`dts/ynh733.dts` 行号 L9144 / L9412 / L9930）**
+
+| 节点 | 关键属性 | ynh733（出厂默认） | ynh732 | rk-kernel-evb7 |
+|---|---|---|---|---|
+| `pcie@fe150000` | `rockchip,rk3588-pcie` + `snps,dw-pcie`；`reg=<0x0 0xfe150000 0x10000 0xa 0x40000000 0x400000>`（APB 64 KiB + DBI 64 MiB）；`max-link-speed=3`（Gen3）、`num-lanes=4`、`num-viewport=8`；`reset-gpios=GPIO4_B6`；`vpcie3v3-supply=vcc3v3-pcie30`；`phys=phy@fee80000` | **disabled** | **okay** | disabled |
+| `phy@fee80000` | `rockchip,rk3588-pcie3-phy`；`reg=<0x0 0xfee80000 0x20000>`；`rockchip,pcie30-phymode` | **disabled**，phymode=`0x4` | **okay**，phymode=`0x0`（4 lane） | disabled，phymode=`0x4` |
+| `vcc3v3-pcie30` | `regulator-fixed`，`regulator-name=vcc3v3_pcie30`，3.3 V（`0x325aa0` µV），`gpios=GPIO3_A4`，`enable-active-high`，`startup-delay-us=5000`，`vin-supply=vcc12v_dcin`，无 `regulator-boot-on` | 节点在（随 PCIe 驱动取电使能） | 同左 | 同左 |
+
+- 模拟供电：`pcie30-avdd0v75`（0.75 V，`0xb71b0` µV）、`pcie30-avdd1v8`（1.8 V，`0x1b7740` µV）为 fixed + `regulator-boot-on` + `regulator-always-on`，vin 分别接 RK806 的 NLDO3 / PLDO1（见 §7 第 31–32 行）。
+- `pinctrl` 下保留 `pcie30x4` 管脚组（`pcie30x4m0-pins`、`pcie30x4-button-rstn` 等）；三份 DTB 都有。
+- `ynh732` 与 `ynh733` 的上述 3 节点逐属性比对：**仅 `status` 与 `rockchip,pcie30-phymode` 不同**，reg/时钟/复位/GPIO/供电引用完全一致（phandle 数值因节点顺序不同）。
+- 引脚占用：ynh733 DTS 全文里 `GPIO3_A4` 只出现在 `vcc3v3-pcie30.gpios`，`GPIO4_B6` 只出现在 `pcie@fe150000.reset-gpios`，未被双摄/显示/无线等节点占用。
+- `pcie@fe160000`（Gen3 x2，`num-lanes=2`）三份 DTB 均 disabled，与 M.2 x4 通道无关；`pcie@fe170000`/`pcie@fe180000` 为 Gen2 x1（RTL8168 等）。
+- **板型差异**：`ynh732` 启用 M.2（`pcie@fe150000`/`phy@fee80000` okay），但把双摄链路全部 disabled（`i2c@feab0000`、`csi2-dphy0-hw/1/2`、`mipi2/3-csi2`、`rkcif*`、`rkisp@fdcb0000/fdcc0000`、`iommu*`）；`ynh733` 正相反（双摄 okay、M.2 disabled）。要在 ynh733 上保留摄像头同时用 M.2，需基于 ynh733 DTB 单独打开，不能直接套 ynh732 DTB。
+
+**（2）内核内置配置（boot 内核 5.10.160 内嵌 IKCONFIG）**
+
+- 已内置（`=y`）：`CONFIG_PCI`、`CONFIG_PCIE_ROCKCHIP`、`CONFIG_PCIE_ROCKCHIP_HOST`、`CONFIG_PCIE_DW_HOST`、`CONFIG_PCIE_DW_ROCKCHIP`、`CONFIG_PHY_ROCKCHIP_SNPS_PCIE3`、`CONFIG_PHY_ROCKCHIP_PCIE`、`CONFIG_PCIEPORTBUS`、`CONFIG_PCI_MSI`、`CONFIG_NVME_CORE`、`CONFIG_BLK_DEV_NVME`。
+- 未启用：`CONFIG_PCIEAER`、`CONFIG_NVME_MULTIPATH`、`CONFIG_NVME_HWMON`、`CONFIG_NVME_TCP`、`CONFIG_PCI_ENDPOINT`、`CONFIG_PCI_HOST_GENERIC`、`CONFIG_ROCKCHIP_PCIE_DMA_OBJ`。
+- 因此 NVMe 驱动已编进内核，`vendor_dlkm` 无 `nvme.ko`；`modules.load` 的 8 个 `.ko` 全是 WiFi/BT/以太网/触摸。
+
+**（3）U-Boot 的 `_m.2` 动态启用逻辑**
+
+- `u-boot.itb` 内 `uboot.bin` 含源码路径 `innohi/lcd_param_parse.c`、函数符号 `parse_rk3588_board_pcie_m2`、字面量 `_m.2`，以及日志串 `set /phy@fee80000/ okay`、`/phy@fee80000 set rockchip,pcie30-phymode 0x0`、`set /pcie@fe150000/ okay`。
+- `vendor/build.prop`：`ro.innohi.dts0=ynh732`、`dts1=ynh732_m.2`、`dts2=ynh733`、`dts3=ynh733_m.2`；`system/etc/lcd_param_rk3588.txt` 第 3 行注释：`####RK3588 M.2接口支持，需要在board 加上 _m.2 , 例如 ynh732_m.2 才能使用 M.2接口的固态硬盘`。
+- 启动镜像内实际只有 3 份 DTB（RSCE 资源：`rk-kernel.dtb`、`ynh732.dtb`、`ynh733.dtb`；末尾追加 blob：ynh732 专用 276,514 B、通用 EVB7 281,092 B、ynh733 专用 280,980 B），**没有独立的 `_m.2` DTB 文件**；`_m.2` 由 U-Boot 按板名动态改写上述节点。
+- 当前 `/private`：`board@ynh733:...`（无 `_m.2` 后缀）→ 默认走 `ynh733.dtb`，M.2 通路关闭。
+
+**（4）Android 侧 NVMe 线索（无实际盘数据）**
+
+- `rootfs/vendor/etc/fstab.rk30board`：
+  ```
+  # For pcie ssd
+  /devices/platform/*.pcie* auto vfat defaults voldmanaged=pcie:auto
+  ```
+- `rootfs/vendor/etc/fstab`（61 B，两行且第 2 行无挂载点，疑似工厂测试残留）：
+  ```
+  /dev/block/by-name/private1 /mnt/private1
+  /dev/block/nvme0n1
+  ```
+- 结论：内核枚举出 `/dev/block/nvme0n1` 后，原厂只配了 `voldmanaged=pcie:auto`（可移动盘语义），**不会自动作为 Android 内部存储/应用存储挂载**；当前系统 `userdebug` + permissive，可在 root shell 手动分区/格式化/挂载；要自动挂载或给应用用需改 `fstab`/vold 配置。
+
+**（5）在 ynh733 DTB 上打开 M.2 的最小改动**
+
+见 `dts/m2-nvme-enable.patch`（针对 `android/dts/ynh733.dts` 的 unified diff，2 个节点共 3 行）：
+
+| 位置 | 改前 | 改后 |
+|---|---|---|
+| `pcie@fe150000.status` | `"disabled"` | `"okay"` |
+| `phy@fee80000.status` | `"disabled"` | `"okay"` |
+| `phy@fee80000.rockchip,pcie30-phymode` | `<0x04>` | `<0x00>` |
+
+DTS 方式（已验证：应用补丁后 `dtc 1.6.1` 编译通过，输出 280,972 B，比原 280,980 B 少 8 B，即两处 `"disabled"`→`"okay"` 的字符串差）：
+
+```sh
+cd android/dts
+cp ynh733.dts /tmp/ynh733-m2.dts
+patch /tmp/ynh733-m2.dts < m2-nvme-enable.patch
+dtc -I dts -O dtb -o /tmp/ynh733-m2.dtb /tmp/ynh733-m2.dts
+```
+
+二进制 DTB 方式（不改 DTS，已验证等价，输出同为 280,972 B）：
+
+```sh
+cp ynh733.dtb ynh733-m2.dtb
+fdtput -t s ynh733-m2.dtb /pcie@fe150000 status okay
+fdtput -t s ynh733-m2.dtb /phy@fee80000 status okay
+fdtput -t u ynh733-m2.dtb /phy@fee80000 rockchip,pcie30-phymode 0
+```
+
+- 重新打包：需把新 DTB 替换回 `boot.img` 中对应 ynh733 的槽位（末尾追加 blob 的 280,980 B 项及 RSCE 资源里的同名副本，`dtb_size`/偏移需按新尺寸重算），再刷 `boot` 分区；**该重打包刷机流程未在实机验证**。
+- 硬件前提（DTB 定义不能证明 PCB 已完成布线）：M.2 Key M 座子的 4 对 TX/RX 差分线 + 100 MHz 参考时钟 + 交流耦合电容必须连通；`PERST#` 接 `GPIO4_B6`；3.3 V 由 `vcc3v3_pcie30`（`GPIO3_A4` 使能、12 V 输入、5 ms 启动延时）供电，需确认 12 V→3.3 V 器件已贴且电流能力足够；仅支持 Key M NVMe（PCIe）SSD，不支持 SATA M.2。
+- 上电验证：量座子 3.3 V、`PERST#` 释放、100 MHz 参考时钟；插盘后看 `dmesg | grep -iE "pcie|nvme"`、`ls /dev/block/nvme*`、`cat /proc/partitions`。

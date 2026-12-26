@@ -327,7 +327,7 @@ sha256sum -c meta/SHA256SUMS
 含保护性 MBR + GPT + 分区 1–16，**userdata 分区（起始 LBA `0xA46000`）未导出**，镜像本体不入库。
 本目录只存**提取产物**（含反编译 DTS、U-Boot/FIT 切段、boot/recovery 头、各分区文件清单、关键配置与提取脚本），完整硬件事实见：
 
-- [`android/HARDWARE-FACTS.md`](android/HARDWARE-FACTS.md)（471 行，按“固件身份 / 引导链 / GPT / boot-recovery / super / DTB / 电源 / 显示 / 音频 / 摄像头 / 无线 / 热管理”组织）
+- [`android/HARDWARE-FACTS.md`](android/HARDWARE-FACTS.md)（548 行，按“固件身份 / 引导链 / GPT / boot-recovery / super / DTB / 电源 / 显示 / 音频 / 摄像头 / 无线 / 热管理 / M.2-NVMe”组织）
 - [`android/README.md`](android/README.md)（目录索引）
 
 关键结论（均取自镜像字节）：
@@ -343,5 +343,6 @@ sha256sum -c meta/SHA256SUMS
 | 显示 | `dsi@fde20000/30000`（+GM8775 LVDS 桥）、`hdmi@fde80000/fdea0000`、`dp@fde60000`、HDMI IN；屏参以 `private` 分区文本与 `vendor/etc/lcd_param_rk3588.txt` 为准（两处 `lcd0_type` 不一致：private=3，txt=2，已如实并列），`lcd_density=160` |
 | 音频/摄像头 | ES8388（I²C7 0x11）+ I²S-TDM；仅 ynh733 启用 GC2053（0x37，GPIO1_B0 复位）/GC2093（0x7E，GPIO1_A7 复位）双摄链路（rkisp×2 + rkcif + D-PHY） |
 | 其它 | 触摸 GT9xx（I²C2 0x14，复位 GPIO0_C6 / 中断 GPIO0_D3）、RTC PCF8563（I²C6，供 WiFi/BT/SDIO 外部时钟）、MCU S105（I²C4 0x40，看门狗 60 s、红外编码）、PCIe Gen2 ×2 + SATA（combphy0/1/2）、RTL8168 千兆（`r8168.ko` ×2，GMAC 全 disabled） |
+| M.2 / NVMe | PCIe 3.0 x4（`pcie@fe150000` + `phy@fee80000` + `vcc3v3_pcie30`，复位 GPIO4_B6、3.3 V 使能 GPIO3_A4）；ynh733 默认 disabled、ynh732 okay（但 ynh732 禁双摄）；内核已内置 NVMe/PCIe3 驱动；U-Boot 带 `_m.2` 板名动态启用逻辑；镜像无实际 NVMe 盘数据；详见 `android/HARDWARE-FACTS.md` §17 与 `android/dts/m2-nvme-enable.patch` |
 
 > 与前面 `armbian/`、`vendor/`、`fnos/` 三线的关系：同一 AI733 硬件，Android 出厂镜像的 DTB 名、分区布局、电源/GPIO/显示配置与 Debian 线**不完全相同**，按各自镜像字节为准，不要交叉套用。
